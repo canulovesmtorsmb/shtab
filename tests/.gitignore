@@ -4,3 +4,4 @@ node_modules/
 repl.json
 broken.json
 notjson.json
+empty.json

@@ -26,7 +26,12 @@ async function replaceWith(p, file) {
   ok(after.s === before.s && after.l === before.l, `число записей не изменилось: ученики ${before.s}→${after.s}, занятия ${before.l}→${after.l}`);
   ok(dialogs.length === 0, "нет нативных окон alert: " + dialogs.join("|"));
 
-  console.log("2. Испорченный JSON: база не меняется, понятное сообщение");
+  console.log("2. JSON без данных ШТАБа ({}) не стирает базу");
+  fs.writeFileSync(__dirname + "/empty.json", "{}");
+  await replaceWith(p, "empty.json");
+  const afterE = await p.evaluate(async () => ({ s: (await dbAll("students")).length, l: (await dbAll("lessons")).length }));
+  ok(afterE.s === before.s && afterE.l === before.l, "после {} база на месте: " + JSON.stringify(afterE));
+  console.log("3. Испорченный JSON: база не меняется, понятное сообщение");
   fs.writeFileSync(__dirname + "/notjson.json", "{ это не json");
   await replaceWith(p, "notjson.json");
   const after2 = await p.evaluate(async () => (await dbAll("students")).map((x) => x.name));

@@ -590,12 +590,12 @@ export default {
       } else {
         if (env.ICS_LEGACY_KEY === "off") return new Response("old link, use ?cal=", { status: 410, headers: cors });
         key = url.searchParams.get("key") || "";
-        if (!key || key.length < 8) return new Response("bad key", { status: 400, headers: cors });
+        if (!KEY_RE.test(key)) return new Response("bad key", { status: 400, headers: cors });
       }
       let data = await v2IcsData(env, key);
       if (!data) {
-        const row = await env.DB.prepare("SELECT data FROM spaces WHERE key = ?").bind(key).first();
-        try { data = row ? JSON.parse(row.data) : null; } catch (e) { data = null; }
+        // старая схема: таблицы spaces в новой базе может не быть – тогда календарь просто пустой, а не ошибка 500
+        try { const row = await env.DB.prepare("SELECT data FROM spaces WHERE key = ?").bind(key).first(); data = row ? JSON.parse(row.data) : null; } catch (e) { data = null; }
       }
       if (data && data.__deleted) delete data.__deleted;
       const body = icsFromState(data || {});

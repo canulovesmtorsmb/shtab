@@ -13,6 +13,8 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "  OK   " : "  FAIL ") + 
   ok(JSON.stringify(ev) === JSON.stringify(["2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31", "2026-06-30"]), "события: " + ev.join(", "));
   const ls = await p.evaluate(() => lessonOccurrences("2026-01-31", "2026-05-31", "ежемесячно"));
   ok(JSON.stringify(ls) === JSON.stringify(["2026-01-31", "2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31"]), "серия занятий: " + ls.join(", "));
+  const day = await p.evaluate(() => ({ a: expand({ date: "2026-01-15", repeat: "monthly" }, "2026-03-15", "2026-03-15"), b: expand({ date: "2026-01-31", repeat: "monthly" }, "2026-02-28", "2026-02-28") }));
+  ok(day.a.join() === "2026-03-15" && day.b.join() === "2026-02-28", "в дневном виде повтор виден: " + JSON.stringify(day));
   const ev15 = await p.evaluate(() => expand({ date: "2026-01-15", repeat: "monthly" }, "2026-01-01", "2026-03-31"));
   ok(JSON.stringify(ev15) === JSON.stringify(["2026-01-15", "2026-02-15", "2026-03-15"]), "с 15-го как раньше: " + ev15.join(", "));
 
@@ -42,8 +44,11 @@ let fails = 0; const ok = (c, m) => { console.log((c ? "  OK   " : "  FAIL ") + 
   const KEY = "CalLink_" + Math.random().toString(36).slice(2, 10) + "_abcdefgh";
   const link = await p.evaluate(async (key) => { const c = syncCfg(); c.key = key; c.url = "http://127.0.0.1:8787"; syncSave(c); await syncJoin(key, true); await syncNow(); return syncIcsLink(false); }, KEY);
   ok(/\/ics\?cal=cal_[0-9a-f]{48}$/.test(link) && !link.includes(KEY), "ссылка: " + link.replace(/cal_[0-9a-f]+/, "cal_…"));
-  const body = await (await fetch(link)).text();
-  ok(body.startsWith("BEGIN:VCALENDAR"), "по ссылке отдаётся календарь");
+  // общий для всех тестов лимит Worker – 240 запросов в минуту с одного IP; при 429 ждём и повторяем
+  let resp = await fetch(link);
+  for (let i = 0; i < 4 && resp.status === 429; i++) { await new Promise((r) => setTimeout(r, 20000)); resp = await fetch(link); }
+  const body = await resp.text();
+  ok(body.startsWith("BEGIN:VCALENDAR"), "по ссылке отдаётся календарь (" + resp.status + ") " + (resp.status !== 200 ? body.slice(0, 200) : ""));
   ok(errs.length === 0, "ошибок страницы: " + errs.length + " " + errs.join("|"));
   await b.close(); console.log(fails ? "ПРОВАЛОВ: " + fails : "МЕЛКИЕ ПРАВКИ НА МЕСТЕ"); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

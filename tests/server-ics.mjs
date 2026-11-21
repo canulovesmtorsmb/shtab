@@ -39,4 +39,7 @@ ok(k2 && k2 !== k1, "ссылку можно сменить");
 ok((await fetch(`${BASE}/ics?cal=${k1}`)).status === 404, "старая календарная ссылка больше не работает");
 ok((await fetch(`${BASE}/ics?cal=${k2}`)).status === 200, "новая работает");
 ok((await fetch(`${BASE}/ics?cal=bad`)).status === 400, "кривой ключ отклоняется");
+const emptyKey = "IcsEmpty_" + Math.random().toString(36).slice(2, 10) + "_abcdefgh";
+const empty = await fetch(`${BASE}/ics?key=${emptyKey}`);
+ok(empty.status === 200 && (await empty.text()).startsWith("BEGIN:VCALENDAR"), "пустое пространство – пустой календарь, а не 500: " + empty.status);
 console.log(fails ? "ПРОВАЛОВ: " + fails : "ICS С СЕРВЕРА ПРАВИЛЬНЫЙ"); process.exit(fails ? 1 : 0);
