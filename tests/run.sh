@@ -26,14 +26,15 @@ run() { echo; echo "=== $1"; if ! "${@:2}"; then fail=$((fail+1)); failed="$fail
 # можно запустить только часть: bash tests/run.sh e2e snap_ui
 ONLY="$*"
 sel() { [ -z "$ONLY" ] && return 0; case " $ONLY " in *" $1 "*) return 0;; esac; return 1; }
+run no_personal_data node no_personal_data.js
 for t in server-sync server-ics server-snapshots; do
   sel "$t" && run "$t" node "$t.mjs" "$W/backup.json"
 done
 cd "$W"
-for t in tz_view e2e link fresh_join sync_school import_safety student_actions schedule_tools snap_ui tz_autoclose merge_names; do
+for t in tz_view e2e link fresh_join sync_school sync_read_fail import_safety import_atomic trainer_isolation student_actions schedule_tools snap_ui tz_autoclose merge_names small_fixes; do
   sel "$t" && run "$t" node -r "$T/clock.cjs" "$t.js" backup.json
 done
 echo
-label=" (14 наборов)"; [ -n "$ONLY" ] && label=" ($ONLY)"
+label=" (20 наборов)"; [ -n "$ONLY" ] && label=" ($ONLY)"
 if [ "$fail" = 0 ]; then echo "ВСЕ ПРОВЕРКИ ПРОШЛИ$label"; else echo "ПРОВАЛЕНО НАБОРОВ: $fail –$failed"; fi
 exit "$fail"

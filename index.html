@@ -505,7 +505,7 @@ function openDB(){return new Promise(function(res,rej){var r=indexedDB.open(DB_N
  r.onupgradeneeded=function(e){var d=e.target.result;STORES.concat(["revisions"]).forEach(function(s){if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id"});});};
  r.onblocked=function(){bootMsg("ШТАБ открыт ещё в одной вкладке или окне со старой версией. Закрой их, затем обнови эту страницу: идёт обновление структуры базы.");};
  r.onsuccess=function(e){db=e.target.result;bootMsgClear();
-  db.onversionchange=function(){try{db.close();}catch(_e){}bootMsg("Приложение обновилось в другой вкладке. Обнови страницу.");};
+  db.onversionchange=function(){window._dbClosed=true;try{db.close();}catch(_e){}bootMsg("Приложение обновилось в другой вкладке. Обнови страницу.");};
   res(db);};
  r.onerror=function(){var er=r.error;
   if(er&&er.name==="VersionError")bootMsg("Открыта устаревшая версия приложения: база новее кода. Обнови страницу с жёстким сбросом кеша (Ctrl+Shift+R), на iPhone пересоздай ярлык.");
@@ -610,7 +610,7 @@ var GROUPS=[
   {id:"arsenal",label:"Арсенал",mods:["tools","radar"]},
   {id:"utils",label:"Утилиты",mods:["utils"]}
 ];
-var MODLABEL={dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
+var MODLABEL={dashboard:"Дашборд",payments:"Оплаты",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
 function modLabel(m){return COL[m]?COL[m].label:(MODLABEL[m]||m);}
 function modStore(m){if(COL[m])return m;if(m==="calendar")return"events";if(m==="trainers")return"trainers";if(m==="tasks")return"tasks";if(m==="habits")return"habits";if(m==="notes")return"notes";return null;}
 function groupOf(mod){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].mods.indexOf(mod)>=0)return GROUPS[i].id;return"overview";}
@@ -949,7 +949,7 @@ function renderLessons(view){var data=(state.cache.lessons||[]).slice();
   if(l.topic&&refName("students",l.studentId,"name"))chips.append(el("span",{class:"chip",text:l.topic}));
   if(l.coveredBySub)chips.append(el("span",{class:"chip",text:"абонемент"}));
   else if(l.noCount)chips.append(el("span",{class:"chip",text:"вне учёта"}));
-  else if(l.cost)chips.append(el("span",{class:"chip"+(l.paid?" ok":" accent"),text:money(l.cost)+(l.paid?" оплачено":" долг")}));
+  else if(l.cost){var debt=!l.paid&&l.status==="done";chips.append(el("span",{class:"chip"+(l.paid?" ok":(debt?" accent":"")),text:money(l.cost)+(l.paid?" оплачено":(debt?" долг":""))}));}
   function save(msg){l.updatedAt=Date.now();dbPut("lessons",l).then(function(){return dbAll("lessons");}).then(function(x){state.cache.lessons=x;render();toast(msg);});}
   var acts=el("div",{class:"row-actions",style:"margin-top:7px"});
   acts.append(el("button",{class:"btn btn-sm",onclick:function(){editFrom("lessons",l);}},"Открыть"));acts.append(el("button",{class:"btn btn-sm btn-primary",onclick:function(){openLessonSession(l);}},"Урок"));acts.append(el("button",{class:"btn btn-sm",onclick:function(){dupLesson(l,7);}},"Дубл."));acts.append(el("button",{class:"btn btn-sm",onclick:function(ev){lessonMenu(ev,l);}},"⋯"));
@@ -1101,7 +1101,7 @@ function trashRestore(t){var _r=Object.assign({},t.rec,{updatedAt:Date.now()});r
 function trashPurge(){var cut=Date.now()-2592e6,ch=Promise.resolve(),n=0;(state.cache.trash||[]).forEach(function(t){if((t.at||0)<cut){n++;ch=ch.then(function(){return dbDel("trash",t.id);});}});return n?ch.then(function(){return dbAll("trash");}).then(function(x){state.cache.trash=x;}):Promise.resolve();}
 function softDel(store,rec,msg){return trashPut(store,rec).then(function(){return dbDel(store,rec.id);}).then(function(){return Promise.all([dbAll(store),dbAll("trash")]);}).then(function(r){state.cache[store]=r[0];state.cache.trash=r[1];render();uiSnack(msg||"Удалено","Вернуть",function(){var t=null;(state.cache.trash||[]).forEach(function(x){if(x.rec&&x.rec.id===rec.id)t=x;});if(t)trashRestore(t);});});}
 function persistStorage(){try{if(navigator.storage&&navigator.storage.persist){navigator.storage.persisted().then(function(p){if(!p)navigator.storage.persist();});}}catch(e){}}
-function cleanOldKeys(){try{var t=todayIso(),k,rm=[];for(var i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf("shtab-rem-")===0&&k!=="shtab-rem-"+t)rm.push(k);}rm.forEach(function(x){localStorage.removeItem(x);});}catch(e){}}
+function cleanOldKeys(){try{var keep={},k,rm=[];keep["shtab-rem-"+todayIso()]=1;try{keep["shtab-rem-"+lessonTodayIso()]=1;}catch(_e){}for(var i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k&&k.indexOf("shtab-rem-")===0&&!keep[k])rm.push(k);}rm.forEach(function(x){localStorage.removeItem(x);});}catch(e){}}
 function backupCheck(){try{var lb=localStorage.getItem("shtab-last-backup"),days=lb?Math.floor((Date.now()-Number(lb))/864e5):999;
  if(days>=7)uiSnack(lb?("Последний бэкап "+days+" дн. назад"):"Бэкап ни разу не делался","Экспорт",function(){exportDB();});}catch(e){}}
 function overlapList(){var L=(state.cache.lessons||[]).filter(function(l){return l.time&&l.date&&l.status!=="cancelled";}),by={},res=[];
@@ -1638,7 +1638,7 @@ function openStudentModal(s){var sid=s.id;
   if(Array.isArray(l.log)&&l.log.length)l.log.slice().sort(function(a,b){return (a.at||0)-(b.at||0);}).forEach(function(c){r.append(el("div",{class:"sm-cmt"},el("div",{class:"d",text:cmDate(c.at)}),el("div",{text:c.t})));});
   r.onclick=function(){ov.remove();editFrom("lessons",l);};win.append(r);});
  ov.append(win);ov.addEventListener("click",function(e){if(e.target===ov)ov.remove();});document.body.append(ov);}
-function lessonOccurrences(startIso,untilIso,rep){var res=[],d=isoToD(startIso),end=isoToD(untilIso),g=0;if(end<d)return res;while(g++<200){if(isoToD(dToIso(d))>end)break;res.push(dToIso(d));if(rep==="еженедельно")d=addDays(d,7);else if(rep==="раз в 2 недели")d=addDays(d,14);else if(rep==="ежемесячно"){d=new Date(d.getTime());d.setMonth(d.getMonth()+1);}else break;}return res;}
+function lessonOccurrences(startIso,untilIso,rep){var res=[],d=isoToD(startIso),end=isoToD(untilIso),g=0,mk=0;if(end<d)return res;while(g++<200){if(isoToD(dToIso(d))>end)break;res.push(dToIso(d));if(rep==="еженедельно")d=addDays(d,7);else if(rep==="раз в 2 недели")d=addDays(d,14);else if(rep==="ежемесячно"){mk++;d=addMonthsClamp(isoToD(startIso),mk);}else break;}return res;}
 function buildEditor(cfg){var rec=state.editing||{},isNew=!rec.id,form=el("div",{class:"editor"}),inputs={},err=el("div",{class:"err"}),grid=el("div",{class:"grid2"});
   form.append(el("h3",{text:(isNew?"Новая запись: ":"Изменить: ")+cfg.label}));
   cfg.fields.forEach(function(f){var id="f_"+f.k,c,wide=false;
@@ -1804,7 +1804,9 @@ function renderDashboard(view){var s=computeStats();
 var EVTYPES=[["Занятие","var(--accent)"],["Консультация","var(--cap)"],["Ознакомительное","var(--ok)"],["Урок в школе","#2a8f84"],["Другое","var(--ink-soft)"]];
 function typeColor(t){for(var i=0;i<EVTYPES.length;i++)if(EVTYPES[i][0]===t)return EVTYPES[i][1];return"var(--ink-soft)";}
 var REPEATS=[["none","Нет"],["weekly","Еженедельно"],["biweekly","Раз в 2 недели"],["daily","Ежедневно"],["monthly","Ежемесячно"]];
-function expand(ev,startIso,endIso,inclCx){var res=[];if(!ev.date)return res;var d=isoToD(ev.date),start=isoToD(startIso),end=isoToD(endIso),until=ev.until?isoToD(ev.until):null,rep=ev.repeat||"none",g=0,ex=ev.ex||{};while(g++<800){if(d>end)break;if(until&&d>until)break;if(d>=start){var iso=dToIso(d),c=ex[iso]&&ex[iso].cancelled;if(inclCx||!c)res.push(iso);}if(rep==="none")break;if(rep==="daily")d=addDays(d,1);else if(rep==="weekly")d=addDays(d,7);else if(rep==="biweekly")d=addDays(d,14);else if(rep==="monthly"){d=new Date(d.getTime());d.setMonth(d.getMonth()+1);}else break;}return res;}
+// «Ежемесячно» считается от исходной даты: 31.01 → 28.02 → 31.03, без сдвига на 3-е число.
+function addMonthsClamp(b,k){var t=new Date(b.getFullYear(),b.getMonth()+k,1),dim=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(b.getDate(),dim));return t;}
+function expand(ev,startIso,endIso,inclCx){var res=[];if(!ev.date)return res;var d=isoToD(ev.date),start=isoToD(startIso),end=isoToD(endIso),until=ev.until?isoToD(ev.until):null,rep=ev.repeat||"none",g=0,mk=0,ex=ev.ex||{};while(g++<800){if(d>end)break;if(until&&d>until)break;if(d>=start){var iso=dToIso(d),c=ex[iso]&&ex[iso].cancelled;if(inclCx||!c)res.push(iso);}if(rep==="none")break;if(rep==="daily")d=addDays(d,1);else if(rep==="weekly")d=addDays(d,7);else if(rep==="biweekly")d=addDays(d,14);else if(rep==="monthly"){mk++;d=addMonthsClamp(isoToD(ev.date),mk);}else break;}return res;}
 function scopeOk(kind,ev){var f=state.calScope||"all";if(f==="all")return true;if(f==="lessons")return kind==="lesson";if(f==="personal")return kind==="event"&&(ev.scope==="personal");if(f==="content")return kind==="post";if(f==="school")return kind==="event"&&ev.scope==="school";return true;}
 var LESSON_TZ="Europe/Moscow";function tzParts(ms,tz){try{var f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}),p={};f.formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});return {y:+p.year,mo:+p.month,d:+p.day,h:(+p.hour)%24,mi:+p.minute,s:+p.second};}catch(e){return null;}}function tzWallToUtc(y,mo,d,h,mi,tz){var guess=Date.UTC(y,mo-1,d,h,mi);var p=tzParts(guess,tz);if(!p)return new Date(y,mo-1,d,h,mi).getTime();var asUtc=Date.UTC(p.y,p.mo-1,p.d,p.h,p.mi);var r=guess-(asUtc-guess);var q=tzParts(r,tz);if(q&&(q.h!==h||q.mi!==mi)){var asUtc2=Date.UTC(q.y,q.mo-1,q.d,q.h,q.mi);r=r-(asUtc2-guess);}return r;}function lessonStartMs(date,time){if(!date)return null;var a=String(date).split("-"),m=/^(\d{1,2}):(\d{2})/.exec(time||"");if(!m)return null;return tzWallToUtc(+a[0],+a[1],+a[2],parseInt(m[1],10),parseInt(m[2],10),LESSON_TZ);}function lessonTodayIso(){var p=tzParts(Date.now(),LESSON_TZ);if(!p)return todayIso();return p.y+"-"+String(p.mo).padStart(2,"0")+"-"+String(p.d).padStart(2,"0");}function lessonEndMs(l){if(!l||!l.date)return null;var st=lessonStartMs(l.date,l.time);if(st==null)return lessonStartMs(l.date,"23:59")+59000;return st+(Number(l.duration)||60)*60000;}function _p2(n){n=+n;return (n<10?"0":"")+n;}var _zc={};try{window.addEventListener("focus",function(){_zc={};});}catch(e){}function devIsoMs(ms){var d=new Date(ms);return d.getFullYear()+"-"+_p2(d.getMonth()+1)+"-"+_p2(d.getDate());}function dispTz(){return (state.settings&&state.settings.dispTz)||"";}function zoneToDev(date,time,tz){var m=/^(\d{1,2}):(\d{2})/.exec(time||"");if(!date||!m||!tz||!/^\d{4}-\d{2}-\d{2}$/.test(date))return{date:date||"",time:time||"",shift:false};var dz=dispTz(),k=dz+"|"+tz+"|"+date+"|"+time,c=_zc[k];if(c)return c;var a=date.split("-"),ms=tzWallToUtc(+a[0],+a[1],+a[2],+m[1],+m[2],tz),q=dz?tzParts(ms,dz):null,d=new Date(ms),r=q?{date:q.y+"-"+_p2(q.mo)+"-"+_p2(q.d),time:_p2(q.h)+":"+_p2(q.mi)}:{date:devIsoMs(ms),time:_p2(d.getHours())+":"+_p2(d.getMinutes())};r.shift=(r.date!==date||r.time!==_p2(m[1])+":"+m[2]);_zc[k]=r;return r;}function devToZone(date,time,tz){var m=/^(\d{1,2}):(\d{2})/.exec(time||"");if(!date||!m)return{date:date,time:time||""};var a=String(date).split("-"),dz=dispTz(),p=tzParts(dz?tzWallToUtc(+a[0],+a[1],+a[2],+m[1],+m[2],dz):new Date(+a[0],+a[1]-1,+a[2],+m[1],+m[2]).getTime(),tz);if(!p)return{date:date,time:time};return{date:p.y+"-"+_p2(p.mo)+"-"+_p2(p.d),time:_p2(p.h)+":"+_p2(p.mi)};}function lessonLocal(l){return zoneToDev(l&&l.date,l&&l.time,LESSON_TZ);}function tzDiffers(){return zoneToDev(todayIso(),"12:00",LESSON_TZ).shift;}var DISP_TZS=[["","Как на устройстве"],["Asia/Bishkek","Бишкек"],["Europe/Moscow","Москва"]];function devTzName(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){return"";}}function dispTzSelect(){var sel=el("select",{"aria-label":"Время на экране",style:"width:auto;min-width:0;max-width:220px;display:inline-block;font-size:12px;padding:2px 8px;margin:0"});DISP_TZS.forEach(function(o){sel.append(el("option",{value:o[0],selected:(dispTz()===o[0])?"":null,text:o[0]?o[1]:o[1]+" ("+tzAbbr(devTzName())+")"}));});sel.addEventListener("change",function(){state.settings.dispTz=sel.value;_zc={};saveSettings();render();toast("Время на экране: "+(sel.value?tzAbbr(sel.value):"как на устройстве"));});return sel;}function tzAbbr(tz){return tz===LESSON_TZ?"МСК":(tz==="Asia/Bishkek"?"Бишкек":String(tz||"").split("/").pop());}function lessonTimeLabel(l){if(!l||!l.time)return"";var x=lessonLocal(l);return x.shift?x.time+" ("+l.time+" МСК)":l.time;}function lessonDraftAt(iso,t){var z=devToZone(iso,t,LESSON_TZ);return{date:z.date,time:z.time,status:"planned"};}function itName(it){return it.kind==="lesson"?(refName("students",it.ev.studentId,"name")||it.ev.topic||"урок"):(it.ev.title||it.ev.type||"событие");}function itTime(it){return it.lt!=null?it.lt:((it.ev&&it.ev.time)||"");}function itTimeLabel(it){var t=itTime(it);if(!it.shift||!t)return t;return t+" ("+it.ev.time+" "+tzAbbr(it.kind==="lesson"?LESSON_TZ:it.ev.tz)+")";}function itZoneNote(it){return it.shift?"("+it.ev.time+" "+tzAbbr(it.kind==="lesson"?LESSON_TZ:it.ev.tz)+") ":"";}function isoAddDays(iso,n){return dToIso(addDays(isoToD(iso),n));}function isoDiffDays(a,b){return Math.round((isoToD(b)-isoToD(a))/864e5);}function eventsOn(iso,inclCx){var out=[],prev=null,next=null;(state.cache.events||[]).forEach(function(ev){if(!ev||!ev.date)return;if(ev.tz&&ev.time){if(!prev){prev=isoAddDays(iso,-1);next=isoAddDays(iso,1);}expand(ev,prev,next,inclCx).forEach(function(src){var x=zoneToDev(src,ev.time,ev.tz);if(x.date===iso)out.push({ev:ev,src:src,lt:x.time,shift:x.shift});});}else if(expand(ev,iso,iso,inclCx).indexOf(iso)>=0)out.push({ev:ev,src:iso,lt:null,shift:false});});return out;}function evEndMs(ev,src){var m=/^(\d{1,2}):(\d{2})/.exec(ev.time||"");if(!m||!src)return null;var a=src.split("-"),st=ev.tz?tzWallToUtc(+a[0],+a[1],+a[2],+m[1],+m[2],ev.tz):new Date(+a[0],+a[1]-1,+a[2],+m[1],+m[2]).getTime();return st+(Number(ev.duration)||60)*60000;}
 function lessonEnded(l){var e=lessonEndMs(l);return e!=null&&e<Date.now();}
@@ -1939,7 +1941,13 @@ function previewTrainer(t){if(!t.html){toast("HTML не загружен");retur
   ov.append(el("div",{class:"modal-win"},bar,frame));
   ov.addEventListener("pointerdown",function(e){if(e.target===ov)close();});
   document.addEventListener("keydown",esc);document.body.append(ov);}
-function openTrainer(t){if(!t.html){toast("HTML не загружен");return;}try{var b=new Blob([t.html],{type:"text/html;charset=utf-8"}),u=URL.createObjectURL(b),w=window.open(u,"_blank","noopener");if(!w){var a=el("a",{href:u,target:"_blank",rel:"noopener noreferrer"});document.body.append(a);a.click();a.remove();}setTimeout(function(){URL.revokeObjectURL(u);},60000);}catch(e){toast("Не удалось открыть");}}
+// Тренажёр в новой вкладке открывается внутри изолированного iframe (тот же sandbox, что у предпросмотра):
+// у него своё «пустое» происхождение, и он не видит ключ пространства, токен и базу ШТАБа.
+function openTrainer(t){if(!t.html){toast("HTML не загружен");return;}function q(x){return escHtmlAll(x).replace(/"/g,"&quot;").replace(/'/g,"&#39;");}try{var inner=URL.createObjectURL(new Blob([t.html],{type:"text/html;charset=utf-8"}));
+  var wrap='<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+q(t.title||"Тренажёр")+'</title>'
+    +'<style>html,body{margin:0;height:100%;background:#fff}iframe{border:0;width:100%;height:100%;display:block}</style></head>'
+    +'<body><iframe src="'+inner+'" sandbox="allow-scripts allow-popups allow-forms allow-modals allow-pointer-lock" title="'+q(t.title||"Тренажёр")+'"></iframe></body></html>';
+  var u=URL.createObjectURL(new Blob([wrap],{type:"text/html;charset=utf-8"})),w=window.open(u,"_blank","noopener");if(!w){var a=el("a",{href:u,target:"_blank",rel:"noopener noreferrer"});document.body.append(a);a.click();a.remove();}setTimeout(function(){URL.revokeObjectURL(u);URL.revokeObjectURL(inner);},60000);}catch(e){toast("Не удалось открыть");}}
 function escHtmlAll(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
 function dlFile(filename,content,mime){try{var u=URL.createObjectURL(new Blob([content],{type:mime||"application/octet-stream"}));var a=el("a",{href:u,download:filename});document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},5000);toast("Файл сохранён: "+filename);}catch(e){toast("Не удалось сохранить файл");}}
 function exportDocFile(filename,title,text){var html="<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>"+escHtmlAll(title)+"</title></head><body><pre style=\"font-family:Georgia,serif;font-size:12pt;white-space:pre-wrap\">"+escHtmlAll(text)+"</pre></body></html>";dlFile(filename,"\ufeff"+html,"application/msword");}
@@ -2391,7 +2399,19 @@ function seedAll(){var p=Promise.resolve();
 
 function exportDB(){Promise.all(STORES.map(function(s){return dbAll(s);})).then(function(arr){var data={};STORES.forEach(function(s,i){data[s]=arr[i];});var blob=new Blob([JSON.stringify({app:"shtab",version:DB_VER,exportedAt:new Date().toISOString(),data:data},null,2)],{type:"application/json"});var a=el("a",{href:URL.createObjectURL(blob),download:"shtab-backup-"+todayIso()+".json"});document.body.append(a);a.click();a.remove();URL.revokeObjectURL(a.href);localStorage.setItem("shtab-last-backup",String(Date.now()));renderStatus();toast("База выгружена");});}
 function importDB(){document.getElementById("import-file").click();}
-function doImportFile(file){try{localStorage.removeItem("shtab-seeded-at");}catch(e){}file.text().then(function(text){var parsed=JSON.parse(text),data=parsed.data||parsed,chain=Promise.resolve();STORES.forEach(function(s){chain=chain.then(function(){return dbClear(s);}).then(function(){if(!Array.isArray(data[s]))return;var c2=Promise.resolve();data[s].forEach(function(rec){if(rec&&typeof rec==="object"){if(!rec.id)rec.id=uid();c2=c2.then(function(){return dbPut(s,rec);});}});return c2;});});return chain;}).then(function(){return loadSettings();}).then(function(){return loadAll();}).then(function(){render();toast("База загружена");try{if(typeof syncCfg==="function"&&syncCfg().key&&typeof syncPull==="function")syncPull(true);}catch(e){}}).catch(function(){alert("Не удалось прочитать файл.");});}
+// «Заменить базу» одной транзакцией IndexedDB: либо заменяется всё, либо (сбой, закрытая вкладка) база остаётся прежней.
+function importReplaceAll(data){return new Promise(function(res,rej){var stores=STORES.filter(function(s){return db.objectStoreNames.contains(s);}),done=[],tx;
+  try{tx=db.transaction(stores,"readwrite");}catch(e){rej(e);return;}
+  tx.oncomplete=function(){done.forEach(function(p){if(typeof syncMarkDirty==="function")syncMarkDirty(p[0],p[1]);});res(done.length);};
+  tx.onabort=function(){rej(tx.error||new Error("запись прервана"));};
+  try{stores.forEach(function(s){var os=tx.objectStore(s);os.clear();if(!Array.isArray(data[s]))return;
+    data[s].forEach(function(rec){if(rec&&typeof rec==="object"){if(!rec.id)rec.id=uid();os.put(rec);done.push([s,rec.id]);}});});}
+  catch(e){try{tx.abort();}catch(_e){}rej(e);}});}
+function doImportFile(file){file.text().then(function(text){var parsed;try{parsed=JSON.parse(text);}catch(e){throw new Error("файл не читается как JSON");}
+  var data=parsed&&typeof parsed==="object"?(parsed.data||parsed):null;if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("в файле нет данных ШТАБа");
+  return importReplaceAll(data);}).then(function(){try{localStorage.removeItem("shtab-seeded-at");}catch(e){}
+  return loadSettings().then(function(){return loadAll();}).then(function(){render();toast("База загружена");try{if(typeof syncCfg==="function"&&syncCfg().key&&typeof syncPull==="function")syncPull(true);}catch(e){}});},
+  function(e){toast("База не изменена: не удалось загрузить файл ("+String((e&&e.message)||e).slice(0,120)+")");});}
 
 function handleMerge(e){var file=e.target.files[0];if(!file)return;e.target.value="";file.text().then(function(text){var parsed=JSON.parse(text);return mergePlan(parsed);}).then(function(pl){if(!pl)return;var st=pl.stat,msg="Новых записей: "+st.add+"\nОбновится: "+st.upd+"\nБез изменений: "+st.same+"\nВ ШТАБе новее, не трогаю: "+st.old+(pl.layer?"\nУдалится из слоя «"+pl.layer+"»: "+st.del:"")+(st.unknown&&st.unknown.length?"\nНе нашёл учеников по имени: "+st.unknown.join(", ")+". Эти записи придут без привязки к ученику.":"")+"\n\nОстальная база не меняется. Продолжить?";if(!st.add&&!st.upd&&!st.del&&!st.ref){toast("В файле нет ничего нового");return;}if(!st.add&&!st.upd&&!st.del)return mergeApply(pl);return uiConfirm(msg).then(function(ok){if(ok)return mergeApply(pl);});}).catch(function(err){toast("Не удалось прочитать файл: "+((err&&err.message)||err));});}
 function mergeFindStudent(name){var n=String(name||"").trim().toLowerCase().replace(/ё/g,"е"),act=null,arc=null;if(!n)return null;(state.cache.students||[]).forEach(function(s){if(String(s.name||"").trim().toLowerCase().replace(/ё/g,"е")!==n)return;if(s.archived){if(!arc)arc=s;}else if(!act)act=s;});return act||arc;}
@@ -2456,25 +2476,31 @@ function syncEnsureV2(){var c=syncCfg();if(!c.key)return Promise.resolve();if(lo
 function syncFetch(c,path,opt,extra){var status=0;
   return fetch(syncBase(c)+path+"?space="+encodeURIComponent(c.key)+(extra||""),opt).then(function(r){status=r.status;return r.json().catch(function(){return null;});})
     .then(function(res){var m=syncErrMsg(status,res);if(m){var e=new Error(m);e._soft=true;throw e;}return res;});}
-function syncGetLocal(store,id){return new Promise(function(res){try{var r=ost(store,"readonly").get(id);r.onsuccess=function(){var v=r.result;
-  if(v===undefined&&/^\d+$/.test(String(id))){var r2=ost(store,"readonly").get(Number(id));r2.onsuccess=function(){res(r2.result);};r2.onerror=function(){res(undefined);};}else res(v);};r.onerror=function(){res(undefined);};}catch(e){res(undefined);}});}
-var _syncTimer=null,_syncPushP=null,_syncPullP=null,_syncRetryT=null,_syncBackoff=0;
+// Ошибка чтения – это не «записи нет»: возвращаем SYNC_READ_FAIL, и такая запись остаётся в очереди, а не уходит как удаление.
+var SYNC_READ_FAIL={readFail:1};
+function syncGetLocal(store,id){return new Promise(function(res){function fail(){res(SYNC_READ_FAIL);}if(window._dbClosed){fail();return;}try{var r=ost(store,"readonly").get(id);r.onsuccess=function(){var v=r.result;
+  if(v===undefined&&/^\d+$/.test(String(id))){try{var r2=ost(store,"readonly").get(Number(id));r2.onsuccess=function(){res(r2.result);};r2.onerror=fail;}catch(e){fail();}}else res(v);};r.onerror=fail;}catch(e){fail();}});}
+var _syncUnread=0,_syncTimer=null,_syncPushP=null,_syncPullP=null,_syncRetryT=null,_syncBackoff=0;
 function scheduleSyncPush(){var c=syncCfg();if(!c.key)return;if(window._syncApplying)return;clearTimeout(_syncTimer);_syncTimer=setTimeout(function(){syncPush();},1500);}
 function syncFail(e){var st=window._syncState;st.busy=false;st.err=(e&&e._soft)?e.message:"Нет связи с сервером. Проверь интернет.";syncTouch();
   if(syncDirtyCount()&&!_syncRetryT){_syncBackoff=Math.min(300000,_syncBackoff?_syncBackoff*2:15000);_syncRetryT=setTimeout(function(){_syncRetryT=null;syncNow();},_syncBackoff);}}
+// Отдельный ключ календаря: Worker выдаёт его по ключу пространства и токену, а в ссылку идёт только он.
+function syncIcsLink(rotate){var c=syncCfg();return syncFetch(c,"/v2/ics-key",{method:"POST",headers:syncHeaders(c),body:JSON.stringify({rotate:!!rotate})}).then(function(r){if(!r||!r.cal)throw new Error("Worker не выдал ключ, возможно его нужно обновить");return syncBase(c)+"/ics?cal="+encodeURIComponent(r.cal);});}
 function syncOk(){var st=window._syncState;st.busy=false;st.err="";st.last=Date.now();_syncBackoff=0;}
 function syncPush(){var c=syncCfg(),st=window._syncState;
   if(!c.key||!c.url){st.err=c.url?"Ключ пространства не задан — синхронизация выключена.":"Не задан адрес Worker.";syncTouch();return Promise.resolve(false);}
   if(_syncPushP)return _syncPushP;
-  _syncPushP=syncEnsureV2().then(function(){
+  _syncUnread=0;_syncPushP=syncEnsureV2().then(function(){
     var d=syncDirty(),list=[];for(var s in d.m)for(var id in d.m[s])list.push([s,id,d.m[s][id]]);
     if(!list.length)return true;
     st.busy=true;syncTouch();
     var tombs=syncLS("shtab-del",{});
     return Promise.all(list.map(function(e){return syncGetLocal(e[0],e[1]).then(function(rec){
+      if(rec===SYNC_READ_FAIL)return null;
       if(rec!==undefined&&rec!==null)return {s:e[0],i:e[1],u:recU(rec),d:rec,q:e[2]};
       var t=Number(tombs[e[0]]&&tombs[e[0]][e[1]])||Date.now();return {s:e[0],i:e[1],u:t,x:1,q:e[2]};});}))
     .then(function(items){
+      _syncUnread=items.filter(function(it){return !it;}).length;items=items.filter(Boolean);
       var batches=[],cur=[],bytes=2,tooBig=[];
       items.forEach(function(it){var o={s:it.s,i:it.i,u:it.u};if(it.x)o.x=1;else o.d=it.d;var str=JSON.stringify(o),b=syncBytes(str)+1;
         if(b>1800000){tooBig.push(it);return;}
@@ -2487,7 +2513,7 @@ function syncPush(){var c=syncCfg(),st=window._syncState;
         return syncFetch(c,"/v2/push",{method:"POST",headers:syncHeaders(c),body:JSON.stringify(bt.map(function(x){return x.o;}))}).then(function(){
           bt.forEach(function(x){syncDirtyDrop(x.it.s,x.it.i,x.it.q);});syncDirtyFlush();});});});
       return chain.then(function(){return true;});});
-  }).then(function(r){syncOk();syncTouch();return r;},function(e){syncFail(e);return false;}).then(function(r){_syncPushP=null;return r;});
+  }).then(function(r){syncOk();if(_syncUnread)st.err="Не удалось прочитать из базы записей: "+_syncUnread+". Они остались в очереди – обнови страницу.";syncTouch();return r;},function(e){syncFail(e);return false;}).then(function(r){_syncPushP=null;return r;});
   return _syncPushP;}
 // Применить пришедшие с сервера записи. Каждое решение принимается внутри одной транзакции
 // по этой записи: прочитать локальную версию, сравнить метки, записать или удалить.
@@ -2595,6 +2621,10 @@ function renderSync(view){var c=syncCfg(),st=window._syncState;view.append(syncE
       el("button",{class:"btn btn-sm",onclick:function(){copyText(c.key);}},"Копировать ключ"),
       el("button",{class:"btn btn-sm",onclick:function(){copyText(link);}},"Копировать ссылку"),
       el("button",{class:"btn btn-sm btn-danger",onclick:function(){uiConfirm("Отключить это устройство от пространства? Локальные данные останутся, но синхронизация прекратится.").then(function(ok){if(!ok)return;c.key="";syncSave(c);render();});}},"Отключить"))));
+  view.append(el("div",{class:"panel"},el("span",{class:"lg",text:"Календарь на телефоне"}),el("div",{class:"util-howto",text:"Ссылка для подписки в Google или Apple Календаре. Ключа пространства в ней нет: по ней можно только читать расписание. Если ссылка попала не туда, нажми «Сменить ссылку календаря» – старая перестанет работать. Старые ссылки вида …/ics?key=… лучше заменить этой."}),
+    el("div",{class:"row-actions",style:"margin-top:8px"},
+      el("button",{class:"btn btn-sm",onclick:function(){syncIcsLink(false).then(function(u){copyText(u);},function(e){toast("Не удалось получить ссылку: "+((e&&e.message)||e));});}},"Копировать ссылку календаря"),
+      el("button",{class:"btn btn-sm",onclick:function(){uiConfirm("Сменить ссылку календаря? Старая перестанет работать, в календаре на телефоне нужно будет подписаться заново.").then(function(ok){if(!ok)return;syncIcsLink(true).then(function(u){copyText(u);},function(e){toast("Не удалось сменить ссылку: "+((e&&e.message)||e));});});}},"Сменить ссылку календаря"))));
   var tokenField=el("input",{type:"text",placeholder:"если на Worker задан APP_TOKEN"});tokenField.value=c.token||"";
   var urlField=el("input",{type:"text"});urlField.value=c.url;
   view.append(el("div",{class:"panel"},el("span",{class:"lg",text:"Дополнительно"}),

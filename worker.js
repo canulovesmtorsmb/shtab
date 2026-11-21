@@ -31,13 +31,16 @@ function icsTimes(out, dateIso, time, dur, tz){
   const sh = +m[1], sm = +m[2];
   if (tz && ICS_TZ_MIN[tz] != null) { out.push("DTSTART:" + icsUtc(dateIso, sh, sm, tz, 0), "DTEND:" + icsUtc(dateIso, sh, sm, tz, dur)); return; }
   const tot = sh * 60 + sm + dur, eh = Math.floor(tot / 60) % 24, em = tot % 60;
-  out.push("DTSTART:" + d + "T" + p2(sh) + p2(sm) + "00", "DTEND:" + d + "T" + p2(eh) + p2(em) + "00");
+  // событие, которое переходит через полночь, кончается на следующий день, а не раньше начала
+  const a = String(dateIso).split("-"), ed = new Date(Date.UTC(+a[0], +a[1] - 1, +a[2]) + Math.floor(tot / 1440) * 864e5);
+  const dEnd = ed.getUTCFullYear() + p2(ed.getUTCMonth() + 1) + p2(ed.getUTCDate());
+  out.push("DTSTART:" + d + "T" + p2(sh) + p2(sm) + "00", "DTEND:" + dEnd + "T" + p2(eh) + p2(em) + "00");
 }
 function icsDates(e){
   const rep = e.repeat || "none", ex = e.ex || {}, res = [];
   const start = new Date(String(e.date) + "T12:00:00Z"), until = e.until ? new Date(String(e.until) + "T12:00:00Z") : null;
   const lim = new Date(Date.now() + 400 * 864e5);
-  let d = start, g = 0;
+  let d = start, g = 0, mk = 0;
   while (g++ < 800) {
     if (d > lim || (until && d > until)) break;
     const iso = d.toISOString().slice(0, 10);
@@ -45,7 +48,11 @@ function icsDates(e){
     if (rep === "daily") d = new Date(d.getTime() + 864e5);
     else if (rep === "weekly") d = new Date(d.getTime() + 7 * 864e5);
     else if (rep === "biweekly") d = new Date(d.getTime() + 14 * 864e5);
-    else if (rep === "monthly") { d = new Date(d.getTime()); d.setUTCMonth(d.getUTCMonth() + 1); }
+    else if (rep === "monthly") {
+      // от исходной даты: 31.01 → 28.02 → 31.03, без сдвига на 3-е число
+      mk++; const y = start.getUTCFullYear(), m = start.getUTCMonth() + mk, dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+      d = new Date(Date.UTC(y, m, Math.min(start.getUTCDate(), dim), 12));
+    }
     else break;
   }
   return res;
@@ -345,6 +352,29 @@ const V2_PAGE_BYTES = 800000;    // примерный объём одной с�
 const V2_PAGE_ROWS = 400;
 let V2_READY = false;
 
+// Отдельный ключ календаря: по нему /ics только читает расписание, ключ пространства в ссылку не попадает.
+const ICS_CAL_RE = /^cal_[0-9a-f]{48}$/;
+let ICSK_READY = false;
+async function icsKeyEnsure(env) {
+  if (ICSK_READY) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS ics_keys (space TEXT PRIMARY KEY, cal TEXT NOT NULL UNIQUE)").run();
+  ICSK_READY = true;
+}
+function icsNewKey() {
+  const b = new Uint8Array(24); crypto.getRandomValues(b);
+  return "cal_" + Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+}
+async function icsKey(request, env, space, cors) {
+  await icsKeyEnsure(env);
+  let body = null; try { body = await request.json(); } catch (e) { body = null; }
+  const rotate = !!(body && body.rotate);
+  const row = await env.DB.prepare("SELECT cal FROM ics_keys WHERE space = ?1").bind(space).first();
+  if (row && !rotate) return json({ cal: row.cal }, 200, cors);
+  const cal = icsNewKey();
+  await env.DB.prepare("INSERT INTO ics_keys (space, cal) VALUES (?1, ?2) ON CONFLICT (space) DO UPDATE SET cal = excluded.cal").bind(space, cal).run();
+  return json({ cal, rotated: !!row }, 200, cors);
+}
+
 async function v2Ensure(env) {
   if (V2_READY) return;
   await env.DB.batch([
@@ -505,7 +535,10 @@ async function snapRestore(request, env, space, cors) {
   const label = String(body.label || "");
   const meta = await env.DB.prepare("SELECT label FROM snaps WHERE space = ?1 AND label = ?2").bind(space, label).first();
   if (!meta) return json({ error: "no_such_snapshot" }, 404, cors);
-  const now = Date.now(), undo = mskStamp(now);
+  const now = Date.now();
+  // метка с точностью до секунды: второй откат в ту же секунду писал «точку отмены» в уже существующий снимок
+  let undo = mskStamp(now);
+  for (let k = 2; await env.DB.prepare("SELECT 1 AS x FROM snaps WHERE space = ?1 AND label = ?2").bind(space, undo).first(); k++) undo = mskStamp(now) + "." + k;
   await snapTake(env, space, undo, "before-restore");
   const res = await env.DB.batch([
     env.DB.prepare("INSERT INTO revs (space, rev) VALUES (?1, 1) ON CONFLICT (space) DO UPDATE SET rev = rev + 1").bind(space),
@@ -543,9 +576,22 @@ export default {
     }
 
     if (url.pathname === "/ics") {
-      const key = url.searchParams.get("key") || "";
-      if (!key || key.length < 8) return new Response("bad key", { status: 400, headers: cors });
+      // ?cal= – отдельный ключ календаря (только чтение, можно сменить); ?key= – старые ссылки с ключом пространства,
+      // их можно выключить переменной ICS_LEGACY_KEY = "off", когда подписки переведены на ?cal=.
       if (!env.DB) return new Response("db", { status: 500, headers: cors });
+      const cal = url.searchParams.get("cal");
+      let key = "";
+      if (cal != null) {
+        if (!ICS_CAL_RE.test(cal)) return new Response("bad key", { status: 400, headers: cors });
+        await icsKeyEnsure(env);
+        const row = await env.DB.prepare("SELECT space FROM ics_keys WHERE cal = ?1").bind(cal).first();
+        if (!row) return new Response("not found", { status: 404, headers: cors });
+        key = row.space;
+      } else {
+        if (env.ICS_LEGACY_KEY === "off") return new Response("old link, use ?cal=", { status: 410, headers: cors });
+        key = url.searchParams.get("key") || "";
+        if (!key || key.length < 8) return new Response("bad key", { status: 400, headers: cors });
+      }
       let data = await v2IcsData(env, key);
       if (!data) {
         const row = await env.DB.prepare("SELECT data FROM spaces WHERE key = ?").bind(key).first();
@@ -611,7 +657,7 @@ export default {
       return new Response(audio, { status: 200, headers: h });
     }
 
-    if (url.pathname === "/v2/push" || url.pathname === "/v2/pull" || url.pathname === "/v2/stats" || url.pathname === "/v2/snaps" || url.pathname === "/v2/snap" || url.pathname === "/v2/restore") {
+    if (url.pathname === "/v2/push" || url.pathname === "/v2/pull" || url.pathname === "/v2/stats" || url.pathname === "/v2/snaps" || url.pathname === "/v2/snap" || url.pathname === "/v2/restore" || url.pathname === "/v2/ics-key") {
       const sp = url.searchParams.get("space") || "";
       if (!KEY_RE.test(sp)) return json({ error: "bad_space_key" }, 400, cors);
       if (!env.DB) return json({ error: "db_not_bound" }, 500, cors);
@@ -622,6 +668,7 @@ export default {
         if (url.pathname === "/v2/snap" && request.method === "GET") return await snapGet(url, env, sp, cors);
         if (url.pathname === "/v2/restore" && request.method === "POST") return await snapRestore(request, env, sp, cors);
         if (url.pathname === "/v2/stats" && request.method === "GET") return await v2Stats(env, sp, cors);
+        if (url.pathname === "/v2/ics-key" && request.method === "POST") return await icsKey(request, env, sp, cors);
       } catch (e) {
         return json({ error: "db_error", detail: String((e && e.message) || e).slice(0, 300) }, 500, cors);
       }
