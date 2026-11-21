@@ -1,3 +1,7 @@
 node_modules/
 .work/
 .wrangler/
+repl.json
+broken.json
+notjson.json
+empty.json
