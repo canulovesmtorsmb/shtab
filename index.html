@@ -411,6 +411,22 @@
   .wk2-day.drop{background-color:rgba(91,124,250,.14)}
   .wk2-ev{position:absolute;border-radius:9px;background:var(--field);border:1px solid var(--line);padding:4px 7px;overflow:hidden;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.10)}
   .wk2-ev.done{opacity:.55;text-decoration:line-through}
+  .tgrps{display:flex;flex-direction:column;gap:6px}
+  .tgrp{border:1.5px solid var(--line);background:var(--client)}
+  .tgrp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:7px 10px;font-weight:600;font-size:13px}
+  .tgrp>summary::-webkit-details-marker{display:none}
+  .tgrp>summary::before{content:"›";display:inline-block;width:10px;transition:transform .15s;color:var(--ink-soft)}
+  .tgrp[open]>summary::before{transform:rotate(90deg)}
+  .tgrp .tg-n{margin-left:auto;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--line);padding:0 7px;border-radius:999px}
+  .tgrp.tg-over .tg-n{color:var(--danger);border-color:var(--danger)}
+  .tg-list{padding:0 6px 6px}
+  .tg-row{display:flex;align-items:center;gap:9px;padding:5px 6px;cursor:pointer;border-top:1px solid var(--line);font-size:13px}
+  .tg-row:hover{background:var(--field)}
+  .tg-row input{width:auto;margin:0;flex:none}
+  .tg-x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tg-d{flex:none;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .tg-d.bad{color:var(--danger);font-weight:600}
+  [data-theme^="neo"] .tgrp,[data-theme^="glass"] .tgrp{border-radius:12px;border:1px solid var(--line)}
   .dayv{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:16px;align-items:start}
   .dayv .wk2-in{min-width:0}
   .dayv .wk2-row{grid-template-columns:52px minmax(0,1fr)}
@@ -1920,6 +1936,20 @@ function renderDossier(view){var sid=state.dossierId,s=null;(state.cache.student
   if(trainers.length){var tl=el("div",{class:"list"});trainers.forEach(function(t){tl.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:t.title||"тренажёр"}),t.html?el("button",{class:"btn btn-sm btn-primary",onclick:function(){previewTrainer(t);}},"Просмотр"):el("span",{class:"chip",text:"архив"}))));});view.append(panel("Тренажёры",tl));}
   if(notes.length){var nl=el("div",{class:"list"});notes.forEach(function(n){nl.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom("notes",n,"note");}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:n.title||"заметка"})),n.text?el("div",{class:"note",text:n.text.slice(0,200)}):null));});view.append(panel("Заметки",nl));}
   if(consp.length){var cl=el("div",{class:"list"});consp.forEach(function(c){cl.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom("conspectus",c);}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:c.title||"конспект"}))));});view.append(panel("Конспекты",cl));}}
+function dashTasksPanel(){var today=todayIso(),wk=isoAddDays(today,7),open=(state.cache.tasks||[]).filter(function(t){return t&&!t.done;});
+  var G=[["over","Просрочено",function(t){return t.dueDate&&t.dueDate<today;}],["today","Сегодня",function(t){return t.dueDate===today;}],["week","На неделе",function(t){return t.dueDate>today&&t.dueDate<=wk;}],["later","Позже",function(t){return t.dueDate>wk;}],["none","Без срока",function(t){return !t.dueDate;}]];
+  var st={};try{st=JSON.parse(localStorage.getItem("shtab-dash-tgroups")||"{}")||{};}catch(e){st={};}
+  var box=el("div",{class:"tgrps"});
+  if(!open.length){box.append(el("div",{class:"empty",style:"padding:14px"},el("div",{text:"Открытых задач нет"})));}
+  G.forEach(function(g){var arr=open.filter(g[2]).sort(function(a,b){return(a.dueDate||"")<(b.dueDate||"")?-1:1;});if(!arr.length)return;
+    var isOpen=(g[0] in st)?!!st[g[0]]:(g[0]==="over"||g[0]==="today");
+    var d=el("details",{class:"tgrp tg-"+g[0]});if(isOpen)d.open=true;
+    d.addEventListener("toggle",function(){st[g[0]]=d.open;try{localStorage.setItem("shtab-dash-tgroups",JSON.stringify(st));}catch(e){}});
+    d.append(el("summary",{},el("span",{class:"tg-t",text:g[1]}),el("span",{class:"tg-n",text:String(arr.length)})));
+    var l=el("div",{class:"tg-list"});arr.forEach(function(t){var cb=el("input",{type:"checkbox","aria-label":"Готово"});cb.addEventListener("click",function(e){e.stopPropagation();});cb.addEventListener("change",function(){t.done=cb.checked;t.completedAt=cb.checked?Date.now():null;t.updatedAt=Date.now();dbPut("tasks",t).then(function(){return dbAll("tasks");}).then(function(x){state.cache.tasks=x;render();});});
+      l.append(el("div",{class:"tg-row",onclick:function(){go("tasks");}},cb,el("span",{class:"tg-x",text:t.text||"(без текста)"}),t.dueDate?el("span",{class:"tg-d"+(t.dueDate<today?" bad":""),text:fmtDM(t.dueDate)}):null));});
+    d.append(l);box.append(d);});
+  return panel("Задачи",box);}
 function renderDashboard(view){var s=computeStats();
   (function(){var today=todayIso();
     var tl=(s.todays||[]).map(function(l){return{time:lessonLocal(l).time||"",tlab:lessonTimeLabel(l),label:(refName("students",l.studentId,"name")||l.topic||"занятие"),kind:"урок"};});
@@ -1930,9 +1960,9 @@ function renderDashboard(view){var s=computeStats();
     var grid=el("div",{class:"stat-grid"},statBox("Занятий сегодня",String(tl.length)),statBox("Событий сегодня",String(te.length)),statBox("Задач к сроку",String(dueTasks.length),dueTasks.length>0),statBox("Дедлайнов сегодня",String(dueDeadlines.length),dueDeadlines.length>0));
     var body=el("div",{},grid);
     if(items.length){var l=el("div",{class:"list",style:"margin-top:12px"});items.forEach(function(it){l.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:(it.time?(it.tlab||it.time)+"  ":"")+it.label}),el("span",{class:"chip"+(it.kind==="личное"?" cap":""),text:it.kind}))));});body.append(l);}
-    if(dueTasks.length){body.append(el("div",{class:"group-h",style:"margin-top:6px",text:"Задачи к сроку"}));var lt=el("div",{class:"list"});dueTasks.slice(0,8).forEach(function(t){var over=t.dueDate<today;lt.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){go("tasks");}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:t.text}),el("span",{class:"chip"+(over?" accent":""),text:over?"просрочено":"сегодня"}))));});body.append(lt);}
-    if(!items.length&&!dueTasks.length)body.append(el("div",{class:"empty",style:"padding:16px;margin-top:10px"},el("div",{text:"На сегодня дел нет"})));
+    if(!items.length)body.append(el("div",{class:"empty",style:"padding:16px;margin-top:10px"},el("div",{text:"На сегодня дел нет"})));
     view.append(panel("Сегодня, "+today,body));})();
+  view.append(dashTasksPanel());
   view.append(panel("Деньги",el("div",{style:"display:flex;gap:11px;flex-wrap:wrap;align-items:stretch"},el("div",{style:"flex:1;min-width:260px"},el("div",{class:"stat-grid"},statBox("Доход с занятий",money(s.earned),true,"проведено: "+s.doneCnt),statBox("Получено с занятий",money(s.received),false,"долг: "+money(s.lessonDebt)),statBox("Абонементы",money(s.subPaid),false,"получено"),statBox("Заказы получено",money(s.oGot),false,"ожидается: "+money(s.oExp)),statBox("Заказы долг",money(s.orderDebt),s.orderDebt>0))),(function(){var b=statBox("Общий доход",money(s.totalPaid),true,"долг: "+money(s.totalDebt));b.setAttribute("style","width:200px;max-width:100%;display:flex;flex-direction:column;justify-content:center");return b;})())));
   view.append(el("div",{class:"row-actions",style:"margin:-6px 0 12px"},el("button",{class:"btn btn-sm",onclick:function(){state.payTab="debts";go("payments");}},"Долги и оплаты"),(function(){var h=slotHorizonMin();if(!h||h>isoAddDays(lessonTodayIso(),14))return null;return el("button",{class:"btn btn-sm btn-primary",onclick:slotExtend},"Расписание до "+fmtDM(h)+": продлить на месяц");})()));
   view.append((function(){function dbox(label,inner){return el("div",{class:"panel",style:"flex:1;min-width:300px;margin-bottom:0"},el("span",{class:"lg",text:label}),inner);}return el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"},dbox("Занятия: оплачено и долг",donut(s.received,s.lessonDebt,"Оплачено","Долг")),dbox("Заказы: оплачено и долг",donut(s.oGot,s.orderDebt,"Оплачено","Долг")),dbox("Общая: оплачено и долг",donut(s.totalPaid,s.totalDebt,"Оплачено","Долг")));})());
