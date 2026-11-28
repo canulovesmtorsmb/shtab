@@ -505,7 +505,15 @@ async function snapRestore(request, env, space, cors) {
   const label = String(body.label || "");
   const meta = await env.DB.prepare("SELECT label FROM snaps WHERE space = ?1 AND label = ?2").bind(space, label).first();
   if (!meta) return json({ error: "no_such_snapshot" }, 404, cors);
-  const now = Date.now(), undo = mskStamp(now);
+  // Метка снимка «до восстановления» должна быть новой: два восстановления в одну секунду
+  // иначе сливаются в один снимок, и отмена отката подмешивает чужие версии.
+  const now = Date.now();
+  let undo = mskStamp(now);
+  for (let k = 1; k < 120; k++) {
+    const busy = await env.DB.prepare("SELECT 1 AS x FROM snaps WHERE space = ?1 AND label = ?2").bind(space, undo).first();
+    if (!busy) break;
+    undo = mskStamp(now + k * 1000);
+  }
   await snapTake(env, space, undo, "before-restore");
   const res = await env.DB.batch([
     env.DB.prepare("INSERT INTO revs (space, rev) VALUES (?1, 1) ON CONFLICT (space) DO UPDATE SET rev = rev + 1").bind(space),
