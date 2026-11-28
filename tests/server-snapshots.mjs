@@ -61,6 +61,9 @@ sql(`INSERT INTO snaps (space, label, at, rev, n, bytes, kind) VALUES ('${SPACE}
 const undo = r.j.undo;
 r = await restore(undo, "ВЕРНУТЬ");
 st = await state();
+console.log("DEBUG undo=", undo, "r=", JSON.stringify(r), "L1=", JSON.stringify(st["lessons/L1"]), "L2=", JSON.stringify(st["lessons/L2"]), "L3=", JSON.stringify(st["lessons/L3"]));
+console.log("DEBUG snaps", JSON.stringify(await snaps()));
+console.log("DEBUG vers", JSON.stringify(rows(`SELECT store,id,upd,first_day,last_day,substr(data,1,60) AS d FROM snapvers WHERE space='${SPACE}' ORDER BY id,upd`)));
 ok(r.status === 200 && st["lessons/L1"].d.topic === "новая" && st["lessons/L3"].x === 0 && st["lessons/L2"].x === 1, "отмена отката: L1 новая, L3 снова есть, L2 снова удалена");
 ok(!(await snaps()).some((x) => x.label === OLD) && rows(`SELECT COUNT(*) AS n FROM snapvers WHERE space='${SPACE}' AND id='OLDV'`)[0].n === 0, "снимок старше 60 дней и его версии удалены");
 ok(rows(`SELECT COUNT(*) AS n FROM snaps WHERE space='${SPACE}'`)[0].n >= 4, "свежие снимки на месте");
