@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src https://shtab-sync.siroqmanpilot.workers.dev; base-uri 'none'; form-action 'none'; frame-src blob:; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://shtab-sync.siroqmanpilot.workers.dev; base-uri 'none'; form-action 'none'; frame-src blob:; frame-ancestors 'none'; manifest-src 'self'; worker-src 'self'">
 <meta name="referrer" content="no-referrer">
 <title>ШТАБ.EXE</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -411,6 +411,98 @@
   .wk2-day.drop{background-color:rgba(91,124,250,.14)}
   .wk2-ev{position:absolute;border-radius:9px;background:var(--field);border:1px solid var(--line);padding:4px 7px;overflow:hidden;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.10)}
   .wk2-ev.done{opacity:.55;text-decoration:line-through}
+  .mat{display:grid;grid-template-columns:290px minmax(0,1fr);gap:14px;align-items:start}
+  .mat .panel{margin-bottom:0}
+  .mat-l{position:sticky;top:10px}
+  .mat-gr{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 8px}
+  .mat-gr .chip{cursor:pointer;min-width:28px;text-align:center}
+  .mat-gr .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .mat-gr .chip.off{opacity:.45}
+  .mat-sj{display:flex;gap:6px;margin-bottom:8px}
+  .mat-tree{margin-top:8px;max-height:calc(100vh - 330px);min-height:200px;overflow:auto}
+  .mat-fold{display:none;width:100%;margin-top:6px}
+  .mt-sec{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft);margin:10px 0 3px 2px}
+  .mt-t{padding:5px 8px;cursor:pointer;font-size:13px;line-height:1.3}
+  .mt-t:hover{background:var(--field)}
+  .mt-t.on{background:var(--accent);color:var(--accent-ink)}
+  .mat-title{margin:4px 0 8px;font-size:17px}
+  .mat-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+  .mat-tabs{display:flex;gap:5px;flex-wrap:wrap}
+  .mat-tabs .chip{cursor:pointer}
+  .mat-tabs .chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .mat-acts{margin-left:auto}
+  .mat-th p{margin:6px 0;line-height:1.55}
+  .mt-h{font-weight:700;margin:10px 0 4px}
+  .mat-th ol,.mat-th ul,.mat-ans ol{margin:4px 0 6px 20px;padding:0}
+  .mat-th li,.mat-ans li{margin:3px 0}
+  .mt-note{color:var(--ink-soft)}
+  .mat-tasks{margin:0 0 0 20px;padding:0}
+  .mat-tasks>li{margin:0 0 12px}
+  .mt-q{font-weight:600;line-height:1.45}
+  .mt-inline{margin-top:4px;line-height:1.8;letter-spacing:.02em}
+  .mt-items{margin:4px 0 0 18px;padding:0}
+  .mat-pre{white-space:pre-wrap;font-family:var(--ui);font-size:12px;background:var(--field);padding:8px;max-height:200px;overflow:auto}
+  [data-theme^="neo"] .mt-t,[data-theme^="glass"] .mt-t{border-radius:8px}
+  @media (max-width:740px){.mat{grid-template-columns:1fr}.mat-l{position:static}.mat-tree{max-height:none}
+.mat-fold{display:block}
+.mat-l.fold .mat-tree,.mat-l.fold input[type=search]{display:none}.mat-acts{margin-left:0}}
+  .mstrip{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border:1.5px solid var(--line);background:var(--client)}
+  .mstrip .ms-t{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-right:4px}
+  .mstrip .ms-c{display:flex;align-items:baseline;gap:7px}
+  .mstrip .ms-k{font-size:12px;color:var(--ink-soft)}
+  .mstrip b{font-size:18px}
+  .mstrip b.neg{color:var(--danger)}
+  .mstrip b.pos{color:var(--ok)}
+  .mstrip .ms-op{color:var(--ink-soft);font-size:16px}
+  [data-theme^="neo"] .mstrip{border:none;border-radius:14px;box-shadow:5px 5px 11px var(--nrd),-5px -5px 11px var(--nrl)}
+  [data-theme^="glass"] .mstrip{border-radius:14px;border:1px solid var(--line)}
+  [data-theme="w95"] .mstrip{border:0;background:#fff;box-shadow:var(--w-field)}
+  svg.inc{width:100%;height:200px;display:block}
+  .inc-box{position:relative}
+  .inc-avgl{position:absolute;right:4px;transform:translateY(-120%);font-size:11px;color:var(--ink-soft);background:var(--client);padding:0 4px;border-radius:4px}
+  .inc-labs{position:relative;height:16px;font-size:11px;color:var(--ink-soft)}
+  .inc-labs span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .inc-bar{fill:var(--accent);cursor:pointer}
+  .inc-bar.low{fill:var(--warn)}
+  .inc-bar.cur{fill:var(--accent);opacity:.45}
+  .inc-bar:hover{opacity:.8}
+  .inc-avg{stroke:var(--ink-soft);stroke-dasharray:5 4;stroke-width:1.2}
+  .inc-info{font-size:12.5px;margin-top:6px;min-height:18px}
+  .inc-info span{color:var(--ink-soft)}
+  .inc-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-soft);margin-top:6px;align-items:center}
+  .inc-leg .sw{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+  .inc-leg .sw.a{background:var(--accent)}.inc-leg .sw.w{background:var(--warn)}.inc-leg .sw.c{background:var(--accent);opacity:.45}
+  .pie-pair{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .pie-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .pie-row svg.pie{width:140px;height:140px;flex:none}
+  .pie-leg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:3px;font-size:12px}
+  .pl-it{display:flex;align-items:center;gap:7px;min-width:0}
+  .pl-it .sw{width:10px;height:10px;flex:none}
+  .pl-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pl-v{flex:none;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .pie-all{margin-top:8px;font-size:12px}
+  .pie-all summary{cursor:pointer;color:var(--ink-soft);list-style:none}
+  .pie-all summary::-webkit-details-marker{display:none}
+  .pie-all summary::before{content:"› "}
+  .pie-all[open] summary::before{content:"⌄ "}
+  .pie-list{display:flex;flex-direction:column;gap:2px;max-height:260px;overflow:auto;margin-top:6px;padding-right:4px}
+  .pie-pair .metric-toggle{margin-bottom:8px}
+  .tgrps{display:flex;flex-direction:column;gap:6px}
+  .tgrp{border:1.5px solid var(--line);background:var(--client)}
+  .tgrp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;padding:7px 10px;font-weight:600;font-size:13px}
+  .tgrp>summary::-webkit-details-marker{display:none}
+  .tgrp>summary::before{content:"›";display:inline-block;width:10px;transition:transform .15s;color:var(--ink-soft)}
+  .tgrp[open]>summary::before{transform:rotate(90deg)}
+  .tgrp .tg-n{margin-left:auto;font-size:11.5px;color:var(--ink-soft);border:1px solid var(--line);padding:0 7px;border-radius:999px}
+  .tgrp.tg-over .tg-n{color:var(--danger);border-color:var(--danger)}
+  .tg-list{padding:0 6px 6px}
+  .tg-row{display:flex;align-items:center;gap:9px;padding:5px 6px;cursor:pointer;border-top:1px solid var(--line);font-size:13px}
+  .tg-row:hover{background:var(--field)}
+  .tg-row input{width:auto;margin:0;flex:none}
+  .tg-x{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tg-d{flex:none;font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .tg-d.bad{color:var(--danger);font-weight:600}
+  [data-theme^="neo"] .tgrp,[data-theme^="glass"] .tgrp{border-radius:12px;border:1px solid var(--line)}
   .dayv{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,1fr);gap:16px;align-items:start}
   .dayv .wk2-in{min-width:0}
   .dayv .wk2-row{grid-template-columns:52px minmax(0,1fr)}
@@ -711,10 +803,10 @@ var GROUPS=[
   {id:"orders",label:"Заказы",mods:["orders","orderClients"]},
   {id:"blog",label:"Блогинг",mods:["blogData","blogPosts","blogScripts","blogTools","blogCalc","blogCRM","blogManager"]},
   {id:"org",label:"Орг",mods:["calendar","tasks","habits","notes","conspectus","contacts","areas"]},
-  {id:"arsenal",label:"Арсенал",mods:["tools","radar"]},
+  {id:"arsenal",label:"Арсенал",mods:["materials","tools","radar"]},
   {id:"utils",label:"Утилиты",mods:["utils"]}
 ];
-var MODLABEL={payments:"Оплаты",dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
+var MODLABEL={materials:"Материалы 1–11",payments:"Оплаты",dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
 function modLabel(m){return COL[m]?COL[m].label:(MODLABEL[m]||m);}
 function modStore(m){if(COL[m])return m;if(m==="calendar")return"events";if(m==="trainers")return"trainers";if(m==="tasks")return"tasks";if(m==="habits")return"habits";if(m==="notes")return"notes";return null;}
 function groupOf(mod){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].mods.indexOf(mod)>=0)return GROUPS[i].id;return"overview";}
@@ -770,6 +862,7 @@ function render(){var _sy=window.scrollY;requestAnimationFrame(function(){window
   if(a==="calendar"){addBtn.textContent="+ Событие";return renderCalendar(view);}
   if(a==="payments"){addBtn.style.visibility="hidden";return renderPayments(view);}
   if(a==="trainers"){addBtn.style.visibility="hidden";return renderTrainers(view);}
+  if(a==="materials"){addBtn.style.visibility="hidden";return renderMaterials(view);}
   if(a==="tasks"){addBtn.style.visibility="hidden";return renderTasks(view);}
   if(a==="habits"){addBtn.style.visibility="hidden";return renderHabits(view);}
   if(a==="notes"){addBtn.style.visibility="hidden";return renderNotes(view);}
@@ -1878,8 +1971,38 @@ function computeStats(){var lessons=state.cache.lessons||[],today=todayIso(),ear
   return{earned:earned,received:received,lessonDebt:lessonDebt,planned:planned,doneCnt:doneCnt,subPaid:subPaid,oExp:oExp,oGot:oGot,orderDebt:orderDebt,oWork:oWork,radarIn:radarIn,tasksOpen:tasksOpen,deadlines:dl,todays:todays,lpById:lpById,ldById:ldById,opById:opById,odById:odById,totalPaid:received+subPaid+oGot,totalDebt:lessonDebt+orderDebt};}
 
 function barChart(rows,opt){opt=opt||{};var data=rows.slice();if(opt.filterZero)data=data.filter(function(r){return r.val>0;});if(opt.sort)data.sort(function(a,b){return b.val-a.val;});if(opt.top)data=data.slice(0,opt.top);if(!data.length)return el("div",{class:"empty",style:"padding:18px"},el("div",{text:opt.empty||"Нет данных"}));var max=0;data.forEach(function(r){if(r.val>max)max=r.val;});if(max<=0)max=1;var wrap=el("div",{class:"barchart"});data.forEach(function(r){var pct=Math.max(r.val>0?3:0,Math.round(r.val/max*100));wrap.append(el("div",{class:"barrow"},el("span",{class:"barlabel",text:r.name}),el("div",{class:"bartrack"},el("div",{class:"barfill"+(r.val>0?"":" zero"),style:"width:"+pct+"%"})),el("span",{class:"barval",text:r.label||money(r.val)})));});return wrap;}
+function moneyShort(v){v=Number(v)||0;var a=Math.abs(v);function f(x,d){return x.toFixed(d).replace(".",",").replace(/,0+$/,"");}if(a>=1e6)return f(v/1e6,a>=1e7?1:2)+" млн ₽";if(a>=1e4)return Math.round(v/1e3)+" тыс ₽";return money(v);}
+var PIE_COLORS=["#5b7cfa","#2e9e5b","#c5870c","#8e6bd8","#d0675f","#3aa0b8"];
+function pieDonut(rows,opt){opt=opt||{};var data=rows.filter(function(r){return r.val>0;}).sort(function(a,b){return b.val-a.val;});if(!data.length)return el("div",{class:"empty",style:"padding:18px"},el("div",{text:opt.empty||"Нет данных"}));
+  var top=data.slice(0,6),rest=data.slice(6),total=0;data.forEach(function(r){total+=r.val;});var segs=top.map(function(r,i){return{name:r.name,val:r.val,label:r.label,c:PIE_COLORS[i]};});if(rest.length){var rv=0;rest.forEach(function(r){rv+=r.val;});segs.push({name:"Остальные ("+rest.length+")",val:rv,c:"var(--ink-mut,#9aa3b5)"});}
+  var cx=70,cy=70,rO=62,rI=40,a=0,svgEl=svg("svg",{class:"chartsvg pie",viewBox:"0 0 140 140",role:"img"});svgEl.append(svg("title",{text:opt.title||"Распределение"}));
+  function pol(r,ang){var rad=(ang-90)*Math.PI/180;return[Math.round((cx+r*Math.cos(rad))*100)/100,Math.round((cy+r*Math.sin(rad))*100)/100];}
+  segs.forEach(function(sg){var a1=a+sg.val/total*360;if(segs.length===1){svgEl.append(svg("circle",{cx:cx,cy:cy,r:(rO+rI)/2,style:"fill:none;stroke:"+sg.c+";stroke-width:"+(rO-rI)}));}else{var p0=pol(rO,a),p1=pol(rO,a1),p2=pol(rI,a1),p3=pol(rI,a),lg=(a1-a)>180?1:0;var path=svg("path",{d:"M"+p0[0]+" "+p0[1]+" A"+rO+" "+rO+" 0 "+lg+" 1 "+p1[0]+" "+p1[1]+" L"+p2[0]+" "+p2[1]+" A"+rI+" "+rI+" 0 "+lg+" 0 "+p3[0]+" "+p3[1]+" Z",style:"fill:"+sg.c+";stroke:var(--client);stroke-width:1"});path.append(svg("title",{text:sg.name+": "+(sg.label||money(sg.val))}));svgEl.append(path);}a=a1;});
+  var ctr=moneyShort(total),fs=ctr.length>9?11:13;svgEl.append(svg("text",{x:cx,y:cy+2,"text-anchor":"middle",fill:"var(--ink)","font-size":String(fs),"font-weight":"700",style:"font-family:var(--ui)",text:opt.centerText||ctr}),svg("text",{x:cx,y:cy+15,"text-anchor":"middle",fill:"var(--ink-soft)","font-size":"9",style:"font-family:var(--ui)",text:opt.centerSub||"всего"}));
+  var leg=el("div",{class:"pie-leg"});segs.forEach(function(sg){leg.append(el("div",{class:"pl-it"},el("span",{class:"sw",style:"background:"+sg.c}),el("span",{class:"pl-n",text:sg.name}),el("span",{class:"pl-v",text:sg.label||moneyShort(sg.val)})));});
+  var full=el("details",{class:"pie-all"});full.append(el("summary",{text:"Весь список ("+data.length+")"}));var fl=el("div",{class:"pie-list"});data.forEach(function(r){fl.append(el("div",{class:"pl-it"},el("span",{class:"pl-n",text:r.name}),el("span",{class:"pl-v",text:r.label||money(r.val)})));});full.append(fl);
+  return el("div",{class:"pie-wrap"},el("div",{class:"pie-row"},svgEl,leg),full);}
+// Доход по датам: проведённые занятия (без абонементных), оплаты абонементов, полученное по заказам.
+function incomeEntries(){var out=[];(state.cache.lessons||[]).forEach(function(l){if(!l||l.noCount||l.status!=="done"||l.coveredBySub||!l.date)return;var c=Number(l.cost)||0;if(c)out.push({d:String(l.date).slice(0,10),v:c,k:"l"});});
+  (state.cache.subs||[]).forEach(function(x){var c=Number(x.amount)||0;if(c&&x.date)out.push({d:String(x.date).slice(0,10),v:c,k:"l"});});
+  (state.cache.orders||[]).forEach(function(o){var c=Number(o.paid)||0;if(!c)return;var d=o.paidAt||(o.createdAt?devIsoMs(o.createdAt):"");if(d)out.push({d:String(d).slice(0,10),v:c,k:"o"});});return out;}
+function monthIncome(y,m){var pref=y+"-"+String(m+1).padStart(2,"0"),r={l:0,o:0};incomeEntries().forEach(function(e){if(e.d.indexOf(pref)===0)r[e.k]+=e.v;});return r;}
+function incomeChart(){var mode=state.incMode==="weeks"?"weeks":"months",now=new Date(),buckets=[];
+  if(mode==="months"){for(var i=6;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);buckets.push({key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),name:MONSHORT[d.getMonth()]+(d.getMonth()===0||i===6?" "+String(d.getFullYear()).slice(2):""),l:0,o:0,cur:i===0});}}
+  else{var start=new Date(now.getFullYear(),now.getMonth()-6,1);start=weekStart(start);var w=weekStart(now);for(var t=new Date(start.getTime());t<=w;t=addDays(t,7)){buckets.push({key:dToIso(t),end:dToIso(addDays(t,6)),name:fmtDM(dToIso(t)),l:0,o:0,cur:dToIso(t)===dToIso(w)});}}
+  incomeEntries().forEach(function(e){for(var i=0;i<buckets.length;i++){var b=buckets[i];if(mode==="months"?e.d.indexOf(b.key)===0:(e.d>=b.key&&e.d<=b.end)){b[e.k]+=e.v;return;}}});
+  buckets.forEach(function(b){b.v=b.l+b.o;});
+  var full=buckets.filter(function(b){return !b.cur;}),avg=full.length?full.reduce(function(a,b){return a+b.v;},0)/full.length:0,max=Math.max(avg,1);buckets.forEach(function(b){if(b.v>max)max=b.v;});
+  var labs=el("div",{class:"inc-labs"}),avgEl=null,W=640,H=200,pl=8,pr=8,pt=14,pb=2,n=buckets.length,bw=(W-pl-pr)/n,sv=svg("svg",{class:"chartsvg inc",viewBox:"0 0 "+W+" "+H,role:"img",preserveAspectRatio:"none"});sv.append(svg("title",{text:"Доход по "+(mode==="months"?"месяцам":"неделям")}));
+  var info=el("div",{class:"inc-info"});function show(b){clear(info);info.append(el("b",{text:(mode==="months"?b.name:fmtDM(b.key)+" – "+fmtDM(b.end))+": "+money(b.v)}),el("span",{text:"  ученики "+money(b.l)+" · заказы "+money(b.o)+(avg&&!b.cur?(b.v<avg?" · ниже среднего на "+money(Math.round(avg-b.v)):" · выше среднего"):"")}));}
+  buckets.forEach(function(b,i){var h=Math.round((H-pt-pb)*b.v/max),x=pl+i*bw+bw*0.15,y=H-pb-h,low=avg>0&&!b.cur&&b.v<avg;var r=svg("rect",{x:x,y:y,width:Math.max(2,bw*0.7),height:Math.max(h,b.v>0?2:0),rx:3,class:"inc-bar"+(low?" low":"")+(b.cur?" cur":"")});r.append(svg("title",{text:(mode==="months"?b.name:fmtDM(b.key))+": "+money(b.v)+" (ученики "+money(b.l)+", заказы "+money(b.o)+")"}));r.addEventListener("mouseenter",function(){show(b);});r.addEventListener("click",function(){show(b);});sv.append(r);
+    labs.append(el("span",{style:"left:"+((pl+i*bw+bw/2)/W*100)+"%",text:(mode==="months"||i%3===0||b.cur)?b.name:""}));});
+  if(avg>0){var ay=H-pb-Math.round((H-pt-pb)*avg/max);sv.append(svg("line",{x1:pl,x2:W-pr,y1:ay,y2:ay,class:"inc-avg","vector-effect":"non-scaling-stroke"}));avgEl=el("span",{class:"inc-avgl",style:"top:"+(ay/H*100)+"%",text:"среднее "+moneyShort(Math.round(avg))});}
+  var last=buckets[buckets.length-1];show(full.length?full[full.length-1]:last);
+  var tg=el("div",{class:"metric-toggle"},el("button",{class:"btn btn-sm"+(mode==="months"?" btn-primary":""),onclick:function(){state.incMode="months";render();}},"Месяцы"),el("button",{class:"btn btn-sm"+(mode==="weeks"?" btn-primary":""),onclick:function(){state.incMode="weeks";render();}},"Недели"));
+  return panel("Доход: где проседаю",el("div",{},tg,el("div",{class:"inc-box"},sv,avgEl),labs,info,el("div",{class:"inc-leg"},el("span",{},el("i",{class:"sw a"}),"выше среднего"),el("span",{},el("i",{class:"sw w"}),"ниже среднего"),el("span",{},el("i",{class:"sw c"}),"текущий (неполный)"),el("span",{class:"mut",text:"Занятия, абонементы и полученное по заказам"}))));}
 function svgBars(rows,emptyMsg){return barChart(rows,{sort:true,filterZero:true,top:14,empty:emptyMsg});}
-function donut(paid,debt,lpaid,ldebt){var total=paid+debt;if(total<=0)return el("div",{class:"empty",style:"padding:18px"},el("div",{text:"Нет данных"}));var cx=90,cy=90,rO=78,rI=46;function pol(r,a){var rad=(a-90)*Math.PI/180;return[Math.round((cx+r*Math.cos(rad))*100)/100,Math.round((cy+r*Math.sin(rad))*100)/100];}function slice(a0,a1,fill){var p0=pol(rO,a0),p1=pol(rO,a1),p2=pol(rI,a1),p3=pol(rI,a0),lg=(a1-a0)>180?1:0;return svg("path",{d:"M"+p0[0]+" "+p0[1]+" A"+rO+" "+rO+" 0 "+lg+" 1 "+p1[0]+" "+p1[1]+" L"+p2[0]+" "+p2[1]+" A"+rI+" "+rI+" 0 "+lg+" 0 "+p3[0]+" "+p3[1]+" Z",style:"fill:"+fill+";stroke:var(--line);stroke-width:1.5"});}var s=svg("svg",{class:"chartsvg ds",viewBox:"0 0 180 180",role:"img"});s.append(svg("title",{text:"Оплачено и долг"}));if(debt<=0)s.append(svg("circle",{cx:cx,cy:cy,r:(rO+rI)/2,style:"fill:none;stroke:var(--ok);stroke-width:"+(rO-rI)}));else if(paid<=0)s.append(svg("circle",{cx:cx,cy:cy,r:(rO+rI)/2,style:"fill:none;stroke:var(--accent);stroke-width:"+(rO-rI)}));else{var pa=paid/total*360;s.append(slice(0,pa,"var(--ok)"),slice(pa,360,"var(--accent)"));}s.append(svg("circle",{cx:cx,cy:cy,r:rO,style:"fill:none;stroke:var(--line);stroke-width:1.5"}),svg("circle",{cx:cx,cy:cy,r:rI,style:"fill:none;stroke:var(--line);stroke-width:1.5"}));s.append(svg("text",{x:cx,y:cy-1,"text-anchor":"middle",fill:"var(--ink)","font-size":"14","font-weight":"700",text:money(total)}),svg("text",{x:cx,y:cy+14,"text-anchor":"middle",fill:"var(--ink-soft)","font-size":"11",text:"всего"}));function pct(x){return total>0?Math.round(x/total*100)+"%":"0%";}var leg=el("div",{class:"legend"},el("div",{class:"it"},el("span",{class:"sw",style:"background:var(--ok)"}),el("span",{},lpaid+": ",el("b",{text:money(paid)})),el("span",{class:"pc",text:pct(paid)})),el("div",{class:"it"},el("span",{class:"sw",style:"background:var(--accent)"}),el("span",{},ldebt+": ",el("b",{text:money(debt)})),el("span",{class:"pc",text:pct(debt)})));return el("div",{class:"donut-row"},s,leg);}
+function donut(paid,debt,lpaid,ldebt){var total=paid+debt;if(total<=0)return el("div",{class:"empty",style:"padding:18px"},el("div",{text:"Нет данных"}));var cx=90,cy=90,rO=78,rI=46;function pol(r,a){var rad=(a-90)*Math.PI/180;return[Math.round((cx+r*Math.cos(rad))*100)/100,Math.round((cy+r*Math.sin(rad))*100)/100];}function slice(a0,a1,fill){var p0=pol(rO,a0),p1=pol(rO,a1),p2=pol(rI,a1),p3=pol(rI,a0),lg=(a1-a0)>180?1:0;return svg("path",{d:"M"+p0[0]+" "+p0[1]+" A"+rO+" "+rO+" 0 "+lg+" 1 "+p1[0]+" "+p1[1]+" L"+p2[0]+" "+p2[1]+" A"+rI+" "+rI+" 0 "+lg+" 0 "+p3[0]+" "+p3[1]+" Z",style:"fill:"+fill+";stroke:var(--line);stroke-width:1.5"});}var s=svg("svg",{class:"chartsvg ds",viewBox:"0 0 180 180",role:"img"});s.append(svg("title",{text:"Оплачено и долг"}));if(debt<=0)s.append(svg("circle",{cx:cx,cy:cy,r:(rO+rI)/2,style:"fill:none;stroke:var(--ok);stroke-width:"+(rO-rI)}));else if(paid<=0)s.append(svg("circle",{cx:cx,cy:cy,r:(rO+rI)/2,style:"fill:none;stroke:var(--accent);stroke-width:"+(rO-rI)}));else{var pa=paid/total*360;s.append(slice(0,pa,"var(--ok)"),slice(pa,360,"var(--accent)"));}s.append(svg("circle",{cx:cx,cy:cy,r:rO,style:"fill:none;stroke:var(--line);stroke-width:1.5"}),svg("circle",{cx:cx,cy:cy,r:rI,style:"fill:none;stroke:var(--line);stroke-width:1.5"}));s.append(svg("text",{x:cx,y:cy-1,"text-anchor":"middle",fill:"var(--ink)","font-size":"14","font-weight":"700",text:moneyShort(total)}),svg("text",{x:cx,y:cy+14,"text-anchor":"middle",fill:"var(--ink-soft)","font-size":"11",text:"всего"}));function pct(x){return total>0?Math.round(x/total*100)+"%":"0%";}var leg=el("div",{class:"legend"},el("div",{class:"it"},el("span",{class:"sw",style:"background:var(--ok)"}),el("span",{},lpaid+": ",el("b",{text:money(paid)})),el("span",{class:"pc",text:pct(paid)})),el("div",{class:"it"},el("span",{class:"sw",style:"background:var(--accent)"}),el("span",{},ldebt+": ",el("b",{text:money(debt)})),el("span",{class:"pc",text:pct(debt)})));return el("div",{class:"donut-row"},s,leg);}
 function panel(label,inner){return el("div",{class:"panel"},el("span",{class:"lg",text:label}),inner);}
 function statBox(k,v,acc,sub){return el("div",{class:"stat"},el("div",{class:"k",text:k}),el("div",{class:"v"+(acc?" acc":""),text:v}),sub?el("div",{class:"sub",text:sub}):null);}
 function monthStats(y,m){var pref=y+"-"+String(m+1).padStart(2,"0"),today=todayIso(),doneCost=0,paid=0,debt=0,planned=0,byWeek=[0,0,0,0,0,0];
@@ -1920,7 +2043,28 @@ function renderDossier(view){var sid=state.dossierId,s=null;(state.cache.student
   if(trainers.length){var tl=el("div",{class:"list"});trainers.forEach(function(t){tl.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:t.title||"тренажёр"}),t.html?el("button",{class:"btn btn-sm btn-primary",onclick:function(){previewTrainer(t);}},"Просмотр"):el("span",{class:"chip",text:"архив"}))));});view.append(panel("Тренажёры",tl));}
   if(notes.length){var nl=el("div",{class:"list"});notes.forEach(function(n){nl.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom("notes",n,"note");}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:n.title||"заметка"})),n.text?el("div",{class:"note",text:n.text.slice(0,200)}):null));});view.append(panel("Заметки",nl));}
   if(consp.length){var cl=el("div",{class:"list"});consp.forEach(function(c){cl.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom("conspectus",c);}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:c.title||"конспект"}))));});view.append(panel("Конспекты",cl));}}
-function renderDashboard(view){var s=computeStats();
+function dashTasksPanel(){var today=todayIso(),wk=isoAddDays(today,7),open=(state.cache.tasks||[]).filter(function(t){return t&&!t.done;});
+  var G=[["over","Просрочено",function(t){return t.dueDate&&t.dueDate<today;}],["today","Сегодня",function(t){return t.dueDate===today;}],["week","На неделе",function(t){return t.dueDate>today&&t.dueDate<=wk;}],["later","Позже",function(t){return t.dueDate>wk;}],["none","Без срока",function(t){return !t.dueDate;}]];
+  var st={};try{st=JSON.parse(localStorage.getItem("shtab-dash-tgroups")||"{}")||{};}catch(e){st={};}
+  var box=el("div",{class:"tgrps"});
+  if(!open.length){box.append(el("div",{class:"empty",style:"padding:14px"},el("div",{text:"Открытых задач нет"})));}
+  G.forEach(function(g){var arr=open.filter(g[2]).sort(function(a,b){return(a.dueDate||"")<(b.dueDate||"")?-1:1;});if(!arr.length)return;
+    var isOpen=(g[0] in st)?!!st[g[0]]:(g[0]==="over"||g[0]==="today");
+    var d=el("details",{class:"tgrp tg-"+g[0]});if(isOpen)d.open=true;
+    d.addEventListener("toggle",function(){st[g[0]]=d.open;try{localStorage.setItem("shtab-dash-tgroups",JSON.stringify(st));}catch(e){}});
+    d.append(el("summary",{},el("span",{class:"tg-t",text:g[1]}),el("span",{class:"tg-n",text:String(arr.length)})));
+    var l=el("div",{class:"tg-list"});arr.forEach(function(t){var cb=el("input",{type:"checkbox","aria-label":"Готово"});cb.addEventListener("click",function(e){e.stopPropagation();});cb.addEventListener("change",function(){t.done=cb.checked;t.completedAt=cb.checked?Date.now():null;t.updatedAt=Date.now();dbPut("tasks",t).then(function(){return dbAll("tasks");}).then(function(x){state.cache.tasks=x;render();});});
+      l.append(el("div",{class:"tg-row",onclick:function(){go("tasks");}},cb,el("span",{class:"tg-x",text:t.text||"(без текста)"}),t.dueDate?el("span",{class:"tg-d"+(t.dueDate<today?" bad":""),text:fmtDM(t.dueDate)}):null));});
+    d.append(l);box.append(d);});
+  return panel("Задачи",box);}
+function monthStrip(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),pref=y+"-"+String(m+1).padStart(2,"0"),inc=monthIncome(y,m),got=inc.l+inc.o,spent=0;
+  (state.cache.expenses||[]).forEach(function(x){if(x&&String(x.date||"").indexOf(pref)===0)spent+=Number(x.amountRub!=null?x.amountRub:x.amount)||0;});
+  var left=got-spent;
+  return el("div",{class:"mstrip"},el("span",{class:"ms-t",text:MON[m].charAt(0).toUpperCase()+MON[m].slice(1)}),
+    el("span",{class:"ms-c"},el("span",{class:"ms-k",text:"Пришло"}),el("b",{text:money(got)})),el("span",{class:"ms-op",text:"−"}),
+    el("span",{class:"ms-c",style:"cursor:pointer",onclick:function(){go("expenses");}},el("span",{class:"ms-k",text:"Ушло"}),el("b",{text:money(spent)})),el("span",{class:"ms-op",text:"="}),
+    el("span",{class:"ms-c"},el("span",{class:"ms-k",text:"Осталось"}),el("b",{class:left<0?"neg":"pos",text:money(left)})));}
+function renderDashboard(view){var s=computeStats();view.append(monthStrip());
   (function(){var today=todayIso();
     var tl=(s.todays||[]).map(function(l){return{time:lessonLocal(l).time||"",tlab:lessonTimeLabel(l),label:(refName("students",l.studentId,"name")||l.topic||"занятие"),kind:"урок"};});
     var te=[];eventsOn(today,false).forEach(function(o){var e=o.ev;te.push({time:(o.lt!=null?o.lt:(e.time||"")),label:(e.title||e.type||"событие")+(e.topic?": "+e.topic:""),kind:(e.scope==="personal"?"личное":(e.scope==="school"?"школа":"событие"))});});
@@ -1930,12 +2074,13 @@ function renderDashboard(view){var s=computeStats();
     var grid=el("div",{class:"stat-grid"},statBox("Занятий сегодня",String(tl.length)),statBox("Событий сегодня",String(te.length)),statBox("Задач к сроку",String(dueTasks.length),dueTasks.length>0),statBox("Дедлайнов сегодня",String(dueDeadlines.length),dueDeadlines.length>0));
     var body=el("div",{},grid);
     if(items.length){var l=el("div",{class:"list",style:"margin-top:12px"});items.forEach(function(it){l.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:(it.time?(it.tlab||it.time)+"  ":"")+it.label}),el("span",{class:"chip"+(it.kind==="личное"?" cap":""),text:it.kind}))));});body.append(l);}
-    if(dueTasks.length){body.append(el("div",{class:"group-h",style:"margin-top:6px",text:"Задачи к сроку"}));var lt=el("div",{class:"list"});dueTasks.slice(0,8).forEach(function(t){var over=t.dueDate<today;lt.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){go("tasks");}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:t.text}),el("span",{class:"chip"+(over?" accent":""),text:over?"просрочено":"сегодня"}))));});body.append(lt);}
-    if(!items.length&&!dueTasks.length)body.append(el("div",{class:"empty",style:"padding:16px;margin-top:10px"},el("div",{text:"На сегодня дел нет"})));
+    if(!items.length)body.append(el("div",{class:"empty",style:"padding:16px;margin-top:10px"},el("div",{text:"На сегодня дел нет"})));
     view.append(panel("Сегодня, "+today,body));})();
+  view.append(dashTasksPanel());
   view.append(panel("Деньги",el("div",{style:"display:flex;gap:11px;flex-wrap:wrap;align-items:stretch"},el("div",{style:"flex:1;min-width:260px"},el("div",{class:"stat-grid"},statBox("Доход с занятий",money(s.earned),true,"проведено: "+s.doneCnt),statBox("Получено с занятий",money(s.received),false,"долг: "+money(s.lessonDebt)),statBox("Абонементы",money(s.subPaid),false,"получено"),statBox("Заказы получено",money(s.oGot),false,"ожидается: "+money(s.oExp)),statBox("Заказы долг",money(s.orderDebt),s.orderDebt>0))),(function(){var b=statBox("Общий доход",money(s.totalPaid),true,"долг: "+money(s.totalDebt));b.setAttribute("style","width:200px;max-width:100%;display:flex;flex-direction:column;justify-content:center");return b;})())));
   view.append(el("div",{class:"row-actions",style:"margin:-6px 0 12px"},el("button",{class:"btn btn-sm",onclick:function(){state.payTab="debts";go("payments");}},"Долги и оплаты"),(function(){var h=slotHorizonMin();if(!h||h>isoAddDays(lessonTodayIso(),14))return null;return el("button",{class:"btn btn-sm btn-primary",onclick:slotExtend},"Расписание до "+fmtDM(h)+": продлить на месяц");})()));
   view.append((function(){function dbox(label,inner){return el("div",{class:"panel",style:"flex:1;min-width:300px;margin-bottom:0"},el("span",{class:"lg",text:label}),inner);}return el("div",{style:"display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"},dbox("Занятия: оплачено и долг",donut(s.received,s.lessonDebt,"Оплачено","Долг")),dbox("Заказы: оплачено и долг",donut(s.oGot,s.orderDebt,"Оплачено","Долг")),dbox("Общая: оплачено и долг",donut(s.totalPaid,s.totalDebt,"Оплачено","Долг")));})());
+  view.append(incomeChart());
   var lpName=function(id){return id==="__none"?"Без ученика":(refName("students",id,"name")||"Ученик");};
   var opName=function(id){if(String(id).indexOf("__o_")===0){var o=(state.cache.orders||[]).filter(function(x){return x.id===String(id).slice(4);})[0];return o?(o.topic||"заказ"):"заказ";}return refName("orderClients",id,"name")||"Клиент";};
   function payList(map,resolver){var arr=Object.keys(map).map(function(k){return{name:resolver(k),val:map[k]};}).filter(function(x){return x.val>0;}).sort(function(a,b){return b.val-a.val;});if(!arr.length)return el("div",{class:"empty",style:"padding:14px"},el("div",{text:"пусто"}));var l=el("div",{class:"list"});arr.forEach(function(x){l.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:x.name}),el("span",{class:"chip accent",text:money(x.val)}))));});return l;}
@@ -1948,12 +2093,14 @@ function renderDashboard(view){var s=computeStats();
   var srI;if(lowSubs.length){srI=el("div",{class:"list"});lowSubs.forEach(function(x){var rem=subRemaining(x);srI.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom("subs",x);}},el("div",{class:"rec-top"},el("h4",{style:"flex:1",text:refName("students",x.studentId,"name")||"ученик"}),el("span",{class:"chip"+(rem<=0?" accent":""),text:rem<=0?"закончился":"осталось "+rem}))));});}else srI=el("div",{class:"empty",style:"padding:18px"},el("div",{text:"Заканчивающихся абонементов нет"}));
   view.append(panel("Абонементы на исходе",srI));
   view.append(panel("Счётчики",el("div",{class:"stat-grid"},statBox("Учеников",String((state.cache.students||[]).length)),statBox("Занятий всего",String((state.cache.lessons||[]).length)),statBox("Открытых задач",String(s.tasksOpen),s.tasksOpen>0),statBox("Радар входящие",String(s.radarIn),s.radarIn>0))));
-  var sm=state.dashMetric,sTog=el("div",{class:"metric-toggle"},el("button",{class:"btn btn-sm"+(sm==="money"?" btn-primary":""),onclick:function(){state.dashMetric="money";render();}},"Доход"),el("button",{class:"btn btn-sm"+(sm==="count"?" btn-primary":""),onclick:function(){state.dashMetric="count";render();}},"Занятия"));
-  var srows=studentIncome().map(function(d){var v=sm==="money"?d.money:d.count;return{name:d.name,val:v,label:sm==="money"?money(d.money):(d.count+" зан")};});
-  view.append(panel(sm==="money"?"Доходы по ученикам":"Занятия по ученикам",el("div",{},sTog,svgBars(srows,"Нет проведённых занятий"))));
-  var om=state.ordMetric,oTog=el("div",{class:"metric-toggle"},el("button",{class:"btn btn-sm"+(om==="got"?" btn-primary":""),onclick:function(){state.ordMetric="got";render();}},"Получено"),el("button",{class:"btn btn-sm"+(om==="price"?" btn-primary":""),onclick:function(){state.ordMetric="price";render();}},"Цена"));
-  var orows=(state.cache.orders||[]).map(function(o){var v=om==="got"?(Number(o.paid)||0):(Number(o.price)||0);return{name:o.topic||refName("orderClients",o.clientId,"name")||"(заказ)",val:v,label:money(v)};});
-  view.append(panel(om==="got"?"Доходы по заказам (получено)":"Доходы по заказам (цена)",el("div",{},oTog,svgBars(orows,"Заполните цену/получено у заказов"))));
+  (function(){var sm=state.dashMetric==="count"?"count":"money",om=state.ordMetric==="price"?"price":"got";
+    function tog(cur,a,b,set){return el("div",{class:"metric-toggle"},el("button",{class:"btn btn-sm"+(cur===a[0]?" btn-primary":""),onclick:function(){set(a[0]);render();}},a[1]),el("button",{class:"btn btn-sm"+(cur===b[0]?" btn-primary":""),onclick:function(){set(b[0]);render();}},b[1]));}
+    var srows=studentIncome().map(function(d){var v=sm==="money"?d.money:d.count;return{name:d.name,val:v,label:sm==="money"?money(d.money):(d.count+" зан")};});
+    var orows=(state.cache.orders||[]).map(function(o){var v=om==="got"?(Number(o.paid)||0):(Number(o.price)||0);return{name:o.topic||refName("orderClients",o.clientId,"name")||"(заказ)",val:v,label:money(v)};});
+    function half(title,t,body){return el("div",{class:"panel",style:"flex:1;min-width:300px;margin-bottom:0"},el("span",{class:"lg",text:title}),t,body);}
+    view.append(el("div",{class:"pie-pair"},
+      half(sm==="money"?"Доход по ученикам":"Занятия по ученикам",tog(sm,["money","Доход"],["count","Занятия"],function(v){state.dashMetric=v;}),pieDonut(srows,{empty:"Нет проведённых занятий",centerText:sm==="count"?String(srows.reduce(function(a,r){return a+r.val;},0)):null,centerSub:sm==="count"?"занятий":null})),
+      half(om==="got"?"Доход по заказам":"Заказы по цене",tog(om,["got","Получено"],["price","Цена"],function(v){state.ordMetric=v;}),pieDonut(orows,{empty:"Заполните цену или «получено» у заказов"}))));})();
   var dlI;if(s.deadlines.length){dlI=el("div",{class:"list"});s.deadlines.forEach(function(p){var days=Math.round((isoToD(p.date)-isoToD(todayIso()))/864e5);dlI.append(el("div",{class:"rec",style:"cursor:pointer",onclick:function(){editFrom(p.mod,p.rec);}},el("div",{class:"rec-top"},el("h4",{text:p.title}),el("span",{class:"chip"+(days<=3?" accent":""),text:days<=0?"СЕГОДНЯ":"через "+days+" дн"})),el("div",{class:"meta"},el("span",{class:"chip",text:p.date}),p.sub?el("span",{class:"chip",text:p.sub}):null)));});}else dlI=el("div",{class:"empty",style:"padding:18px"},el("div",{text:"Дедлайнов впереди нет"}));
   view.append(panel("Ближайшие дедлайны",dlI));
   var tdI;if(s.todays.length){tdI=el("div",{class:"list"});s.todays.forEach(function(l){tdI.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{text:(l.time?lessonTimeLabel(l)+": ":"")+(refName("students",l.studentId,"name")||l.topic||"занятие")}),el("span",{class:"chip cap",text:l.subject||"урок"})),l.topic?el("div",{class:"note",text:l.topic}):null));});}else tdI=el("div",{class:"empty",style:"padding:18px"},el("div",{text:"На сегодня занятий нет"}));
@@ -2074,6 +2221,183 @@ function buildEventEditor(){var ev=state.evEditing||{},isNew=!ev.id,form=el("div
   form.append(el("div",{class:"editor-foot"},el("button",{class:"btn btn-primary",onclick:function(){if(!iDate.value){err.textContent="Дата обязательна";return;}var out={};for(var k in ev)out[k]=ev[k];out.type=iType.value;out.scope=iScope.value;out.title=iTitle.value.slice(0,160);out.date=iDate.value;out.time=iTime.value;out.repeat=iRep.value;out.until=iUntil.value;out.notes=iNote.value.slice(0,2000);if(iTopic)out.topic=iTopic.value.slice(0,300);out.ex=ev.ex||{};out.comments=evCmts.filter(function(it){return(it.t||"").trim();});if(!out.id){out.id=uid();out.createdAt=Date.now();}out.updatedAt=Date.now();dbPut("events",out).then(function(){return dbAll("events");}).then(function(x){state.cache.events=x;state.evEditing=null;if(!state.calSel)state.calSel=out.date;goBack();toast("Сохранено");});}},"Сохранить"),el("button",{class:"btn",onclick:function(){goBack();}},"Отмена")));
   return form;}
 
+
+// ===== Материалы 1–11: универсальные темы, классные и домашние работы. Лежат файлами materials/gN.json, грузятся по классу.
+var MAT={idx:null,g:{},err:{}};
+function matSt(){if(!state.mat){var g=1,sj="ru";try{var o=JSON.parse(localStorage.getItem("shtab-mat")||"{}");if(o.g)g=o.g;if(o.sj)sj=o.sj;}catch(e){}state.mat={g:g,sj:sj,id:null,tab:"theory",q:""};}return state.mat;}
+function matSave(){var m=matSt();try{localStorage.setItem("shtab-mat",JSON.stringify({g:m.g,sj:m.sj}));}catch(e){}}
+function matFetch(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
+function matIndex(){if(MAT.idx)return Promise.resolve(MAT.idx);return matFetch("materials/index.json").then(function(j){MAT.idx=j;return j;});}
+function matGrade(g){if(MAT.g[g])return Promise.resolve(MAT.g[g]);return matFetch("materials/g"+g+".json").then(function(j){MAT.g[g]=j;return j;});}
+function matSubjName(g,sj){return sj==="lit"?(g<=4?"Литературное чтение":"Литература"):"Русский язык";}
+function matTaskEls(list){var ol=el("ol",{class:"mat-tasks"});(list||[]).forEach(function(t){var li=el("li",{},el("div",{class:"mt-q",text:t.t}));if(t.items&&t.items.length){var long=t.items.some(function(x){return String(x).length>42;});if(long){var ul=el("ul",{class:"mt-items"});t.items.forEach(function(x){ul.append(el("li",{text:x}));});li.append(ul);}else li.append(el("div",{class:"mt-inline",text:t.items.join(",   ")}));}if(t.note)li.append(el("div",{class:"mt-note",text:t.note}));ol.append(li);});return ol;}
+function matTheoryEls(th){var w=el("div",{class:"mat-th"});if(!th)return w;if(th.rule)w.append(el("p",{},el("b",{text:"Правило. "}),document.createTextNode(th.rule)));if(th.steps&&th.steps.length){w.append(el("div",{class:"mt-h",text:"Как действовать"}));var ol=el("ol",{});th.steps.forEach(function(x){ol.append(el("li",{text:x}));});w.append(ol);}if(th.examples&&th.examples.length){w.append(el("div",{class:"mt-h",text:"Примеры"}));var ul=el("ul",{});th.examples.forEach(function(x){ul.append(el("li",{text:x}));});w.append(ul);}if(th.note)w.append(el("p",{class:"mt-note"},el("b",{text:"Обрати внимание. "}),document.createTextNode(th.note)));return w;}
+function matAnsEls(t){var w=el("div",{class:"mat-ans"});var a=t.answers||{};function part(title,arr){if(!arr||!arr.length)return;w.append(el("div",{class:"mt-h",text:title}));var ol=el("ol",{});arr.forEach(function(x){ol.append(el("li",{text:x||"—"}));});w.append(ol);}part("Классная работа",a.cw);part("Домашняя работа",a.hw);if(!w.childNodes.length)w.append(el("div",{class:"empty",style:"padding:12px"},el("div",{text:"Ответы к этой теме — творческие задания, проверяются по смыслу"})));return w;}
+function matPlain(list){return (list||[]).map(function(t,i){return (i+1)+". "+t.t+(t.items&&t.items.length?"\n   "+t.items.join(", "):"");}).join("\n");}
+function matPrint(t,g,withAns){function tasks(list){return "<ol>"+(list||[]).map(function(x){return "<li><div>"+escHtmlAll(x.t)+"</div>"+(x.items&&x.items.length?"<div class='it'>"+x.items.map(escHtmlAll).join(",&nbsp;&nbsp; ")+"</div>":"")+"</li>";}).join("")+"</ol>";}
+  var th=t.theory||{},inner="<div class='hd'><span>Фамилия, имя ______________________________</span><span>Дата __________</span></div><div class='sub'>"+escHtmlAll(g+" класс · "+matSubjName(g,t.sj)+" · "+(t.section||""))+"</div>"+(th.rule?"<p class='rule'><b>Правило.</b> "+escHtmlAll(th.rule)+"</p>":"")+"<h3>Классная работа</h3>"+tasks(t.classwork)+"<h3>Домашняя работа</h3>"+tasks(t.homework);
+  if(withAns){var a=t.answers||{};inner+="<div style='page-break-before:always'></div><h3>Ответы (для учителя)</h3>"+(a.cw&&a.cw.length?"<b>Классная</b><ol>"+a.cw.map(function(x){return "<li>"+escHtmlAll(x||"—")+"</li>";}).join("")+"</ol>":"")+(a.hw&&a.hw.length?"<b>Домашняя</b><ol>"+a.hw.map(function(x){return "<li>"+escHtmlAll(x||"—")+"</li>";}).join("")+"</ol>":"");}
+  inner="<style>.hd{display:flex;justify-content:space-between;border-bottom:1px solid #999;padding-bottom:4px;margin-bottom:6px;font-size:12px}.sub{color:#555;font-size:12px;margin-bottom:8px}.rule{border-left:3px solid #999;padding-left:8px}h3{font-size:14px;margin:14px 0 6px}ol li{margin:6px 0}.it{margin-top:3px;letter-spacing:.02em;line-height:1.8}</style>"+inner;exportPdfHtml(t.title,inner);}
+function matToLesson(t,g){var now=todayIso(),ls=(state.cache.lessons||[]).filter(function(l){return l&&l.status!=="cancelled"&&l.date>=isoAddDays(now,-3)&&l.date<=isoAddDays(now,21);}).sort(function(a,b){return(a.date+(a.time||""))<(b.date+(b.time||""))?-1:1;});
+  if(!ls.length){toast("Нет занятий в ближайшие три недели");return;}
+  var sel=el("select",{});ls.forEach(function(l){var x=lessonLocal(l);sel.append(el("option",{value:l.id,text:fmtDM(x.date)+" "+(x.time||"")+" · "+(refName("students",l.studentId,"name")||"занятие")}));});
+  var hw="«"+t.title+"» ("+g+" кл.)\n"+matPlain(t.homework);
+  var box=el("div",{class:"ui-box"},el("div",{style:"font-weight:700;margin-bottom:8px",text:"Домашка в занятие"}),el("div",{class:"note",style:"margin-bottom:8px",text:"Текст домашней работы добавится в поле «Домашнее задание» выбранного занятия."}),sel,el("pre",{class:"mat-pre",text:hw}));
+  var ov=el("div",{class:"ui-ov"});function close(){ov.remove();}
+  box.append(el("div",{class:"row-actions",style:"margin-top:10px;justify-content:flex-end"},el("button",{class:"btn",onclick:close},"Отмена"),el("button",{class:"btn btn-primary",onclick:function(){var l=(state.cache.lessons||[]).filter(function(x){return x.id===sel.value;})[0];if(!l)return close();l.homework=(l.homework?String(l.homework).trim()+"\n\n":"")+hw;if(!l.hwStatus)l.hwStatus="задано";l.updatedAt=Date.now();dbPut("lessons",l).then(function(){return dbAll("lessons");}).then(function(x){state.cache.lessons=x;close();toast("Домашка добавлена в занятие");});}},"Добавить")));
+  ov.append(box);ov.addEventListener("click",function(e){if(e.target===ov)close();});document.body.append(ov);}
+var DECK_CSS="@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.woff2) format('woff2');font-weight:100 900}@font-face{font-family:'Caveat';src:url(fonts/Caveat.woff2) format('woff2');font-weight:400 700}"+
+"#mdeck{position:fixed;inset:0;z-index:2147483000;background:#2a2a30}"+
+"#mdeck .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}"+
+"#mdeck .sl{--blue:#2167D9;--blue-l:#E3EDFC;--red:#DC3A3F;--red-l:#FBE4E4;--violet:#8B2FD0;--violet-l:#F1E4FB;--orange:#F27B1A;--orange-l:#FDEBDB;--green:#1FA06B;--green-l:#DFF4EA;--yellow:#FFD13B;--navy:#1E2F55;--ink:#25252A;--muted:#6B6870;--paper:#F7F4EC;--sticky:#FCE98A;--tape:rgba(246,226,140,.82);"+
+"position:absolute;inset:0;padding:78px 105px 96px;display:none;flex-direction:column;font-family:'Montserrat',sans-serif;font-weight:500;color:var(--ink);font-size:42px;line-height:1.3;box-sizing:border-box;background-color:var(--paper);background-image:linear-gradient(rgba(33,103,217,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(33,103,217,.10) 1.5px,transparent 1.5px);background-size:48px 48px;overflow:hidden}"+
+"#mdeck .sl.on{display:flex}#mdeck .sl *{box-sizing:border-box;margin:0;padding:0}"+
+"#mdeck .sl::before{content:'';position:absolute;inset:22px;border:2px solid rgba(33,103,217,.35);border-radius:6px;pointer-events:none}"+
+"#mdeck .in{position:relative;flex:1;display:flex;flex-direction:column;transform-origin:top left;z-index:2}"+
+/* переходы между слайдами */
+"#mdeck .sl.on.fwd{animation:mdIn .5s cubic-bezier(.2,.8,.2,1)}#mdeck .sl.on.back{animation:mdBack .5s cubic-bezier(.2,.8,.2,1)}"+
+"@keyframes mdIn{from{transform:translateX(90px);opacity:0}to{transform:none;opacity:1}}@keyframes mdBack{from{transform:translateX(-90px);opacity:0}to{transform:none;opacity:1}}"+
+/* появление элементов по очереди */
+"#mdeck .sl.on .an{animation:mdUp .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s)}"+
+"#mdeck .sl.on .an.pop{animation-name:mdPop}#mdeck .sl.on .an.lft{animation-name:mdLeft}#mdeck .sl.on .an.flip{animation-name:mdFlip}#mdeck .sl.on .an.drop{animation:mdDrop .8s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--d,0s)}"+
+"@keyframes mdUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}"+
+"@keyframes mdPop{0%{opacity:0;transform:scale(.55)}70%{opacity:1;transform:scale(1.07)}100%{transform:scale(1)}}"+
+"@keyframes mdLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}"+
+"@keyframes mdFlip{from{opacity:0;transform:perspective(900px) rotateY(-70deg)}to{opacity:1;transform:none}}"+
+"@keyframes mdDrop{from{opacity:0;transform:translateY(-160px) rotate(-14deg)}to{opacity:1;transform:rotate(-3deg)}}"+
+/* маркер под заголовком */
+"#mdeck .mk{background-image:linear-gradient(transparent 64%,var(--cl,#FFE58A) 64%,var(--cl,#FFE58A) 92%,transparent 92%);background-repeat:no-repeat;background-size:0 100%;padding:0 6px}"+
+"#mdeck .sl.on .mk{animation:mdMark .9s .35s ease-out forwards}@keyframes mdMark{to{background-size:100% 100%}}"+
+/* украшения */
+"#mdeck .deco{position:absolute;inset:0;pointer-events:none;z-index:1}#mdeck .deco svg{position:absolute;overflow:visible}"+
+"#mdeck .sl.on .deco svg{animation:mdFloat 5s ease-in-out infinite alternate,mdFade .8s both}#mdeck .deco svg:nth-child(2){animation-duration:6.5s,.8s!important;animation-delay:0s,.2s!important}#mdeck .deco svg:nth-child(3){animation-duration:4.2s,.8s!important;animation-delay:0s,.35s!important}"+
+"@keyframes mdFloat{from{transform:translateY(0) rotate(0)}to{transform:translateY(-18px) rotate(8deg)}}@keyframes mdFade{from{opacity:0}to{opacity:1}}"+
+"#mdeck .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}"+
+"#mdeck .sl.on .blob{animation:mdBlob 9s ease-in-out infinite alternate}@keyframes mdBlob{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-30px,20px)}}"+
+"#mdeck .bar{position:absolute;left:0;top:0;height:12px;background:linear-gradient(90deg,#2167D9,#1FA06B,#FFD13B,#F27B1A,#DC3A3F,#8B2FD0);transition:width .5s ease;z-index:6}"+
+/* типографика */
+"#mdeck .kk{font:800 24px/1 'Montserrat';letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--muted));margin-bottom:18px;display:inline-flex;align-items:center;gap:14px}"+
+"#mdeck .kk::before{content:'';width:18px;height:18px;border-radius:50%;background:var(--c,var(--muted))}"+
+"#mdeck h1{font:800 124px/1.04 'Montserrat';color:var(--navy);letter-spacing:-.01em}#mdeck h1 .w{display:inline-block}"+
+"#mdeck .sl.on h1 .w{animation:mdUp .6s cubic-bezier(.2,.8,.2,1) both}"+
+"#mdeck h2{font:800 80px/1.12 'Montserrat';margin-bottom:26px;color:var(--c,var(--ink))}#mdeck h2.sm{font-size:58px}"+
+"#mdeck .sub{font:600 44px/1.32 'Montserrat';color:var(--muted);margin-top:26px}"+
+"#mdeck .tags{display:flex;gap:18px;margin-top:40px;flex-wrap:wrap}#mdeck .tag{font:800 30px 'Montserrat';color:#fff;background:var(--c);border-radius:999px;padding:14px 30px;box-shadow:0 6px 0 rgba(0,0,0,.12)}"+
+"#mdeck .cols{display:grid;gap:36px}#mdeck .c2{grid-template-columns:1fr 1fr}#mdeck .c3{grid-template-columns:repeat(3,1fr)}"+
+"#mdeck .card{position:relative;background:#fff;border:4px solid var(--c,var(--ink));border-radius:22px;padding:38px 44px;box-shadow:0 10px 0 var(--cl,rgba(0,0,0,.08))}"+
+"#mdeck .card h3{font:800 56px/1.15 'Montserrat';margin-bottom:12px;color:var(--c,var(--ink))}#mdeck .card p{font-size:44px;line-height:1.3}"+
+"#mdeck .card .num{position:absolute;top:-30px;left:30px;width:64px;height:64px;border-radius:50%;background:var(--c);color:#fff;font:800 36px/64px 'Montserrat';text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.15)}"+
+"#mdeck .qbig{font:700 64px/1.25 'Montserrat';color:var(--c)}#mdeck .ln{border-bottom:3px dashed #ccc;height:90px}"+
+"#mdeck .mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:30px}#mdeck .fillc{flex:1;margin:10px 0 30px}#mdeck .fillc .card{display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#fff 55%,var(--cl))}#mdeck .fillc .card p{font-size:56px;font-weight:600}"+
+"#mdeck .chip{position:relative;display:inline-block;background:#fff;border-radius:20px;padding:26px 46px;font:700 84px/1.2 'Montserrat';color:#25252A;box-shadow:0 7px 0 var(--cl,rgba(0,0,0,.12)),0 0 0 3px var(--c,#e4e0d6);margin:14px 24px 14px 0;cursor:pointer;transition:transform .15s}"+
+"#mdeck .chip:hover{transform:translateY(-4px) rotate(-1deg)}"+
+"#mdeck .chip small{display:block;font:700 28px 'Montserrat';color:var(--c,var(--muted));margin-bottom:4px}"+
+"#mdeck .rv{display:block;font:700 54px/1.1 'Caveat',cursive;color:var(--green);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s,opacity .35s,transform .35s;transform:translateY(-10px)}"+
+"#mdeck .open .rv{max-height:300px;opacity:1;transform:none}#mdeck .chip.open{box-shadow:0 7px 0 var(--green-l),0 0 0 4px var(--green)}"+
+"#mdeck .chip.open::after{content:'✓';position:absolute;top:-22px;right:-18px;width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;font:800 32px/52px Arial;text-align:center;animation:mdPop .4s both}"+
+"#mdeck .ansbox{margin-top:20px;border:5px dashed var(--green);border-radius:22px;background:var(--green-l);padding:22px 34px;font:700 60px/1.15 'Caveat',cursive;color:#126B47;display:none}#mdeck .ansbox.open{display:block;animation:mdPop .45s both}"+
+"#mdeck .callout{border:6px solid var(--yellow);border-radius:22px;background:#fff;padding:30px 40px;font-size:46px;box-shadow:0 8px 0 rgba(255,209,59,.35)}#mdeck .callout.big{font-size:58px;line-height:1.28;padding:44px 52px}"+
+"#mdeck .foot{margin-top:auto;padding-top:24px}"+
+"#mdeck .sticky{position:absolute;font-family:'Caveat',cursive;font-size:56px;line-height:1.1;background:var(--sticky);padding:26px 30px;width:520px;box-shadow:0 12px 20px rgba(0,0,0,.18);transform:rotate(-3deg);z-index:3;right:-30px;top:600px}"+
+"#mdeck .sticky::before{content:'';position:absolute;top:-16px;left:50%;width:130px;height:34px;margin-left:-65px;background:var(--tape);transform:rotate(3deg)}"+
+"#mdeck .c-blue{--c:var(--blue);--cl:var(--blue-l)}#mdeck .c-orange{--c:var(--orange);--cl:var(--orange-l)}#mdeck .c-green{--c:var(--green);--cl:var(--green-l)}#mdeck .c-violet{--c:var(--violet);--cl:var(--violet-l)}#mdeck .c-red{--c:var(--red);--cl:var(--red-l)}#mdeck .c-navy{--c:var(--navy);--cl:#E3E7F0}"+
+"#mdeck .flow{display:grid;gap:30px;margin-top:20px}#mdeck .flow .q{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:22px}"+
+"#mdeck .flow .n{font:800 58px 'Montserrat';color:#fff;background:var(--c);border-radius:50%;width:100px;height:100px;line-height:100px;text-align:center;box-shadow:0 6px 0 var(--cl)}"+
+"#mdeck .flow .qq{background:#fff;border-radius:18px;padding:24px 34px;font-size:52px;box-shadow:0 6px 0 var(--cl);border-left:14px solid var(--c)}"+
+"#mdeck .ex p{font-size:72px;margin:22px 0;font-weight:700;color:var(--navy)}#mdeck .ex p::before{content:'';display:inline-block;width:26px;height:26px;border-radius:50%;background:var(--c);margin-right:28px;vertical-align:middle}#mdeck .ex p .t{font-family:'Caveat';font-size:58px;color:var(--muted);margin-left:24px;font-weight:600}"+
+"#mdeck .sent p{position:relative;font-size:58px;margin:16px 0;background:#fff;border-radius:16px;padding:16px 30px;box-shadow:0 6px 0 var(--cl,rgba(0,0,0,.08));border-left:12px solid var(--c);cursor:pointer}#mdeck .sent p small{font:800 30px 'Montserrat';color:var(--c);margin-right:18px}"+
+"#mdeck .task b{font:800 34px 'Montserrat';background:var(--navy);color:#fff;border-radius:12px;padding:12px 22px}#mdeck .task i{font:600 30px 'Montserrat';color:var(--muted);margin-left:20px;font-style:normal}"+
+"#mdeck .final{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#mdeck .final h1{font-size:170px;background:linear-gradient(90deg,#2167D9,#1FA06B,#F27B1A,#DC3A3F,#8B2FD0);-webkit-background-clip:text;background-clip:text;color:transparent}"+
+"#mdeck .cf{position:absolute;top:-40px;width:22px;height:34px;border-radius:5px;z-index:4;pointer-events:none}#mdeck .sl.on .cf{animation:mdFall linear infinite}@keyframes mdFall{from{transform:translateY(0) rotate(0)}to{transform:translateY(1200px) rotate(720deg)}}"+
+"#mdeck .ui{position:fixed;right:18px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:5;font-family:Arial,sans-serif}"+
+"#mdeck .ui button,#mdeck .ui span{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #c9c3b6;background:#fff;color:#25252A;cursor:pointer}#mdeck .ui button.ans{background:#1FA06B;color:#fff;border-color:#1FA06B}"+
+"@media (prefers-reduced-motion:reduce){#mdeck *{animation:none!important;transition:none!important}#mdeck .mk{background-size:100% 100%}}";
+var DECK_COL=["c-blue","c-green","c-orange","c-violet","c-red"];
+var DECK_HEX={"c-blue":"#2167D9","c-green":"#1FA06B","c-orange":"#F27B1A","c-violet":"#8B2FD0","c-red":"#DC3A3F","c-navy":"#1E2F55"};
+function deckEl(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.textContent=html;return e;}
+function deckDeco(col,seed){var c=DECK_HEX[col]||"#2167D9",y="#FFD13B",ns="http://www.w3.org/2000/svg",d=deckEl("div","deco");
+  var shapes=[
+    '<circle cx="60" cy="60" r="44" fill="none" stroke="'+c+'" stroke-width="12" stroke-dasharray="18 14"/>',
+    '<polygon points="60,6 74,44 114,44 82,68 94,108 60,84 26,108 38,68 6,44 46,44" fill="'+y+'"/>',
+    '<path d="M6 70 Q 30 20 54 70 T 102 70 T 150 70" fill="none" stroke="'+c+'" stroke-width="12" stroke-linecap="round"/>',
+    '<g fill="'+c+'">'+[0,1,2].map(function(i){return [0,1,2].map(function(j){return '<circle cx="'+(16+i*36)+'" cy="'+(16+j*36)+'" r="9"/>';}).join("");}).join("")+'</g>',
+    '<rect x="14" y="14" width="88" height="88" rx="22" fill="none" stroke="'+y+'" stroke-width="12" transform="rotate(18 58 58)"/>',
+    '<path d="M60 10 L60 110 M10 60 L110 60" stroke="'+c+'" stroke-width="14" stroke-linecap="round"/>'];
+  var pos=[["1690px","40px",150],["1800px","210px",90],["1720px","880px",130]];
+  pos.forEach(function(p,k){var s=document.createElementNS(ns,"svg");s.setAttribute("viewBox","0 0 160 120");s.setAttribute("width",p[2]);s.setAttribute("height",p[2]*.75);s.style.left=p[0];s.style.top=p[1];s.innerHTML=shapes[(seed*2+k*3)%shapes.length];s.style.opacity=k===1?".9":".55";d.append(s);});
+  return d;}
+function deckAns(t,k){var a=((t.answers||{}).cw||[])[k];return a&&a!=="—"?String(a):"";}
+function deckSlides(t,g){var S=[],th=t.theory||{},sub=matSubjName(g,t.sj||"ru");
+  function an(e,cls,dl){e.classList.add("an");if(cls)e.classList.add(cls);e.style.setProperty("--d",dl+"s");return e;}
+  function h2(txt,sm){var h=deckEl("h2",sm?"sm":null),m=deckEl("span","mk",txt);h.append(m);return h;}
+  function sl(kick,col){var s=deckEl("section","sl"+(col?" "+col:"")),i=deckEl("div","in");s.append(deckDeco(col||"c-blue",S.length));if(kick)i.append(an(deckEl("div","kk",kick),"lft",0));s.append(i);S.push(s);return i;}
+  /* титул */
+  var a=sl(null,"c-blue"),sec=a.parentNode;
+  [["#E3EDFC",620,1380,-160],["#FDEBDB",420,1500,560],["#DFF4EA",300,1180,700]].forEach(function(b){var o=deckEl("div","blob");o.style.cssText="width:"+b[1]+"px;height:"+b[1]+"px;left:"+b[2]+"px;top:"+b[3]+"px;background:"+b[0];sec.insertBefore(o,sec.firstChild);});
+  var box=deckEl("div");box.style.cssText="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1350px";
+  var h1=deckEl("h1");String(t.title).split(" ").forEach(function(w,k){var s=deckEl("span","w",w);s.style.animationDelay=(.15+k*.08)+"s";h1.append(s,document.createTextNode(" "));});
+  box.append(an(deckEl("div","kk",sub+", "+g+" класс"),"lft",0),h1);
+  var tags=deckEl("div","tags");[[t.section,"c-navy"],[(t.classwork||[]).length+" заданий в классе","c-green"],[(t.homework||[]).length+" дома","c-orange"]].forEach(function(x,k){if(!x[0])return;var tg=an(deckEl("span","tag "+x[1],x[0]),"pop",.6+k*.12);tags.append(tg);});box.append(tags);a.append(box);
+  if(th.note&&th.note.length<70){var stk=deckEl("div","sticky an drop",th.note);stk.style.setProperty("--d",".9s");a.append(stk);}
+  /* правило */
+  if(th.rule){var r=sl("Правило","c-navy");r.append(h2("Запомни"));var rs=th.rule.split(/(?<=[.!?])\s+/).filter(Boolean);
+    if(rs.length>=2&&rs.length<=4){var rg=deckEl("div","cols fillc "+(rs.length===3?"c3":"c2"));rs.forEach(function(x,k){var c=an(deckEl("div","card "+DECK_COL[k%5]),"pop",.25+k*.18);c.append(deckEl("span","num",String(k+1)),deckEl("p",null,x));rg.append(c);});r.append(rg);}
+    else{var rm=deckEl("div","mid");rm.append(an(deckEl("div","callout big",th.rule),"pop",.25));r.append(rm);}}
+  /* шаги */
+  if((th.steps||[]).length){var st=sl("Как действовать","c-blue");st.append(h2("Шаг за шагом"));var fl=deckEl("div","flow mid");th.steps.forEach(function(x,k){var q=an(deckEl("div","q "+DECK_COL[k%5]),"lft",.25+k*.2);q.append(an(deckEl("div","n",String(k+1)),"pop",.35+k*.2),deckEl("div","qq",x));fl.append(q);});st.append(fl);}
+  /* примеры */
+  if((th.examples||[]).length){var ex=sl("Примеры","c-green");ex.append(h2("Смотри, как это работает"));var l=deckEl("div","ex mid");th.examples.forEach(function(x,k){var p=an(deckEl("p",DECK_COL[(k+1)%5]),"up",.25+k*.22),m=String(x).split(/\s+[—–]\s+/);p.append(document.createTextNode(m[0]));if(m.length>1)p.append(deckEl("span","t","– "+m.slice(1).join(" – ")));l.append(p);});ex.append(l);}
+  if(th.note&&th.note.length>=70){var nt=sl("Важно","c-orange"),nm=deckEl("div","mid");nm.append(an(deckEl("div","callout big",th.note),"pop",.25));nt.append(h2("Обрати внимание"),nm);}
+  /* практика */
+  (t.classwork||[]).forEach(function(x,k){var col=DECK_COL[k%5],p=sl("Практика · задание "+(k+1),col),it=x.items||[],ans=deckAns(t,k),parts=ans?ans.split(/;\s*/):[],per=it.length>1&&parts.length===it.length;
+    if(!it.length){var qm=deckEl("div","mid"),qc=an(deckEl("div","card"),"pop",.2);qc.append(deckEl("p","qbig",x.t||""));for(var z=0;z<2;z++)qc.append(deckEl("div","ln"));qm.append(qc);p.append(qm);}
+    else{p.append(h2(x.t||"",(x.t||"").length>60));var md=deckEl("div","mid"),long=it.some(function(s){return String(s).length>26;}),box=deckEl("div",long?"sent":null);
+      it.forEach(function(s,j){var e=long?deckEl("p"):deckEl("span","chip");an(e,long?"lft":"pop",.3+j*.1);e.append(deckEl("small",null,String.fromCharCode(1072+j)),document.createTextNode(s));if(per){e.append(deckEl("span","rv",parts[j]));e.classList.add("can");}else if(ans&&it.length===1){e.append(deckEl("span","rv",ans));e.classList.add("can");}box.append(e);});
+      md.append(box);p.append(md);}
+    if(x.note)p.append(deckEl("div","callout",x.note));
+    if(ans&&!per&&!(it.length===1)){var ab=deckEl("div","ansbox","Ответ: "+ans);p.append(ab);}
+    var f=deckEl("div","foot task");f.append(deckEl("b",null,"Классная работа, задание "+(k+1)));if(ans)f.append(deckEl("i",null,"клик по карточке или «О» – ответ"));p.append(f);});
+  /* домашка */
+  if((t.homework||[]).length){var h=sl("Дома","c-navy");h.append(h2("Домашняя работа"));var n=t.homework.length,cc=deckEl("div","cols "+(n===3?"c3":"c2"));cc.style.cssText="flex:1;margin:20px 0 30px;row-gap:56px";
+    t.homework.slice(0,6).forEach(function(x,k){var c=an(deckEl("div","card "+DECK_COL[k%5]),"flip",.25+k*.15);c.append(deckEl("span","num",String(k+1)),deckEl("p",null,x.t||""));cc.append(c);});h.append(cc,an(deckEl("div","callout foot","Пришли фото тетради или листа."),"up",.3+n*.15));}
+  /* финал */
+  var fin=sl(null,"c-violet"),fb=deckEl("div","final");fb.append(an(deckEl("h1",null,"Молодец!"),"pop",.1),an(deckEl("p","sub","Тема «"+t.title+"» пройдена"),"up",.4));fin.append(fb);
+  var cols=["#2167D9","#1FA06B","#FFD13B","#F27B1A","#DC3A3F","#8B2FD0"];for(var q=0;q<46;q++){var cf=deckEl("i","cf");cf.style.cssText="left:"+((q*41.7)%1900)+"px;background:"+cols[q%6]+";animation-duration:"+(2.6+(q%7)*.45)+"s;animation-delay:"+((q%11)*.23)+"s;transform:rotate("+(q*37)+"deg)";fin.parentNode.append(cf);}
+  return S;}
+function matDeck(t,g){if(!document.getElementById("mdeck-css")){var cs=document.createElement("style");cs.id="mdeck-css";cs.textContent=DECK_CSS;document.head.append(cs);}
+  var root=deckEl("div"),stage=deckEl("div","stage"),slides=deckSlides(t,g),i=0,bar=deckEl("div","bar");root.id="mdeck";slides.forEach(function(s){stage.append(s);});stage.append(bar);
+  var cnt=deckEl("span"),ui=deckEl("div","ui"),ba=deckEl("button","ans","Ответ (О)"),bp=deckEl("button",null,"Назад"),bn=deckEl("button",null,"Дальше"),bf=deckEl("button",null,"Во весь экран (F)"),bx=deckEl("button",null,"Закрыть (Esc)");ui.append(cnt,ba,bp,bn,bf,bx);root.append(stage,ui);document.body.append(root);
+  function fit(){var w=innerWidth,h=innerHeight,s=Math.min(w/1920,h/1080);stage.style.transform="translate("+((w-1920*s)/2)+"px,"+((h-1080*s)/2)+"px) scale("+s+")";}
+  function auto(s){var inn=s.querySelector(".in");inn.style.transform="none";inn.style.width="";var need=inn.scrollHeight,av=1080-78-96;if(need>av){var k=Math.max(.6,av/need);inn.style.transform="scale("+k+")";inn.style.width=(100/k)+"%";}}
+  function hasAns(s){return !!s.querySelector(".can,.ansbox");}
+  function show(n){var prev=i;i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,j){s.classList.remove("on","fwd","back");if(j===i){void s.offsetWidth;s.classList.add("on",i>=prev?"fwd":"back");}});auto(slides[i]);cnt.textContent=(i+1)+" из "+slides.length;bar.style.width=((i+1)/slides.length*100)+"%";ba.style.display=hasAns(slides[i])?"":"none";}
+  function reveal(){var s=slides[i],c=s.querySelectorAll(".can,.ansbox"),all=Array.prototype.every.call(c,function(e){return e.classList.contains("open");});Array.prototype.forEach.call(c,function(e,k){setTimeout(function(){e.classList.toggle("open",!all);},all?0:k*120);});}
+  function fs(){if(!document.fullscreenElement){if(root.requestFullscreen)root.requestFullscreen();}else if(document.exitFullscreen)document.exitFullscreen();}
+  function close(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();document.removeEventListener("keydown",key,true);removeEventListener("resize",rs);document.removeEventListener("fullscreenchange",rs);root.remove();}
+  function key(e){var k=e.key;if(k==="ArrowRight"||k===" "||k==="PageDown"){show(i+1);}else if(k==="ArrowLeft"||k==="PageUp"){show(i-1);}else if(k==="Home")show(0);else if(k==="End")show(slides.length-1);else if(k==="f"||k==="F"||k==="а"||k==="А")fs();else if(k==="o"||k==="O"||k==="о"||k==="О")reveal();else if(k==="Escape"&&!document.fullscreenElement)close();else return;e.preventDefault();e.stopPropagation();}
+  function rs(){fit();auto(slides[i]);}
+  ba.onclick=function(e){e.stopPropagation();reveal();};bp.onclick=function(e){e.stopPropagation();show(i-1);};bn.onclick=function(e){e.stopPropagation();show(i+1);};bf.onclick=function(e){e.stopPropagation();fs();};bx.onclick=function(e){e.stopPropagation();close();};
+  stage.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".can");if(c){c.classList.toggle("open");return;}if(e.clientX<innerWidth/2)show(i-1);else show(i+1);});
+  document.addEventListener("keydown",key,true);addEventListener("resize",rs);document.addEventListener("fullscreenchange",rs);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rs);fit();show(0);}
+function renderMaterials(view){var m=matSt(),wrap=el("div",{class:"mat"}),left=el("div",{class:"panel mat-l"}),right=el("div",{class:"panel mat-r"});wrap.append(left,right);view.append(wrap);
+  right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Загружаю материалы…"})));
+  matIndex().then(function(idx){var ready={};(idx.grades||[]).forEach(function(x){ready[x.g]=x;});
+    var gc=el("div",{class:"mat-gr"});for(var g=1;g<=11;g++)(function(g){var r=ready[g];gc.append(el("button",{class:"chip"+(m.g===g?" on":"")+(r?"":" off"),title:r?(r.n+" тем"):"скоро",onclick:function(){m.g=g;m.id=null;matSave();render();}},String(g)));})(g);
+    var sc=el("div",{class:"mat-sj"},el("button",{class:"btn btn-sm"+(m.sj==="ru"?" btn-primary":""),onclick:function(){m.sj="ru";m.id=null;matSave();render();}},"Русский"),el("button",{class:"btn btn-sm"+(m.sj==="lit"?" btn-primary":""),onclick:function(){m.sj="lit";m.id=null;matSave();render();}},m.g<=4?"Лит. чтение":"Литература"));
+    var q=el("input",{type:"search",placeholder:"Поиск темы…",value:m.q||""});var paint=function(){};q.addEventListener("input",function(){m.q=q.value;paint();});
+    var tree=el("div",{class:"mat-tree"}),fold=el("button",{class:"btn btn-sm mat-fold",onclick:function(){m.fold=!m.fold;left.classList.toggle("fold",!!m.fold);fold.textContent=m.fold?"Все темы ▾":"Свернуть темы ▴";}},m.fold?"Все темы ▾":"Свернуть темы ▴");if(m.fold)left.classList.add("fold");left.append(el("span",{class:"lg",text:matSubjName(m.g,m.sj)+" · "+m.g+" класс"}),gc,sc,fold,q,tree);
+    if(!ready[m.g]){tree.append(el("div",{class:"empty",style:"padding:14px"},el("div",{text:"Материалы для "+m.g+" класса ещё готовятся"})));clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Выбери класс, где уже есть темы: "+Object.keys(ready).join(", ")})));return;}
+    matGrade(m.g).then(function(G){var topics=(G.topics||[]).filter(function(t){return (t.sj||"ru")===m.sj;});if(!m.id||!topics.some(function(t){return t.id===m.id;}))m.id=topics.length?topics[0].id:null;
+      paint=paintTree;function paintTree(){clear(tree);var qq=(m.q||"").toLowerCase().trim(),sec=null,shown=0;topics.forEach(function(t){if(qq&&(t.title+" "+(t.section||"")).toLowerCase().indexOf(qq)<0)return;if(t.section!==sec){sec=t.section;tree.append(el("div",{class:"mt-sec",text:sec||""}));}shown++;tree.append(el("div",{class:"mt-t"+(t.id===m.id?" on":""),onclick:function(){m.id=t.id;m.tab=m.tab||"theory";if(window.matchMedia&&matchMedia("(max-width:740px)").matches)m.fold=true;matSave();render();}},t.title));});if(!shown)tree.append(el("div",{class:"note",style:"padding:8px",text:topics.length?"Ничего не нашлось":"Темы по этому предмету скоро появятся"}));}
+      paintTree();clear(right);var t=topics.filter(function(x){return x.id===m.id;})[0];if(!t){right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Темы по этому предмету скоро появятся"})));return;}
+      t.sj=t.sj||m.sj;var tabs=[["theory","Теория"],["cw","Классная работа"],["hw","Домашняя работа"],["ans","Ответы"]];
+      var tb=el("div",{class:"mat-tabs"});tabs.forEach(function(x){tb.append(el("button",{class:"chip"+(m.tab===x[0]?" on":""),onclick:function(){m.tab=x[0];render();}},x[1]));});
+      var acts=el("div",{class:"row-actions mat-acts"},el("button",{class:"btn btn-sm btn-primary",onclick:function(){matDeck(t,m.g);}},"Презентация"),el("button",{class:"btn btn-sm",onclick:function(){matPrint(t,m.g,false);}},"Печать A4"),el("button",{class:"btn btn-sm",onclick:function(){matPrint(t,m.g,true);}},"Печать с ответами"),el("button",{class:"btn btn-sm",onclick:function(){copyText("Тема: "+t.title+"\n\nДомашняя работа:\n"+matPlain(t.homework));toast("Домашка скопирована, можно вставить в чат");}},"Ученику"),el("button",{class:"btn btn-sm btn-primary",onclick:function(){matToLesson(t,m.g);}},"В занятие"));
+      var body=m.tab==="cw"?matTaskEls(t.classwork):m.tab==="hw"?matTaskEls(t.homework):m.tab==="ans"?matAnsEls(t):matTheoryEls(t.theory);
+      right.append(el("span",{class:"lg",text:m.g+" класс · "+(t.section||"")}),el("h3",{class:"mat-title",text:t.title}),el("div",{class:"mat-bar"},tb,acts),body,el("div",{class:"note",style:"margin-top:12px",text:"Классная: "+(t.classwork||[]).length+" зад. · домашняя: "+(t.homework||[]).length+" зад."+(G.source?" · "+G.source:"")}));
+    }).catch(function(){clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Не удалось загрузить материалы. Проверь интернет и обнови страницу."})));});
+  }).catch(function(){clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Не удалось загрузить список материалов."})));});}
 function renderTrainers(view){var up=el("input",{type:"file",accept:".html,.htm,text/html",multiple:"true"});
   up.addEventListener("change",function(e){var files=Array.prototype.slice.call(e.target.files||[]);e.target.value="";if(!files.length)return;var chain=Promise.resolve();files.forEach(function(f){chain=chain.then(function(){return f.text();}).then(function(txt){return dbPut("trainers",{id:uid(),title:f.name.replace(/\.html?$/i,""),studentId:"",subject:"",html:txt,size:f.size,archived:false,created:Date.now(),updatedAt:Date.now()});});});chain.then(function(){return dbAll("trainers");}).then(function(x){state.cache.trainers=x;render();toast("Загружено: "+files.length);}).catch(function(){toast("Ошибка чтения файла");});});
   view.append(panel("Загрузить тренажёр (.html)",el("div",{},el("div",{style:"margin-bottom:9px;font-size:12px;color:var(--ink-soft)"},"Файл хранится внутри приложения. Просмотр прямо здесь в безопасной песочнице или открытие в новой вкладке, можно привязать к ученику."),up)));

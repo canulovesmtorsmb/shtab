@@ -8,7 +8,7 @@ mkdir -p "$W"
 [ -d node_modules/playwright ] || npm install --no-audit --no-fund
 node make-fixtures.mjs "$W" || exit 1
 # копия приложения, которой разрешено ходить в локальный Worker
-sed 's#connect-src https://shtab-sync.siroqmanpilot.workers.dev;#connect-src https://shtab-sync.siroqmanpilot.workers.dev http://127.0.0.1:8787;#' ../index.html > "$W/index.html"
+sed 's#https://shtab-sync.siroqmanpilot.workers.dev;#https://shtab-sync.siroqmanpilot.workers.dev http://127.0.0.1:8787;#' ../index.html > "$W/index.html"
 grep -q "127.0.0.1:8787" "$W/index.html" || { echo "не нашёл connect-src в index.html"; exit 1; }
 cp ./*.js "$W/"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$W" >/dev/null 2>&1 & SRV=$!
