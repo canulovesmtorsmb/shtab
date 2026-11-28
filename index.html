@@ -1361,7 +1361,7 @@ function buildHourPanel(iso){var wrap=el("div",{class:"day-panel"}),HH=56,wh=wor
  var untimed=items.filter(function(it){return sMin(it)===null;}),night=items.filter(isNight),timed=items.filter(function(it){return sMin(it)!==null&&!isNight(it);}).sort(function(a,b){return sMin(a)-sMin(b);});
  var dv=el("div",{class:"dayv"}),main=el("div",{class:"dayv-main"}),side=el("div",{class:"dayv-side"}),nodes={};
  var selKey=(state.daySel&&state.daySel.iso===iso)?state.daySel.key:null;
- if(!selKey||!items.some(function(it){return dayItKey(it)===selKey;})){var nx=timed.filter(function(it){return !itPast(it);})[0]||timed[timed.length-1]||items[0];selKey=nx?dayItKey(nx):null;}
+ if(!selKey||!items.some(function(it){return dayItKey(it)===selKey;})){var nx=timed.filter(function(it){return it.kind==="lesson"&&!itPast(it);})[0]||items.filter(function(it){return it.kind==="lesson";}).slice(-1)[0]||timed.filter(function(it){return !itPast(it);})[0]||items[0];selKey=nx?dayItKey(nx):null;}
  function paintSide(){clear(side);var cur=null;items.forEach(function(it){if(dayItKey(it)===selKey)cur=it;});side.append(dayCard(cur));}
  function pick(it){selKey=dayItKey(it);state.daySel={iso:iso,key:selKey};Object.keys(nodes).forEach(function(k){nodes[k].classList.toggle("sel",k===selKey);});paintSide();
   if(window.matchMedia&&window.matchMedia("(max-width:740px)").matches&&side.scrollIntoView)side.scrollIntoView({behavior:"smooth",block:"start"});}
