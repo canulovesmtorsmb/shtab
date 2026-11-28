@@ -411,6 +411,17 @@
   .wk2-day.drop{background-color:rgba(91,124,250,.14)}
   .wk2-ev{position:absolute;border-radius:9px;background:var(--field);border:1px solid var(--line);padding:4px 7px;overflow:hidden;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.10)}
   .wk2-ev.done{opacity:.55;text-decoration:line-through}
+  .mstrip{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border:1.5px solid var(--line);background:var(--client)}
+  .mstrip .ms-t{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);margin-right:4px}
+  .mstrip .ms-c{display:flex;align-items:baseline;gap:7px}
+  .mstrip .ms-k{font-size:12px;color:var(--ink-soft)}
+  .mstrip b{font-size:18px}
+  .mstrip b.neg{color:var(--danger)}
+  .mstrip b.pos{color:var(--ok)}
+  .mstrip .ms-op{color:var(--ink-soft);font-size:16px}
+  [data-theme^="neo"] .mstrip{border:none;border-radius:14px;box-shadow:5px 5px 11px var(--nrd),-5px -5px 11px var(--nrl)}
+  [data-theme^="glass"] .mstrip{border-radius:14px;border:1px solid var(--line)}
+  [data-theme="w95"] .mstrip{border:0;background:#fff;box-shadow:var(--w-field)}
   svg.inc{width:100%;height:200px;display:block}
   .inc-box{position:relative}
   .inc-avgl{position:absolute;right:4px;transform:translateY(-120%);font-size:11px;color:var(--ink-soft);background:var(--client);padding:0 4px;border-radius:4px}
@@ -2010,7 +2021,14 @@ function dashTasksPanel(){var today=todayIso(),wk=isoAddDays(today,7),open=(stat
       l.append(el("div",{class:"tg-row",onclick:function(){go("tasks");}},cb,el("span",{class:"tg-x",text:t.text||"(без текста)"}),t.dueDate?el("span",{class:"tg-d"+(t.dueDate<today?" bad":""),text:fmtDM(t.dueDate)}):null));});
     d.append(l);box.append(d);});
   return panel("Задачи",box);}
-function renderDashboard(view){var s=computeStats();
+function monthStrip(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),pref=y+"-"+String(m+1).padStart(2,"0"),inc=monthIncome(y,m),got=inc.l+inc.o,spent=0;
+  (state.cache.expenses||[]).forEach(function(x){if(x&&String(x.date||"").indexOf(pref)===0)spent+=Number(x.amountRub!=null?x.amountRub:x.amount)||0;});
+  var left=got-spent;
+  return el("div",{class:"mstrip"},el("span",{class:"ms-t",text:MON[m].charAt(0).toUpperCase()+MON[m].slice(1)}),
+    el("span",{class:"ms-c"},el("span",{class:"ms-k",text:"Пришло"}),el("b",{text:money(got)})),el("span",{class:"ms-op",text:"−"}),
+    el("span",{class:"ms-c",style:"cursor:pointer",onclick:function(){go("expenses");}},el("span",{class:"ms-k",text:"Ушло"}),el("b",{text:money(spent)})),el("span",{class:"ms-op",text:"="}),
+    el("span",{class:"ms-c"},el("span",{class:"ms-k",text:"Осталось"}),el("b",{class:left<0?"neg":"pos",text:money(left)})));}
+function renderDashboard(view){var s=computeStats();view.append(monthStrip());
   (function(){var today=todayIso();
     var tl=(s.todays||[]).map(function(l){return{time:lessonLocal(l).time||"",tlab:lessonTimeLabel(l),label:(refName("students",l.studentId,"name")||l.topic||"занятие"),kind:"урок"};});
     var te=[];eventsOn(today,false).forEach(function(o){var e=o.ev;te.push({time:(o.lt!=null?o.lt:(e.time||"")),label:(e.title||e.type||"событие")+(e.topic?": "+e.topic:""),kind:(e.scope==="personal"?"личное":(e.scope==="school"?"школа":"событие"))});});
