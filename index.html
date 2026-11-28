@@ -714,7 +714,7 @@ var GROUPS=[
   {id:"arsenal",label:"Арсенал",mods:["tools","radar"]},
   {id:"utils",label:"Утилиты",mods:["utils"]}
 ];
-var MODLABEL={dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
+var MODLABEL={payments:"Оплаты",dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
 function modLabel(m){return COL[m]?COL[m].label:(MODLABEL[m]||m);}
 function modStore(m){if(COL[m])return m;if(m==="calendar")return"events";if(m==="trainers")return"trainers";if(m==="tasks")return"tasks";if(m==="habits")return"habits";if(m==="notes")return"notes";return null;}
 function groupOf(mod){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].mods.indexOf(mod)>=0)return GROUPS[i].id;return"overview";}
