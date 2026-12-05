@@ -653,6 +653,28 @@
     [data-theme="w95"] #botnav .bn{color:#000;box-shadow:var(--w-out);font-size:11px;font-weight:400;padding:6px 2px}
     [data-theme="w95"] #botnav .bn.on{background:var(--w-dither);box-shadow:var(--w-in);font-weight:700;color:#000}
   }
+  /* Форма */
+  .forma-big{font-size:20px;font-weight:700;margin:2px 0 6px}
+  .forma-ex{border-top:1.5px dashed var(--line);padding:10px 0 6px}
+  .forma-ex:first-child{border-top:0;padding-top:2px}
+  .forma-ex .rec-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+  .forma-ex h4{margin:0 0 4px;font-size:15px}
+  .forma-lv{display:flex;align-items:center;gap:6px;flex-shrink:0}
+  .forma-sets{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .forma-set{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--ink-soft)}
+  .forma-set input{width:88px;font-size:18px;text-align:center}
+  .forma-check{display:flex;flex-direction:column;gap:7px}
+  .forma-ci{display:flex;gap:10px;align-items:flex-start;cursor:pointer;line-height:1.45;border-radius:4px}
+  .forma-ci:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .forma-ci.on{opacity:.65}
+  .forma-box{width:20px;height:20px;flex:0 0 20px;border:2px solid var(--ink-soft);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--field);color:var(--ink)}
+  .forma-ci.on .forma-box{background:var(--ok);border-color:var(--ok);color:#fff}
+  .forma-ladder{padding:8px 10px;border-left:4px solid transparent;margin-bottom:6px}
+  .forma-ladder.on{border-left-color:var(--accent);outline:1.5px solid var(--accent);outline-offset:-1.5px}
+  .forma-chart{color:var(--ink-soft);max-width:560px}
+  .forma-chart svg{display:block;overflow:visible}
+  .forma-rest{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:60;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--client);color:var(--ink);border:2px solid var(--accent);box-shadow:0 6px 24px rgba(0,0,0,.25);font-size:14px}
+  .forma-rest-t{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
 </style>
 </head>
 <body>
@@ -691,8 +713,8 @@ function toast(m){var t=document.getElementById("toast");t.textContent=m;t.class
 function copyText(t){t=String(t==null?"":t);if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Скопировано");},function(){fbCopy(t);});}else fbCopy(t);}
 function fbCopy(t){var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.left="-9999px";document.body.append(ta);ta.select();try{document.execCommand("copy");toast("Скопировано");}catch(e){toast("Скопируйте вручную");}ta.remove();}
 
-var DB_NAME="shtab",DB_VER=12,db=null;
-var STORES=["students","lessons","subs","leads","calls","articles","reviewers","issues","orderClients","orders","aimTeam","aimBacklog","tasks","notes","events","habits","conspectus","contacts","areas","trainers","tools","radar","prompts","blogPosts","blogNotes","blogChecks","blogCRM","blogMedia","blogGrid","settings","expenses","slots","trash","blogScripts"];
+var DB_NAME="shtab",DB_VER=13,db=null;
+var STORES=["students","lessons","subs","leads","calls","articles","reviewers","issues","orderClients","orders","aimTeam","aimBacklog","tasks","notes","events","habits","conspectus","contacts","areas","trainers","tools","radar","prompts","blogPosts","blogNotes","blogChecks","blogCRM","blogMedia","blogGrid","settings","expenses","slots","trash","blogScripts","bodyLog","workouts"];
 function bootMsg(t){var host=document.getElementById("view")||document.body,d=document.getElementById("bootmsg");
  if(!d){d=document.createElement("div");d.id="bootmsg";d.style.cssText="margin:16px;padding:18px 20px;border-radius:12px;background:rgba(192,16,16,.10);border:1px solid rgba(192,16,16,.45);font-size:15px;line-height:1.55";host.appendChild(d);}
  d.textContent=t;}
@@ -701,7 +723,7 @@ function openDB(){return new Promise(function(res,rej){var r=indexedDB.open(DB_N
  r.onupgradeneeded=function(e){var d=e.target.result;STORES.concat(["revisions"]).forEach(function(s){if(!d.objectStoreNames.contains(s))d.createObjectStore(s,{keyPath:"id"});});};
  r.onblocked=function(){bootMsg("ШТАБ открыт ещё в одной вкладке или окне со старой версией. Закрой их, затем обнови эту страницу: идёт обновление структуры базы.");};
  r.onsuccess=function(e){db=e.target.result;bootMsgClear();
-  db.onversionchange=function(){try{db.close();}catch(_e){}bootMsg("Приложение обновилось в другой вкладке. Обнови страницу.");};
+  db.onversionchange=function(){window._shtabDbGone=true;try{db.close();}catch(_e){}bootMsg("Приложение обновилось в другой вкладке. Обнови страницу.");};
   res(db);};
  r.onerror=function(){var er=r.error;
   if(er&&er.name==="VersionError")bootMsg("Открыта устаревшая версия приложения: база новее кода. Обнови страницу с жёстким сбросом кеша (Ctrl+Shift+R), на iPhone пересоздай ярлык.");
@@ -804,9 +826,10 @@ var GROUPS=[
   {id:"blog",label:"Блогинг",mods:["blogData","blogPosts","blogScripts","blogTools","blogCalc","blogCRM","blogManager"]},
   {id:"org",label:"Орг",mods:["calendar","tasks","habits","notes","conspectus","contacts","areas"]},
   {id:"arsenal",label:"Арсенал",mods:["materials","tools","radar"]},
-  {id:"utils",label:"Утилиты",mods:["utils"]}
+  {id:"utils",label:"Утилиты",mods:["utils"]},
+  {id:"health",label:"Форма",mods:["forma"]}
 ];
-var MODLABEL={materials:"Материалы 1–11",payments:"Оплаты",dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
+var MODLABEL={forma:"Форма",materials:"Материалы 1–11",payments:"Оплаты",dashboard:"Дашборд",sync:"Синхронизация",calendar:"Календарь",tasks:"Задачи",habits:"Привычки",notes:"Заметки",trainers:"Тренажёры",utils:"Инструменты",blogData:"Исследования",blogTools:"Инструменты",blogCalc:"Аналитика",blogManager:"Менеджеру"};
 function modLabel(m){return COL[m]?COL[m].label:(MODLABEL[m]||m);}
 function modStore(m){if(COL[m])return m;if(m==="calendar")return"events";if(m==="trainers")return"trainers";if(m==="tasks")return"tasks";if(m==="habits")return"habits";if(m==="notes")return"notes";return null;}
 function groupOf(mod){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].mods.indexOf(mod)>=0)return GROUPS[i].id;return"overview";}
@@ -865,6 +888,7 @@ function render(){var _sy=window.scrollY;requestAnimationFrame(function(){window
   if(a==="materials"){addBtn.style.visibility="hidden";return renderMaterials(view);}
   if(a==="tasks"){addBtn.style.visibility="hidden";return renderTasks(view);}
   if(a==="habits"){addBtn.style.visibility="hidden";return renderHabits(view);}
+  if(a==="forma"){addBtn.style.visibility="hidden";return renderForma(view);}
   if(a==="notes"){addBtn.style.visibility="hidden";return renderNotes(view);}
   if(a==="utils"){addBtn.style.visibility="hidden";return renderUtils(view);}
   if(a==="blogData"){addBtn.style.visibility="hidden";return renderBlogData(view);}
@@ -1678,7 +1702,7 @@ function syncExtras(c){var box=el("div",{});
  var arr=(state.cache.trash||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0);});
  if(!arr.length)t.append(el("div",{class:"note",text:"Корзина пуста. Удалённое хранится 30 дней."}));
  arr.slice(0,40).forEach(function(x){var nm=(x.rec&&(x.rec.name||x.rec.title||x.rec.topic))||((x.rec&&x.rec.date)||"запись");
-  t.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("span",{class:"chip",text:(COL[x.store]&&COL[x.store].label)||x.store}),el("span",{style:"flex:1",text:String(nm)}),el("span",{class:"chip",text:cmDate(x.at)}),
+  t.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("span",{class:"chip",text:(COL[x.store]&&COL[x.store].label)||({bodyLog:"Форма: замеры",workouts:"Форма: тренировки"})[x.store]||x.store}),el("span",{style:"flex:1",text:String(nm)}),el("span",{class:"chip",text:cmDate(x.at)}),
    el("button",{class:"btn btn-sm btn-primary",onclick:function(){trashRestore(x);}},"Вернуть"),
    el("button",{class:"btn btn-sm btn-danger",onclick:function(){dbDel("trash",x.id).then(function(){return dbAll("trash");}).then(function(z){state.cache.trash=z;render();});}},"×"))));});
  var ab=el("div",{},el("div",{class:"note",style:"margin-bottom:7px",text:"Автобэкап раз в неделю в выбранную папку. Работает в Chrome и Edge на компьютере: браузер спросит папку один раз, дальше файл пишется сам при открытии приложения."}),
@@ -2712,6 +2736,356 @@ function renderHabits(view){var iName=el("input",{type:"text",maxlength:80,place
   var days=[];for(var i=13;i>=0;i--)days.push(dToIso(addDays(new Date(),-i)));var today=todayIso(),p=el("div",{class:"panel"});p.append(el("span",{class:"lg",text:"14 дней"}));
   data.forEach(function(h){var comp=h.completions||{},rowEl=el("div",{class:"hab"});rowEl.append(el("span",{class:"hn",text:h.name}));days.forEach(function(iso){var on=!!comp[iso],c=el("div",{class:"cell"+(on?" on":"")+(iso===today?" today":""),text:String(isoToD(iso).getDate()),onclick:function(){h.completions=h.completions||{};if(h.completions[iso])delete h.completions[iso];else h.completions[iso]=1;h.updatedAt=Date.now();dbPut("habits",h).then(function(){return dbAll("habits");}).then(function(x){state.cache.habits=x;render();});}});rowEl.append(c);});rowEl.append(el("button",{class:"btn btn-sm btn-danger",style:"margin-left:8px",onclick:function(){uiConfirm("Удалить привычку?").then(function(ok){if(!ok)return;softDel("habits",h,"Удалено");});}},"x"));p.append(rowEl);});
   view.append(p);}
+/* ===== ФОРМА: программа тренировок ===== */
+var FORMA_PROGRAM = {
+  version: 1,
+  title: "Домашний старт: всё тело, 3 раза в неделю",
+  schedule: {
+    perWeek: 3,
+    note: "Тренируйся через день, например пн, ср, пт. Одна и та же тренировка каждый раз, 25–30 минут. Пропустил день – просто сделай в следующий, без отработок."
+  },
+  setsByWeek: { first: 2, then: 3 },
+  rest: "60–90 с",
+  warmup: [
+    { name: "Ходьба на месте", dose: "1 мин", cue: "Высоко поднимай колени и работай руками." },
+    { name: "Круги плечами и руками", dose: "10 вперёд и 10 назад", cue: "Амплитуда от маленькой к большой." },
+    { name: "Наклоны и повороты корпуса", dose: "по 8 в каждую сторону", cue: "Двигайся плавно, без рывков." },
+    { name: "Круги тазом", dose: "по 8 в каждую сторону", cue: "Руки на поясе, ноги на ширине плеч." },
+    { name: "Приседания на четверть", dose: "10 раз", cue: "Неглубоко, просто разогреть колени и бёдра." },
+    { name: "Отжимания от стены", dose: "10 раз", cue: "Медленно, разогреваем плечи и грудь." }
+  ],
+  pairs: [["squat", "push"], ["pull", "bridge"], ["plank", "deadbug"]],
+  exercises: {
+    squat: {
+      title: "Приседания",
+      unit: "reps",
+      range: [8, 15],
+      perSide: false,
+      start: 2,
+      startNote: "Если 8 чистых повторов не выходят, начни с приседа на стул.",
+      levels: [
+        { name: "Присед на стул", how: "Встань спиной к стулу, сядь на него, не плюхаясь, и сразу встань. Руки можно вытянуть вперёд для баланса.", cue: "Садись медленно, вставай мощно, вес на пятках." },
+        { name: "Присед полной амплитуды", how: "Ноги чуть шире плеч, носки слегка врозь. Опускайся, пока бёдра не станут параллельны полу или ниже, и вставай.", cue: "Колени идут по направлению носков, пятки не отрываются." },
+        { name: "Присед с паузой внизу", how: "Обычный присед, но в нижней точке задержись на 2 секунды, не расслабляясь, потом вставай.", cue: "В паузе спина прямая, корпус напряжён." },
+        { name: "Сплит-присед", how: "Встань в широкий шаг, задняя нога на носке. Опускайся вертикально вниз, пока заднее колено почти не коснётся пола, и поднимайся. Повторы на каждую ногу.", cue: "Корпус вертикально, двигайся вниз, а не вперёд.", range: [8, 12] },
+        { name: "Болгарский сплит-присед", how: "Поставь носок задней ноги на диван, передняя нога в шаге впереди. Опускайся, пока переднее бедро не станет параллельно полу. Повторы на каждую ногу.", cue: "Основной вес на передней ноге, колено над стопой.", range: [8, 12] }
+      ]
+    },
+    push: {
+      title: "Отжимания",
+      unit: "reps",
+      range: [8, 15],
+      perSide: false,
+      start: 2,
+      startNote: "Если от подоконника тяжело, начни с отжиманий от стены.",
+      levels: [
+        { name: "Отжимания от стены", how: "Встань на шаг от стены, ладони на уровне груди чуть шире плеч. Согни руки до касания стены грудью и выпрямись.", cue: "Тело одной прямой от пяток до макушки." },
+        { name: "Отжимания от подоконника или стола", how: "Ладони на край подоконника или устойчивого стола, ноги отставлены назад. Опускайся грудью к краю и выжимай себя обратно.", cue: "Локти под углом около 45 градусов к корпусу, не в стороны." },
+        { name: "Отжимания от сиденья дивана или стула", how: "Ладони на сиденье дивана или стула, придвинутого к стене, тело прямое. Опускайся грудью к краю и выпрямляй руки.", cue: "Живот и ягодицы напряжены, таз не провисает." },
+        { name: "Классические отжимания от пола", how: "Упор лёжа, ладони чуть шире плеч. Опускайся, пока грудь почти не коснётся пола, и выжимай.", cue: "Опускайся всем телом сразу, а не только плечами." },
+        { name: "Узкие отжимания", how: "Упор лёжа, ладони близко под грудью. Опускайся, прижимая локти к корпусу, и выжимай.", cue: "Локти скользят вдоль рёбер назад." }
+      ]
+    },
+    pull: {
+      title: "Тяга",
+      unit: "reps",
+      range: [8, 15],
+      perSide: false,
+      start: 1,
+      startNote: "Если рюкзак слишком тяжёлый, вынь часть груза.",
+      levels: [
+        { name: "Тяга рюкзака в наклоне", how: "Загрузи рюкзак книгами или бутылками, возьми его двумя руками за лямки. Наклонись вперёд с прямой спиной, колени чуть согнуты, тяни рюкзак к низу живота и опускай.", cue: "Тяни локтями назад и своди лопатки, спина не округляется." },
+        { name: "Тяга полотенца в дверном проёме", how: "Перекинь крепкое полотенце вокруг ручки закрытой двери и возьми концы. Отклонись назад на прямых руках и подтягивай грудь к двери. Перед этим проверь, что дверь закрыта плотно, а ручка держится крепко.", cue: "Тело прямое, тянешь лопатками, а не руками." },
+        { name: "Австралийская тяга под столом, ноги согнуты", how: "Ляг под крепкий стол, возьмись за край ладонями. Стопы на полу, колени согнуты. Подтягивай грудь к краю стола и опускайся.", cue: "Таз поднят, тело от колен до плеч одной линией." },
+        { name: "Австралийская тяга под столом, ноги прямые", how: "То же положение под столом, но ноги выпрямлены, опора на пятки. Подтягивай грудь к краю и опускайся под контролем.", cue: "Не провисай в пояснице, ягодицы напряжены." }
+      ]
+    },
+    bridge: {
+      title: "Ягодичный мост",
+      unit: "reps",
+      range: [8, 15],
+      perSide: false,
+      start: 1,
+      startNote: "Если чувствуешь поясницу, а не ягодицы, уменьши амплитуду.",
+      levels: [
+        { name: "Мост на двух ногах", how: "Ляг на спину, колени согнуты, стопы на полу у таза. Поднимай таз до прямой линии от колен до плеч и опускай.", cue: "Толкайся пятками и сжимай ягодицы, а не прогибай поясницу." },
+        { name: "Мост с паузой вверху", how: "Обычный мост, но в верхней точке задержись на 2 секунды с напряжёнными ягодицами.", cue: "Рёбра опущены, поясница нейтральная." },
+        { name: "Мост на одной ноге", how: "Одна нога на полу, другая выпрямлена или подтянута к груди. Поднимай таз опорной ногой. Повторы на каждую ногу.", cue: "Таз не перекашивается, держи его ровно." },
+        { name: "Мост на одной ноге, стопа на диване", how: "Ляг на пол, пятку одной ноги поставь на край дивана, другая нога поднята. Поднимай таз и опускай. Повторы на каждую ногу.", cue: "Двигайся медленно, вверху пауза на секунду." }
+      ]
+    },
+    plank: {
+      title: "Планка",
+      unit: "sec",
+      range: [20, 60],
+      perSide: false,
+      start: 2,
+      startNote: "Если 20 секунд на локтях не выходит, держи планку на коленях.",
+      levels: [
+        { name: "Планка на коленях", how: "Упор на предплечья и колени, тело прямое от колен до головы. Держи положение.", cue: "Подкрути таз и напряги живот, будто ждёшь удара." },
+        { name: "Планка на локтях", how: "Упор на предплечья и носки, локти под плечами. Держи тело одной прямой.", cue: "Таз не задирается и не провисает, дыши ровно." },
+        { name: "Планка с подъёмом ноги", how: "Из планки на локтях поочерёдно поднимай прямую ногу на 2 секунды и ставь обратно, не раскачиваясь.", cue: "Таз неподвижен, поднимай ногу невысоко." }
+      ]
+    },
+    deadbug: {
+      title: "Мёртвый жук",
+      unit: "reps",
+      range: [6, 12],
+      perSide: true,
+      start: 1,
+      startNote: "Если поясница отрывается от пола, уменьши амплитуду движения ноги.",
+      levels: [
+        { name: "Мёртвый жук: только ноги", how: "Ляг на спину, руки вверх, ноги согнуты под прямым углом над тазом. Поочерёдно опускай одну ногу к полу и возвращай. Повторы на каждую сторону.", cue: "Поясница прижата к полу всё время." },
+        { name: "Мёртвый жук: рука и противоположная нога", how: "Из того же положения одновременно опускай руку за голову и противоположную ногу к полу, затем меняй стороны. Повторы на каждую сторону.", cue: "Выдыхай, когда опускаешь руку и ногу." },
+        { name: "Мёртвый жук с паузой", how: "То же движение, но медленно, с паузой 2 секунды в вытянутом положении. Повторы на каждую сторону.", cue: "Двигайся медленно, поясница не отрывается." }
+      ]
+    }
+  },
+  cooldown: [
+    { name: "Растяжка бедра в выпаде", dose: "по 30 с на сторону", cue: "Колено задней ноги на полу, таз мягко вперёд." },
+    { name: "Растяжка задней поверхности бедра", dose: "по 30 с на сторону", cue: "Сидя, тянись к носку прямой спиной." },
+    { name: "Растяжка груди в дверном проёме", dose: "30 с", cue: "Предплечье на косяке, шаг вперёд до лёгкого натяжения." },
+    { name: "Поза ребёнка", dose: "30–40 с", cue: "Сядь на пятки, руки вперёд, дыши медленно." }
+  ],
+  rules: {
+    progress: "Если во всех подходах сделал верх диапазона чисто, на следующей тренировке переходи на уровень выше и начинай с низа диапазона. Если нет – добавь 1–2 повтора в каждом подходе или 5 секунд в планке.",
+    sets: "Делай упражнения парами: подход первого, подход второго, отдых 60–90 с, и так все подходы, потом следующая пара. Первая неделя – по 2 подхода, дальше по 3.",
+    technique: "Чистая техника важнее числа повторов. Двигайся под контролем, без рывков, оставляй 1–2 повтора в запасе.",
+    stop: "Остановись при резкой боли в суставе, головокружении или боли в груди. Жжение в мышцах – это нормально."
+  },
+  daily: {
+    walk: "Каждый день гуляй быстрым шагом 30–40 минут, можно разбить на две прогулки.",
+    sleep: "Ложись и вставай в одно и то же время, высыпайся 7–8 часов.",
+    food: "В каждом приёме пищи – порция белка размером с ладонь: мясо, рыба, яйца, творог, бобовые. Больше овощей, меньше сладкого, выпечки и сладких напитков. Пей воду."
+  },
+  checkin: {
+    weekly: "Раз в неделю утром натощак, после туалета: вес и обхват талии на уровне пупка. Каждый раз в одинаковых условиях.",
+    monthly: "Раз в месяц контрольное видео: анфас, руки в стороны, профиль. Тот же свет, то же время суток, та же одежда."
+  }
+};
+/* ===== ФОРМА: логика без интерфейса ===== */
+/* Замеры лежат в bodyLog отдельной записью на каждый вид и день: weight-ГГГГ-ММ-ДД, waist-…, walk-…, video-….
+   Так правки с двух устройств за один день не затирают друг друга при слиянии по updatedAt. v=0 значит «снято». */
+var FORMA_KINDS=["weight","waist","walk","video"];
+function formaDayDiff(a,b){return Math.round((isoToD(b)-isoToD(a))/86400000);}
+function formaWorkouts(){return (state.cache.workouts||[]).filter(function(w){return w&&w.date;}).slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:(a.createdAt||a.updatedAt||0)-(b.createdAt||b.updatedAt||0);});}
+function formaRecId(kind,iso){return kind+"-"+iso;}
+function formaGet(kind,iso){var id=formaRecId(kind,iso),L=state.cache.bodyLog||[];for(var i=0;i<L.length;i++)if(L[i]&&L[i].id===id)return L[i];return null;}
+function formaOn(kind,iso){var r=formaGet(kind,iso);return !!(r&&Number(r.v)>0);}
+function formaSeries(kind){return (state.cache.bodyLog||[]).filter(function(r){return r&&r.kind===kind&&r.date&&Number(r.v)>0;}).map(function(r){return{date:r.date,v:Number(r.v)};}).sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0;});}
+function formaLastVal(kind){var s=formaSeries(kind);return s.length?s[s.length-1]:null;}
+function formaFirstVal(kind){var s=formaSeries(kind);return s.length?s[0]:null;}
+function formaLastFlag(kind){var v=formaLastVal(kind);return v?v.date:null;}
+function formaLastMeasure(){var a=formaLastFlag("weight"),b=formaLastFlag("waist");return a&&b?(a>b?a:b):(a||b);}
+/* номер недели программы: от первой тренировки, неделя 1 – первые 7 дней */
+function formaWeek(iso){var W=formaWorkouts();if(!W.length)return 1;return Math.max(1,Math.floor(formaDayDiff(W[0].date,iso||todayIso())/7)+1);}
+function formaSets(iso){var P=FORMA_PROGRAM;return formaWeek(iso)<=1?P.setsByWeek.first:P.setsByWeek.then;}
+function formaClamp(key,level){var ex=FORMA_PROGRAM.exercises[key],n=Math.round(Number(level));if(!ex)return 1;if(!isFinite(n)||n<1)return ex.start||1;return Math.min(ex.levels.length,n);}
+function formaRange(key,level){var ex=FORMA_PROGRAM.exercises[key],lv=ex.levels[formaClamp(key,level)-1];return (lv&&lv.range)||ex.range;}
+/* последняя запись упражнения в истории */
+function formaLastItem(key){var W=formaWorkouts();for(var i=W.length-1;i>=0;i--){var it=(W[i].items||[]).filter(function(x){return x&&x.key===key;})[0];if(it&&it.level)return{item:it,date:W[i].date};}return null;}
+/* верх диапазона во всех запланированных подходах */
+function formaHitTop(key,item){var r=formaRange(key,item.level),v=(item.sets||[]).filter(function(x){return x!==""&&x!=null;}).map(Number);return v.length>0&&v.length>=(item.planned||v.length)&&v.every(function(x){return x>=r[1];});}
+/* уровень на сегодня: старт программы, либо прошлый, либо на ступень выше после верха диапазона */
+function formaLevelFor(key){var ex=FORMA_PROGRAM.exercises[key],last=formaLastItem(key);
+ if(!last)return{level:formaClamp(key,ex.start),reason:"start"};
+ var lv=formaClamp(key,last.item.level),top=formaHitTop(key,last.item);
+ if(top&&lv<ex.levels.length)return{level:lv+1,reason:"up",prev:last.item};
+ return{level:lv,reason:top?"max":"same",prev:last.item};}
+/* понедельник недели для даты */
+function formaMonday(iso){var d=isoToD(iso),wd=(d.getDay()+6)%7;return dToIso(addDays(d,-wd));}
+function formaWeekCount(iso){var m=formaMonday(iso||todayIso()),e=dToIso(addDays(isoToD(m),6)),days={};formaWorkouts().forEach(function(w){if(w.date>=m&&w.date<=e)days[w.date]=1;});return Object.keys(days).length;}
+/* сегодня тренировка или отдых: тренировка, если сегодня ещё не было, с прошлой прошло 2+ дня и план недели не закрыт */
+function formaTodayPlan(iso){iso=iso||todayIso();var W=formaWorkouts().filter(function(w){return w.date<=iso;}),last=W.length?W[W.length-1]:null;
+ if(last&&last.date===iso)return{kind:"done",last:last};
+ if(!last)return{kind:"train",first:true};
+ var gap=formaDayDiff(last.date,iso);
+ if(gap<2)return{kind:"rest",gap:gap,last:last};
+ if(formaWeekCount(iso)>=FORMA_PROGRAM.schedule.perWeek)return{kind:"weekdone",gap:gap,last:last};
+ return{kind:"train",gap:gap,last:last};}
+/* подряд дней с прогулкой, считая сегодня или вчера */
+function formaWalkStreak(iso){iso=iso||todayIso();var n=0,d=isoToD(iso);if(!formaOn("walk",iso))d=addDays(d,-1);for(var k=0;k<400;k++){if(formaOn("walk",dToIso(d))){n++;d=addDays(d,-1);}else break;}return n;}
+/* ===== ФОРМА: экран ===== */
+var FORMA_TABS=[["today","Сегодня"],["workout","Тренировка"],["body","Замеры"],["program","Программа"]];
+var FORMA_SESS_KEY="shtab-forma-sess";
+function formaNum(v){if(v===""||v==null)return null;var t=String(v).trim().replace(",",".");if(!/^\d+(\.\d+)?$/.test(t))return null;var n=Number(t);return isFinite(n)?n:null;}
+function formaFmt(n,d){if(n==null)return"–";var s=(Math.round(n*Math.pow(10,d||0))/Math.pow(10,d||0)).toString();return s.replace(".",",");}
+function formaDelta(a,b,d){if(a==null||b==null)return"";var x=Math.round((b-a)*Math.pow(10,d||1))/Math.pow(10,d||1);if(x===0)return", без изменений";return", "+(x>0?"+":"−")+formaFmt(Math.abs(x),d||1);}
+function formaDateRu(iso){if(!iso)return"–";var d=isoToD(iso);return d.getDate()+" "+MONSHORT[d.getMonth()];}
+function formaUnitTxt(ex,r){return r[0]+"–"+r[1]+(ex.unit==="sec"?" с":" повторов")+(ex.perSide?" на сторону":"");}
+function formaLc(t){t=String(t||"");return t.charAt(0).toLowerCase()+t.slice(1);}
+function formaReload(stores){return Promise.all(stores.map(function(s){return dbAll(s).then(function(x){state.cache[s]=x;});}));}
+/* одно значение одного вида за день; v=0 снимает отметку, история записи при этом сохраняется */
+function formaSetVal(kind,iso,v){var cur=formaGet(kind,iso),rec={id:formaRecId(kind,iso),kind:kind,date:iso,v:v,createdAt:(cur&&cur.createdAt)||Date.now(),updatedAt:Date.now()};return dbPut("bodyLog",rec);}
+function formaSetVals(iso,vals){var ch=Promise.resolve();Object.keys(vals).forEach(function(k){ch=ch.then(function(){return formaSetVal(k,iso,vals[k]);});});return ch.then(function(){return formaReload(["bodyLog"]);});}
+function formaMeasureInput(ph){return el("input",{type:"text",inputmode:"decimal",autocomplete:"off",placeholder:ph,"aria-label":ph,style:"max-width:130px"});}
+/* проверка замера: запятая или точка, разумные границы, без будущих дат */
+function formaReadMeasure(d,iW,iT){var iso=todayIso(),w=iW.value.trim()?formaNum(iW.value):null,t=iT.value.trim()?formaNum(iT.value):null;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){toast("Проверь дату");return null;}
+ if(d>iso){toast("Дата из будущего – замер записывается за сегодня или прошлые дни");return null;}
+ if((iW.value.trim()&&w==null)||(iT.value.trim()&&t==null)){toast("Числа пиши цифрами, дробную часть – через запятую");return null;}
+ if(w==null&&t==null){toast("Впиши вес или талию");return null;}
+ if(w!=null&&(w<30||w>300)){toast("Вес должен быть от 30 до 300 кг");return null;}
+ if(t!=null&&(t<40||t>250)){toast("Талия должна быть от 40 до 250 см");return null;}
+ var p={};if(w!=null)p.weight=Math.round(w*10)/10;if(t!=null)p.waist=Math.round(t*10)/10;return p;}
+
+/* ----- сессия тренировки: живёт в localStorage, чтобы перерисовка и перезапуск не теряли ввод ----- */
+function formaSessFix(s){var P=FORMA_PROGRAM,n=Math.max(1,Math.min(5,Math.round(Number(s.sets))||P.setsByWeek.first));s.sets=n;s.items=s.items&&typeof s.items==="object"?s.items:{};
+ Object.keys(s.items).forEach(function(k){if(!P.exercises[k])delete s.items[k];});
+ Object.keys(P.exercises).forEach(function(k){var it=s.items[k];if(!it||typeof it!=="object"){var lf=formaLevelFor(k);it=s.items[k]={level:lf.level,reason:lf.reason,sets:[]};}
+  it.level=formaClamp(k,it.level);if(!Array.isArray(it.sets))it.sets=[];while(it.sets.length<n)it.sets.push("");if(it.sets.length>n)it.sets=it.sets.slice(0,n);});
+ if(!s.warm||typeof s.warm!=="object")s.warm={};if(!s.cool||typeof s.cool!=="object")s.cool={};if(!/^\d{4}-\d{2}-\d{2}$/.test(String(s.date||"")))s.date=todayIso();if(!s.start)s.start=Date.now();return s;}
+function formaSessLoad(){try{var s=JSON.parse(localStorage.getItem(FORMA_SESS_KEY)||"null");return s&&typeof s==="object"?formaSessFix(s):null;}catch(e){return null;}}
+function formaSessSave(s){try{if(s)localStorage.setItem(FORMA_SESS_KEY,JSON.stringify(s));else localStorage.removeItem(FORMA_SESS_KEY);}catch(e){}}
+function formaSessNew(){var iso=todayIso(),s=formaSessFix({start:Date.now(),date:iso,sets:formaSets(iso),items:{},note:""});formaSessSave(s);return s;}
+
+/* ----- маленький график на SVG ----- */
+function formaChart(points,label,dec){var box=el("div",{class:"forma-chart"});
+ if(points.length<2){box.append(el("div",{class:"note",style:"opacity:.8",text:points.length?"Нужен ещё хотя бы один замер, чтобы появился график.":"Пока нет данных."}));return box;}
+ var W=320,H=120,pl=34,pr=8,pt=10,pb=20,vs=points.map(function(p){return p.v;}),mn=Math.min.apply(null,vs),mx=Math.max.apply(null,vs);if(mx-mn<1){mn-=0.5;mx+=0.5;}
+ var t0=isoToD(points[0].date).getTime(),t1=isoToD(points[points.length-1].date).getTime(),span=Math.max(1,t1-t0);
+ function X(p){return pl+(isoToD(p.date).getTime()-t0)/span*(W-pl-pr);}function Y(v){return pt+(mx-v)/(mx-mn)*(H-pt-pb);}
+ var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("viewBox","0 0 "+W+" "+H);sv.setAttribute("width","100%");sv.setAttribute("role","img");sv.setAttribute("aria-label",label);
+ function mk(t,a){var n=document.createElementNS(NS,t);for(var k in a)n.setAttribute(k,a[k]);return n;}
+ [mx,(mx+mn)/2,mn].forEach(function(v){sv.append(mk("line",{x1:pl,x2:W-pr,y1:Y(v),y2:Y(v),style:"stroke:currentColor;stroke-opacity:.2"}));var tx=mk("text",{x:pl-4,y:Y(v)+4,"text-anchor":"end","font-size":"10",style:"fill:currentColor"});tx.textContent=formaFmt(v,dec);sv.append(tx);});
+ sv.append(mk("polyline",{points:points.map(function(p){return X(p)+","+Y(p.v);}).join(" "),style:"fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round"}));
+ points.forEach(function(p,i){var c=mk("circle",{cx:X(p),cy:Y(p.v),r:i===points.length-1?4:3,style:"fill:var(--accent)"});var tt=mk("title",{});tt.textContent=formaDateRu(p.date)+": "+formaFmt(p.v,dec);c.append(tt);sv.append(c);});
+ [points[0],points[points.length-1]].forEach(function(p,i){var tx=mk("text",{x:X(p),y:H-5,"text-anchor":i?"end":"start","font-size":"10",style:"fill:currentColor"});tx.textContent=formaDateRu(p.date);sv.append(tx);});
+ box.append(sv);return box;}
+
+/* ----- таймер отдыха: плавающая плашка вне экрана модуля, перерисовка её не сбрасывает ----- */
+function formaRestStop(){if(window._formaRestT){clearInterval(window._formaRestT);window._formaRestT=null;}var b=document.getElementById("forma-rest");if(b)b.remove();}
+function formaRest(sec){formaRestStop();var end=Date.now()+sec*1000,lab=el("span",{class:"forma-rest-t"}),
+  bar=el("div",{id:"forma-rest",class:"forma-rest",role:"timer","aria-live":"polite"},el("span",{text:"Отдых"}),lab,el("button",{class:"btn btn-sm",onclick:function(){end+=30000;tick();}},"+30 с"),el("button",{class:"btn btn-sm","aria-label":"Остановить таймер",onclick:formaRestStop},"Стоп"));
+ document.body.append(bar);
+ function tick(){var left=Math.ceil((end-Date.now())/1000);if(left<=0){formaRestStop();toast("Отдых окончен – следующий подход");try{if(navigator.vibrate)navigator.vibrate([200,100,200]);}catch(e){}return;}lab.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");}
+ tick();window._formaRestT=setInterval(tick,250);}
+
+function renderForma(view){if(!state.formaTab)state.formaTab=formaSessLoad()?"workout":"today";
+ var tabs=el("div",{class:"tags",style:"margin-bottom:14px",role:"tablist"});
+ FORMA_TABS.forEach(function(t){tabs.append(el("span",{class:"tag"+(state.formaTab===t[0]?" on":""),role:"tab",tabindex:"0","aria-selected":state.formaTab===t[0]?"true":"false",onclick:function(){state.formaTab=t[0];render();},onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();state.formaTab=t[0];render();}}},t[1]));});
+ view.append(tabs);
+ if(state.formaTab==="workout")return formaWorkoutView(view);
+ if(state.formaTab==="body")return formaBodyView(view);
+ if(state.formaTab==="program")return formaProgramView(view);
+ return formaTodayView(view);}
+
+function formaStat(k,v,sub){return statBox(k,v,false,sub);}
+/* пункт-галочка, доступный с клавиатуры */
+function formaCheck(on,label,toggle){return el("div",{class:"forma-ci"+(on?" on":""),role:"checkbox",tabindex:"0","aria-checked":on?"true":"false",onclick:toggle,onkeydown:function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle();}}},el("span",{class:"forma-box","aria-hidden":"true",text:on?"✓":""}),label);}
+
+function formaTodayView(view){var P=FORMA_PROGRAM,iso=todayIso(),plan=formaTodayPlan(iso),sess=formaSessLoad(),walk=formaOn("walk",iso);
+ var box=el("div");
+ if(sess){box.append(el("div",{class:"note",text:"Тренировка начата и не завершена."}),el("button",{class:"btn btn-primary",style:"margin-top:10px",onclick:function(){state.formaTab="workout";render();}},"Продолжить тренировку"));}
+ else if(plan.kind==="train"){box.append(el("div",{class:"forma-big",text:plan.first?"Сегодня первая тренировка":"Сегодня день тренировки"}),
+   el("div",{class:"note",text:plan.first?"Неделя 1: по "+P.setsByWeek.first+" подхода, около 25 минут. Уровни уже подобраны, их можно поменять по ходу.":"Неделя "+formaWeek(iso)+": по "+formaSets(iso)+" подхода."+(plan.gap>3?" Перерыв "+plan.gap+" дн – ничего страшного, просто продолжай.":"")}),
+   el("button",{class:"btn btn-primary",style:"margin-top:10px",onclick:function(){formaSessNew();state.formaTab="workout";render();}},"Начать тренировку"));}
+ else if(plan.kind==="done"){box.append(el("div",{class:"forma-big",text:"Тренировка сделана"}),el("div",{class:"note",text:"Сегодня осталась прогулка. Следующая тренировка – послезавтра."}));}
+ else if(plan.kind==="weekdone"){box.append(el("div",{class:"forma-big",text:"План недели выполнен"}),el("div",{class:"note",text:P.schedule.perWeek+" тренировки на этой неделе уже есть. Сегодня прогулка, следующая тренировка – в понедельник."}));}
+ else{box.append(el("div",{class:"forma-big",text:"День отдыха"}),el("div",{class:"note",text:"Мышцы растут во время отдыха. Сегодня прогулка 30–40 минут, тренировка – завтра."}));}
+ view.append(panel("Сегодня, "+formaDateRu(iso),box));
+
+ var walkBtn=el("button",{class:"btn"+(walk?" btn-primary":""),"aria-pressed":walk?"true":"false",onclick:function(){formaSetVals(iso,{walk:walk?0:1}).then(render);}},walk?"Прогулка сегодня – есть":"Отметить прогулку");
+ view.append(panel("Каждый день",el("div",null,walkBtn,el("div",{class:"note",style:"margin-top:8px",text:P.daily.walk}),el("div",{class:"note",text:P.daily.sleep}),el("div",{class:"note",text:P.daily.food}))));
+
+ var w0=formaFirstVal("weight"),w1=formaLastVal("weight"),t0=formaFirstVal("waist"),t1=formaLastVal("waist"),tot=formaWorkouts().length,wc=formaWeekCount(iso);
+ var grid=el("div",{class:"stat-grid"});
+ grid.append(formaStat("Тренировок на неделе",wc+" из "+P.schedule.perWeek,wc>=P.schedule.perWeek?"план недели выполнен":null),
+  formaStat("Всего тренировок",String(tot),tot?"неделя программы "+formaWeek(iso):"старт сегодня"),
+  formaStat("Прогулки подряд",formaWalkStreak(iso)+" дн"),
+  formaStat("Вес",w1?formaFmt(w1.v,1)+" кг":"–",w1&&w0&&w1.date!==w0.date?"старт "+formaFmt(w0.v,1)+formaDelta(w0.v,w1.v,1):(w1?"замер "+formaDateRu(w1.date):"замера ещё нет")),
+  formaStat("Талия",t1?formaFmt(t1.v,1)+" см":"–",t1&&t0&&t1.date!==t0.date?"старт "+formaFmt(t0.v,1)+formaDelta(t0.v,t1.v,1):(t1?"замер "+formaDateRu(t1.date):"замера ещё нет")));
+ view.append(panel("Прогресс",grid));
+
+ var lastM=formaLastMeasure(),due=!lastM||formaDayDiff(lastM,iso)>=7;
+ if(due){var iW=formaMeasureInput("Вес, кг"),iT=formaMeasureInput("Талия, см");
+  view.append(panel(lastM?"Пора на еженедельный замер":"Первый замер – точка отсчёта",el("div",null,el("div",{class:"note",style:"margin-bottom:8px",text:P.checkin.weekly}),el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},iW,iT,el("button",{class:"btn btn-primary btn-sm",onclick:function(){var p=formaReadMeasure(iso,iW,iT);if(!p)return;formaSetVals(iso,p).then(function(){toast("Замер записан");render();});}},"Сохранить")))));}
+ else view.append(el("div",{class:"note",style:"margin:0 0 14px;opacity:.8",text:"Следующий замер веса и талии – "+formaDateRu(dToIso(addDays(isoToD(lastM),7)))+"."}));
+
+ var lastV=formaLastFlag("video"),vdue=!lastV||formaDayDiff(lastV,iso)>=28;
+ if(vdue)view.append(panel(lastV?"Пора записать контрольное видео":"Контрольное видео",el("div",null,el("div",{class:"note",text:P.checkin.monthly+(lastV?"":" Если видео уже снято сегодня, отметь его.")}),el("button",{class:"btn btn-sm",style:"margin-top:8px",onclick:function(){formaSetVals(iso,{video:1}).then(function(){toast("Видео отмечено, следующее через 4 недели");render();});}},"Видео записано"))));
+ else view.append(el("div",{class:"note",style:"margin:0 0 14px;opacity:.8",text:"Следующее контрольное видео – "+formaDateRu(dToIso(addDays(isoToD(lastV),28)))+"."}));}
+
+function formaExBlock(key,s,onChange){var P=FORMA_PROGRAM,ex=P.exercises[key],it=s.items[key];it.level=formaClamp(key,it.level);var lv=ex.levels[it.level-1],r=formaRange(key,it.level),last=formaLastItem(key);
+ var b=el("div",{class:"forma-ex"});
+ var lvRow=el("div",{class:"forma-lv"},
+  el("button",{class:"btn btn-sm",disabled:it.level<=1?"disabled":null,"aria-label":"Уровень проще",onclick:function(){if(it.level>1){it.level--;it.reason="manual";onChange(true);}}},"−"),
+  el("span",{class:"chip accent",text:"Уровень "+it.level+" из "+ex.levels.length}),
+  el("button",{class:"btn btn-sm",disabled:it.level>=ex.levels.length?"disabled":null,"aria-label":"Уровень сложнее",onclick:function(){if(it.level<ex.levels.length){it.level++;it.reason="manual";onChange(true);}}},"+"));
+ b.append(el("div",{class:"rec-top"},el("h4",{text:ex.title+": "+lv.name}),lvRow));
+ if(it.reason==="up")b.append(el("div",{class:"chip accent",style:"margin:4px 0",text:"Новый уровень: в прошлый раз все подходы до верха диапазона"}));
+ b.append(el("div",{class:"note",text:lv.how}),el("div",{class:"note",style:"font-weight:600",text:"Главное: "+formaLc(lv.cue)}));
+ var info=formaUnitTxt(ex,r);
+ if(last){var done=(last.item.sets||[]).filter(function(x){return x!==""&&x!=null;});if(done.length)info+=". Прошлый раз ("+formaDateRu(last.date)+", уровень "+formaClamp(key,last.item.level)+"): "+done.join(", ");}
+ if(it.reason==="start"&&ex.startNote)info+=". "+ex.startNote;
+ b.append(el("div",{class:"note",style:"opacity:.8",text:info}));
+ var row=el("div",{class:"forma-sets"});
+ it.sets.forEach(function(v,i){var inp=el("input",{type:"number",inputmode:"numeric",min:"0",max:"600",step:"1",placeholder:String(r[0])+"–"+String(r[1]),value:v===""||v==null?null:String(v),"aria-label":ex.title+", подход "+(i+1)});
+  inp.addEventListener("input",function(){var n=formaNum(inp.value);it.sets[i]=n==null?"":Math.max(0,Math.min(600,Math.round(n)));onChange(false);});
+  row.append(el("label",{class:"forma-set"},el("span",{text:"Подход "+(i+1)}),inp));});
+ b.append(row);return b;}
+
+function formaWorkoutView(view){var P=FORMA_PROGRAM,s=formaSessLoad(),iso=todayIso();
+ if(!s){var plan=formaTodayPlan(iso),box=el("div");
+  box.append(el("div",{class:"note",text:plan.kind==="done"?"Сегодня тренировка уже записана. Вторая в тот же день не нужна, но если очень хочется – можно.":(plan.kind==="rest"||plan.kind==="weekdone"?"По плану сегодня отдых. Начать всё равно можно, но лучше в следующий день тренировки.":"Тренировка займёт около 25–30 минут: разминка, три пары упражнений, заминка.")}),
+   el("button",{class:"btn"+(plan.kind==="train"?" btn-primary":""),style:"margin-top:10px",onclick:function(){formaSessNew();render();}},"Начать тренировку"));
+  view.append(panel("Тренировка",box));formaHistory(view);return;}
+ function save(re){formaSessSave(s);if(re)render();}
+ var head=el("div",null,el("div",{class:"note",text:"Неделя "+formaWeek(s.date)+", по "+s.sets+" подхода. Делай упражнения парами: подход первого, подход второго, отдых "+P.rest+". "+P.rules.technique}));
+ if(s.date!==iso)head.append(el("div",{class:"note",style:"margin-top:8px;font-weight:600",text:"Тренировка начата "+formaDateRu(s.date)+" и не записана."}),el("button",{class:"btn btn-sm",style:"margin-top:6px",onclick:function(){s.date=iso;save(true);}},"Записать её на сегодня"));
+ view.append(panel("Тренировка, "+formaDateRu(s.date),head));
+ var wl=el("div",{class:"forma-check"});P.warmup.forEach(function(w,i){wl.append(formaCheck(!!s.warm[i],el("span",null,el("b",{text:w.name}),", "+w.dose+". "+w.cue),function(){s.warm[i]=!s.warm[i];save(true);}));});
+ view.append(panel("Разминка, около 5 минут",wl));
+ P.pairs.forEach(function(pair,pi){var ks=pair.filter(function(k){return P.exercises[k];});if(!ks.length)return;var pb=el("div");ks.forEach(function(k){pb.append(formaExBlock(k,s,save));});
+  pb.append(el("button",{class:"btn btn-sm",style:"margin-top:6px",onclick:function(){formaRest(90);}},"Таймер отдыха 90 с"));
+  view.append(panel("Пара "+(pi+1)+": "+ks.map(function(k){return P.exercises[k].title;}).join(" + "),pb));});
+ var cl=el("div",{class:"forma-check"});P.cooldown.forEach(function(w,i){cl.append(formaCheck(!!s.cool[i],el("span",null,el("b",{text:w.name}),", "+w.dose+". "+w.cue),function(){s.cool[i]=!s.cool[i];save(true);}));});
+ view.append(panel("Заминка, около 3 минут",cl));
+ var note=el("textarea",{maxlength:1000,rows:2,placeholder:"Как прошло: что было тяжело, что болело, самочувствие","aria-label":"Заметка к тренировке"});note.value=s.note||"";note.addEventListener("input",function(){s.note=note.value;save(false);});
+ view.append(panel("Заметка",note));
+ view.append(el("div",{class:"note",style:"margin:0 0 10px;opacity:.8",text:P.rules.stop}));
+ var fin=el("button",{class:"btn btn-primary",onclick:function(){formaFinish(s,fin);}},"Завершить и записать");
+ view.append(el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px"},fin,
+  el("button",{class:"btn btn-danger btn-sm",onclick:function(){uiConfirm("Сбросить начатую тренировку? Введённые подходы пропадут.","Сбросить").then(function(ok){if(!ok)return;formaRestStop();formaSessSave(null);render();});}},"Сбросить")));
+ formaHistory(view);}
+
+/* id от времени старта: повторное нажатие перезаписывает ту же тренировку, а не создаёт вторую */
+function formaFinish(s,btn){if(window._formaSaving)return;var P=FORMA_PROGRAM,keys=Object.keys(P.exercises),filled=0,total=0;
+ keys.forEach(function(k){s.items[k].sets.forEach(function(v){total++;if(v!==""&&v!=null)filled++;});});
+ if(!filled){toast("Впиши хотя бы один подход");return;}
+ window._formaSaving=true;if(btn)btn.disabled=true;
+ function unlock(){window._formaSaving=false;if(btn&&btn.isConnected)btn.disabled=false;}
+ (filled<total?uiConfirm("Заполнено подходов: "+filled+" из "+total+". Записать как есть?","Записать"):Promise.resolve(true)).then(function(ok){if(!ok){unlock();return;}
+  var dur=Math.round((Date.now()-s.start)/60000),rec={id:"w-"+s.start,date:s.date,week:formaWeek(s.date),setsPlanned:s.sets,durMin:dur>=1&&dur<=240?dur:null,warmup:Object.keys(s.warm).filter(function(i){return s.warm[i];}).length,cooldown:Object.keys(s.cool).filter(function(i){return s.cool[i];}).length,note:(s.note||"").trim(),
+   items:keys.map(function(k){var it=s.items[k];return{key:k,level:formaClamp(k,it.level),unit:P.exercises[k].unit,planned:s.sets,sets:it.sets.slice()};}),title:"Тренировка "+formaDateRu(s.date),createdAt:s.start,updatedAt:Date.now()};
+  return dbPut("workouts",rec).then(function(){return formaReload(["workouts"]);}).then(function(){formaRestStop();formaSessSave(null);state.formaTab="today";unlock();toast("Тренировка записана");render();});}).catch(function(){unlock();toast("Не удалось записать тренировку, попробуй ещё раз");});}
+
+function formaHistory(view){var W=formaWorkouts().slice().reverse(),P=FORMA_PROGRAM;if(!W.length)return;
+ var l=el("div",{class:"list"});W.slice(0,30).forEach(function(w){
+  var meta=el("div",{class:"meta"});(w.items||[]).forEach(function(it){var ex=it&&P.exercises[it.key];if(!ex)return;var v=(it.sets||[]).filter(function(x){return x!==""&&x!=null;});if(!v.length)return;meta.append(el("span",{class:"chip",text:ex.title+", ур. "+formaClamp(it.key,it.level)+": "+v.join("/")+(ex.unit==="sec"?" с":"")}));});
+  l.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{text:formaDateRu(w.date)+(w.durMin?", "+w.durMin+" мин":"")+(w.week?", неделя "+w.week:"")}),el("div",{class:"row-actions"},el("button",{class:"btn btn-sm btn-danger",onclick:function(){uiConfirm("Удалить тренировку "+formaDateRu(w.date)+"? Её можно будет вернуть из корзины.").then(function(ok){if(ok)softDel("workouts",w,"Тренировка удалена");});}},"Удал"))),meta,w.note?el("div",{class:"note",text:w.note}):null));});
+ view.append(panel("История тренировок",l));}
+
+function formaBodyView(view){var iso=todayIso();
+ var iD=el("input",{type:"date",value:iso,max:iso,style:"max-width:170px","aria-label":"Дата замера"}),iW=formaMeasureInput("Вес, кг"),iT=formaMeasureInput("Талия, см");
+ view.append(panel("Новый замер",el("div",null,el("div",{class:"note",style:"margin-bottom:8px",text:FORMA_PROGRAM.checkin.weekly}),el("div",{style:"display:flex;gap:8px;flex-wrap:wrap;align-items:center"},iD,iW,iT,el("button",{class:"btn btn-primary btn-sm",onclick:function(){var d=iD.value||iso,p=formaReadMeasure(d,iW,iT);if(!p)return;formaSetVals(d,p).then(function(){toast("Замер записан");render();});}},"Сохранить")))));
+ view.append(panel("Вес, кг",formaChart(formaSeries("weight"),"График веса",1)),panel("Талия, см",formaChart(formaSeries("waist"),"График талии",1)));
+ var days={};["weight","waist","video"].forEach(function(k){formaSeries(k).forEach(function(p){days[p.date]=days[p.date]||{};days[p.date][k]=p.v;});});
+ var dates=Object.keys(days).sort().reverse();
+ if(dates.length){var l=el("div",{class:"list"});dates.forEach(function(d){var r=days[d],m=el("div",{class:"meta"});if(r.weight)m.append(el("span",{class:"chip",text:formaFmt(r.weight,1)+" кг"}));if(r.waist)m.append(el("span",{class:"chip",text:"талия "+formaFmt(r.waist,1)+" см"}));if(r.video)m.append(el("span",{class:"chip accent",text:"видео"}));
+   l.append(el("div",{class:"rec"},el("div",{class:"rec-top"},el("h4",{text:formaDateRu(d)+" "+d.slice(0,4)}),el("div",{class:"row-actions"},el("button",{class:"btn btn-sm btn-danger",onclick:function(){uiConfirm("Удалить замер за "+formaDateRu(d)+"?").then(function(ok){if(!ok)return;var prev={},clr={};["weight","waist","video"].forEach(function(k){if(r[k]){prev[k]=r[k];clr[k]=0;}});formaSetVals(d,clr).then(function(){render();uiSnack("Замер удалён","Вернуть",function(){formaSetVals(d,prev).then(render);});});});}},"Удал"))),m));});
+  view.append(panel("Все замеры",l));}}
+
+function formaProgramView(view){var P=FORMA_PROGRAM;
+ view.append(panel(P.title,el("div",null,el("div",{class:"note",text:P.schedule.note}),el("div",{class:"note",text:P.rules.sets}),el("div",{class:"note",text:P.rules.progress}),el("div",{class:"note",text:P.rules.technique}),el("div",{class:"note",style:"font-weight:600",text:P.rules.stop}))));
+ var wl=el("div");P.warmup.forEach(function(w){wl.append(el("div",{class:"note"},el("b",{text:w.name}),", "+w.dose+". "+w.cue));});view.append(panel("Разминка",wl));
+ P.pairs.forEach(function(pair){pair.forEach(function(k){var ex=P.exercises[k];if(!ex)return;var cur=formaLevelFor(k).level,l=el("div");
+  ex.levels.forEach(function(lv,i){var r=lv.range||ex.range;l.append(el("div",{class:"forma-ladder"+(i+1===cur?" on":"")},el("div",null,el("b",{text:(i+1)+". "+lv.name}),i+1===cur?el("span",{class:"chip accent",style:"margin-left:6px",text:"сейчас"}):null),el("div",{class:"note",text:lv.how}),el("div",{class:"note",style:"opacity:.85",text:"Главное: "+formaLc(lv.cue)+" "+formaUnitTxt(ex,r)+"."})));});
+  view.append(panel(ex.title,l));});});
+ var cl=el("div");P.cooldown.forEach(function(w){cl.append(el("div",{class:"note"},el("b",{text:w.name}),", "+w.dose+". "+w.cue));});view.append(panel("Заминка",cl));
+ view.append(panel("Каждый день",el("div",null,el("div",{class:"note",text:P.daily.walk}),el("div",{class:"note",text:P.daily.sleep}),el("div",{class:"note",text:P.daily.food}))));
+ view.append(panel("Контроль",el("div",null,el("div",{class:"note",text:P.checkin.weekly}),el("div",{class:"note",text:P.checkin.monthly}))));}
+
 function renderNotes(view){if(state.noteEditing!==null)view.append(noteEditor());
   var palette=state.settings.tags||[],usedTags={};(state.cache.notes||[]).forEach(function(n){(n.tags||[]).forEach(function(t){usedTags[t]=1;});});var allTags=uniq(palette.concat(Object.keys(usedTags)));
   if(allTags.length){var fb=el("div",{class:"tags",style:"margin-bottom:14px"});fb.append(el("span",{class:"tag"+(state.noteFilter===""?" on":""),onclick:function(){state.noteFilter="";render();}},"все"));allTags.forEach(function(t){fb.append(el("span",{class:"tag"+(state.noteFilter===t?" on":""),onclick:function(){state.noteFilter=state.noteFilter===t?"":t;render();}},t));});view.append(panel("Фильтр по тегам",fb));}
@@ -2890,8 +3264,15 @@ var SYNC_DEFAULT_URL="https://shtab-sync.siroqmanpilot.workers.dev";
 window._syncState=window._syncState||{busy:false,last:0,err:"",lastSeen:0,pulledAt:0,tooBig:[]};
 window._syncApplying=false;
 function syncTouch(){if(state.active==="sync")render();else{try{renderStatus();}catch(e){}}}
-function syncCfg(){var c={};try{c=JSON.parse(localStorage.getItem("shtab-sync-cfg")||"{}");}catch(e){c={};}if(!c.url)c.url=SYNC_DEFAULT_URL;if(!c.key)c.key="";if(!c.token)c.token="";return c;}
-function syncSave(c){localStorage.setItem("shtab-sync-cfg",JSON.stringify(c));}
+/* Схема 13. Вкладка со старой версией, открытая рядом, после обновления базы читает пустоту из закрытой базы
+   и могла бы отправить на сервер удаления. Поэтому до открытия базы настройки синхронизации переезжают
+   под новые ключи, а в старых гасится ключ пространства: старые вкладки замолкают. Курсор не переносится,
+   первый запуск на схеме 13 делает полную загрузку и подбирает записи, которые старые версии пропустили. */
+function syncMoveKeys13(){try{if(localStorage.getItem("shtab-sync-cfg-v13")!=null)return;var o=localStorage.getItem("shtab-sync-cfg");if(o==null)return;
+ localStorage.setItem("shtab-sync-cfg-v13",o);var d=localStorage.getItem("shtab-sync-dirty");if(d!=null)localStorage.setItem("shtab-sync-dirty-v13",d);
+ var oc={};try{oc=JSON.parse(o)||{};}catch(e){oc={};}if(oc.key){oc.key="";oc.movedToV13=Date.now();localStorage.setItem("shtab-sync-cfg",JSON.stringify(oc));}}catch(e){}}
+function syncCfg(){var c={};try{c=JSON.parse(localStorage.getItem("shtab-sync-cfg-v13")||"{}");}catch(e){c={};}if(!c.url)c.url=SYNC_DEFAULT_URL;if(!c.key)c.key="";if(!c.token)c.token="";return c;}
+function syncSave(c){localStorage.setItem("shtab-sync-cfg-v13",JSON.stringify(c));}
 function syncGenKey(){var a="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789",s="";if(window.crypto&&crypto.getRandomValues){var arr=new Uint32Array(28);crypto.getRandomValues(arr);for(var i=0;i<28;i++)s+=a[arr[i]%a.length];}else{for(var j=0;j<28;j++)s+=a[Math.floor(Math.random()*a.length)];}return s;}
 function syncHeaders(c){var h={"Content-Type":"application/json"};if(c.token)h["X-Shtab-Token"]=c.token;return h;}
 function syncErrMsg(status,res){var e=res&&res.error;
@@ -2915,8 +3296,8 @@ function syncLSset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){
 function recU(r){if(!r||typeof r!=="object")return 0;return Math.max(Number(r.updatedAt)||0,Number(r.updated)||0,Number(r.createdAt)||0);}
 function syncBytes(str){try{return new TextEncoder().encode(str).length;}catch(e){return unescape(encodeURIComponent(str)).length;}}
 var _syncDirty=null,_syncDirtyT=null;
-function syncDirty(){if(!_syncDirty){_syncDirty=syncLS("shtab-sync-dirty",null);if(!_syncDirty||typeof _syncDirty!=="object"||!_syncDirty.m)_syncDirty={seq:0,m:{}};}return _syncDirty;}
-function syncDirtyFlush(){clearTimeout(_syncDirtyT);_syncDirtyT=null;if(_syncDirty)syncLSset("shtab-sync-dirty",_syncDirty);}
+function syncDirty(){if(!_syncDirty){_syncDirty=syncLS("shtab-sync-dirty-v13",null);if(!_syncDirty||typeof _syncDirty!=="object"||!_syncDirty.m)_syncDirty={seq:0,m:{}};}return _syncDirty;}
+function syncDirtyFlush(){clearTimeout(_syncDirtyT);_syncDirtyT=null;if(_syncDirty)syncLSset("shtab-sync-dirty-v13",_syncDirty);}
 function syncDirtySave(){if(_syncDirtyT)return;_syncDirtyT=setTimeout(syncDirtyFlush,250);}
 function syncDirtyCount(){var d=syncDirty(),n=0;for(var s in d.m)n+=Object.keys(d.m[s]).length;return n;}
 function syncDirtySet(store,id){var d=syncDirty();d.seq++;d.m[store]=d.m[store]||{};d.m[store][String(id)]=d.seq;}
@@ -2926,8 +3307,8 @@ function syncSeedPristine(r){var sa=0;try{sa=Number(localStorage.getItem("shtab-
   var have={};pairs.forEach(function(p){have[p[0]]={};p[1].forEach(function(r){if(r&&r.id!=null){have[p[0]][String(r.id)]=1;if(syncSeedPristine(r))return;syncDirtySet(p[0],r.id);}});});
   var tombs=syncLS("shtab-del",{});for(var s in tombs){if(STORES.indexOf(s)<0)continue;for(var id in (tombs[s]||{})){if(!(have[s]&&have[s][id]))syncDirtySet(s,id);}}
   syncDirtyFlush();});}
-function syncCurGet(c){var x=syncLS("shtab-sync-cur",null);if(!x||x.key!==c.key)return {key:c.key,r:0,s:"",i:""};return x;}
-function syncJoin(key,mergeLocal){localStorage.removeItem("shtab-sync-cur");window._syncState.pulledAt=0;localStorage.setItem("shtab-sync-v2",key);
+function syncCurGet(c){var x=syncLS("shtab-sync-cur-v13",null);if(!x||x.key!==c.key)return {key:c.key,r:0,s:"",i:""};return x;}
+function syncJoin(key,mergeLocal){localStorage.removeItem("shtab-sync-cur-v13");window._syncState.pulledAt=0;localStorage.setItem("shtab-sync-v2",key);
   if(!mergeLocal){_syncDirty={seq:0,m:{}};syncDirtyFlush();return Promise.resolve();}
   return syncMarkAll();}
 // Первый запуск новой синхронизации на устройстве с уже заданным ключом: всё локальное считается
@@ -2940,11 +3321,11 @@ function syncFetch(c,path,opt,extra){var status=0;
 function syncGetLocal(store,id){return new Promise(function(res){try{var r=ost(store,"readonly").get(id);r.onsuccess=function(){var v=r.result;
   if(v===undefined&&/^\d+$/.test(String(id))){var r2=ost(store,"readonly").get(Number(id));r2.onsuccess=function(){res(r2.result);};r2.onerror=function(){res(undefined);};}else res(v);};r.onerror=function(){res(undefined);};}catch(e){res(undefined);}});}
 var _syncTimer=null,_syncPushP=null,_syncPullP=null,_syncRetryT=null,_syncBackoff=0;
-function scheduleSyncPush(){var c=syncCfg();if(!c.key)return;if(window._syncApplying)return;clearTimeout(_syncTimer);_syncTimer=setTimeout(function(){syncPush();},1500);}
+function scheduleSyncPush(){var c=syncCfg();if(!c.key||window._shtabDbGone)return;if(window._syncApplying)return;clearTimeout(_syncTimer);_syncTimer=setTimeout(function(){syncPush();},1500);}
 function syncFail(e){var st=window._syncState;st.busy=false;st.err=(e&&e._soft)?e.message:"Нет связи с сервером. Проверь интернет.";syncTouch();
   if(syncDirtyCount()&&!_syncRetryT){_syncBackoff=Math.min(300000,_syncBackoff?_syncBackoff*2:15000);_syncRetryT=setTimeout(function(){_syncRetryT=null;syncNow();},_syncBackoff);}}
 function syncOk(){var st=window._syncState;st.busy=false;st.err="";st.last=Date.now();_syncBackoff=0;}
-function syncPush(){var c=syncCfg(),st=window._syncState;
+function syncPush(){var c=syncCfg(),st=window._syncState;if(window._shtabDbGone)return Promise.resolve(false);
   if(!c.key||!c.url){st.err=c.url?"Ключ пространства не задан — синхронизация выключена.":"Не задан адрес Worker.";syncTouch();return Promise.resolve(false);}
   if(_syncPushP)return _syncPushP;
   _syncPushP=syncEnsureV2().then(function(){
@@ -2990,7 +3371,7 @@ function syncApplyRow(row,changed,tombs){return new Promise(function(res){
     tx.oncomplete=function(){res(n);};tx.onerror=function(){res(0);};tx.onabort=function(){res(0);};}
   g.onsuccess=function(){var v=g.result;if(v===undefined&&/^\d+$/.test(String(key))){var g2=os.get(Number(key));g2.onsuccess=function(){decide(g2.result);};g2.onerror=function(){decide(undefined);};}else decide(v);};
   g.onerror=function(){decide(undefined);};});}
-function syncPull(force){var c=syncCfg(),st=window._syncState;
+function syncPull(force){var c=syncCfg(),st=window._syncState;if(window._shtabDbGone)return Promise.resolve(false);
   if(!c.key||!c.url){st.err=c.url?"Ключ пространства не задан — синхронизация выключена.":"Не задан адрес Worker.";syncTouch();return Promise.resolve(false);}
   if(_syncPullP)return _syncPullP;
   var cur=force?{key:c.key,r:0,s:"",i:""}:syncCurGet(c),changed={},applied=0;
@@ -3000,7 +3381,7 @@ function syncPull(force){var c=syncCfg(),st=window._syncState;
     window._syncApplying=true;
     rows.forEach(function(row){ch=ch.then(function(){return syncApplyRow(row,changed,tombs).then(function(n){applied+=n;});});});
     return ch.then(function(){window._syncApplying=false;syncLSset("shtab-del",tombs);syncDirtyFlush();
-      if(res&&res.cur){cur={key:c.key,r:res.cur.r,s:res.cur.s,i:res.cur.i};syncLSset("shtab-sync-cur",cur);}
+      if(res&&res.cur){cur={key:c.key,r:res.cur.r,s:res.cur.s,i:res.cur.i};syncLSset("shtab-sync-cur-v13",cur);}
       if(rows.length)return page();});});}
   _syncPullP=syncEnsureV2().then(page).then(function(){
     st.pulledAt=Date.now();var stores=Object.keys(changed);
@@ -3082,7 +3463,7 @@ function renderSync(view){var c=syncCfg(),st=window._syncState;view.append(syncE
     el("div",{class:"grid2"},el("label",{class:"fld"},el("span",{class:"l",text:"Адрес Worker"}),urlField),el("label",{class:"fld"},el("span",{class:"l",text:"Токен (необязательно)"}),tokenField)),
     el("div",{class:"row-actions",style:"margin-top:8px"},el("button",{class:"btn btn-sm",onclick:function(){c.url=urlField.value.trim()||SYNC_DEFAULT_URL;c.token=tokenField.value.trim();syncSave(c);toast("Сохранено");}},"Сохранить настройки"))));
 }
-function boot(){applyTheme(localStorage.getItem("shtab-theme")||"neo");
+function boot(){syncMoveKeys13();applyTheme(localStorage.getItem("shtab-theme")||"neo");
   openDB().then(function(){return seedAll();}).then(function(){return loadSettings();}).then(function(){return loadAll();}).then(function(){
     document.getElementById("btn-add").addEventListener("click",function(){if(state.active==="calendar")openEvent(null);else if(state.active==="notes")state.noteEditing={tags:[]};else openEditor();if(state.active==="notes")render();});
     document.getElementById("btn-theme").addEventListener("click",function(){var order=["neo","neo-dark","glass","glass-dark","w95"],m=effTheme(localStorage.getItem("shtab-theme")),nx=order[(order.indexOf(m)+1)%order.length],lbl={neo:"неоморфизм светлый","neo-dark":"неоморфизм тёмный",glass:"стекло светлое","glass-dark":"стекло тёмное",w95:"Windows 95"};applyTheme(nx);toast("Тема: "+lbl[nx]);render();});

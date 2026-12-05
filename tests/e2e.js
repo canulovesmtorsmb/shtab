@@ -99,7 +99,7 @@ const stats = async () => (await (await fetch(`${WORKER}/v2/stats?space=${KEY}`)
   await A.page.evaluate(async (id) => { const l = state.cache.lessons.find((x) => String(x.id) === id); l.topic = "сделано без сети"; l.updatedAt = Date.now(); await dbPut("lessons", l); }, id0);
   r = await syncNowOn(A);
   ok(!!r.err && r.dirty >= 1, `без сети: ошибка показана («${(r.err || "").slice(0, 40)}…»), в очереди ${r.dirty}`);
-  const persisted = await A.page.evaluate(() => { syncDirtyFlush(); const d = JSON.parse(localStorage.getItem("shtab-sync-dirty")); return Object.keys(d.m.lessons || {}).length; });
+  const persisted = await A.page.evaluate(() => { syncDirtyFlush(); const d = JSON.parse(localStorage.getItem("shtab-sync-dirty-v13")); return Object.keys(d.m.lessons || {}).length; });
   ok(persisted >= 1, "очередь неотправленного сохранена в памяти браузера и переживёт перезапуск");
   await A.ctx.route(WORKER + "/**", (rt) => rt.abort());          // сервер недоступен, но страница перезапускается
   await A.ctx.setOffline(false);
