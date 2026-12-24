@@ -11,6 +11,7 @@ node make-fixtures.mjs "$W" || exit 1
 sed 's#https://shtab-sync.siroqmanpilot.workers.dev;#https://shtab-sync.siroqmanpilot.workers.dev http://127.0.0.1:8787;#' ../index.html > "$W/index.html"
 grep -q "127.0.0.1:8787" "$W/index.html" || { echo "не нашёл connect-src в index.html"; exit 1; }
 cp ./*.js "$W/"
+cp -r ../materials ../fonts "$W/"
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$W" >/dev/null 2>&1 & SRV=$!
 # каждый запуск со своей пустой базой D1: отдельная папка Worker, база в её .wrangler
 export SHTAB_WR_DIR="$W/worker-$(date +%s)-$RANDOM"
@@ -26,14 +27,15 @@ run() { echo; echo "=== $1"; if ! "${@:2}"; then fail=$((fail+1)); failed="$fail
 # можно запустить только часть: bash tests/run.sh e2e snap_ui
 ONLY="$*"
 sel() { [ -z "$ONLY" ] && return 0; case " $ONLY " in *" $1 "*) return 0;; esac; return 1; }
+sel materials && run materials_check python3 "$T/materials_check.py"
 for t in server-sync server-ics server-snapshots; do
   sel "$t" && run "$t" node "$t.mjs" "$W/backup.json"
 done
 cd "$W"
-for t in tz_view e2e link fresh_join sync_school import_safety student_actions schedule_tools snap_ui tz_autoclose merge_names; do
+for t in tz_view e2e link fresh_join sync_school import_safety student_actions schedule_tools snap_ui tz_autoclose merge_names materials; do
   sel "$t" && run "$t" node -r "$T/clock.cjs" "$t.js" backup.json
 done
 echo
-label=" (14 наборов)"; [ -n "$ONLY" ] && label=" ($ONLY)"
+label=" (15 наборов)"; [ -n "$ONLY" ] && label=" ($ONLY)"
 if [ "$fail" = 0 ]; then echo "ВСЕ ПРОВЕРКИ ПРОШЛИ$label"; else echo "ПРОВАЛЕНО НАБОРОВ: $fail –$failed"; fi
 exit "$fail"

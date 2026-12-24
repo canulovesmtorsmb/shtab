@@ -3059,7 +3059,7 @@ var MAT_PRINT_CSS="*{box-sizing:border-box}html{-webkit-print-color-adjust:exact
 ".sticky::before{content:'';position:absolute;top:-7pt;left:42%;width:52pt;height:14pt;background:rgba(246,226,140,.85);transform:rotate(3deg)}"+
 "h2.sec{font-family:'Comfortaa',Arial,sans-serif;font-weight:700;font-size:13.5pt;color:var(--navy);margin:4pt 0 8pt;display:flex;align-items:center;gap:8pt}"+
 "h2.sec::after{content:'';flex:1;border-bottom:2px dotted #d9b3b5}"+
-".card{border:1px solid var(--line);border-radius:10pt;margin:0 0 11pt;break-inside:avoid;overflow:hidden;background:#fff}"+
+".card{border:1px solid var(--line);border-radius:10pt;margin:0 0 11pt;break-inside:avoid;overflow:hidden;background:#fff}.card.flow{break-inside:auto;box-decoration-break:clone;-webkit-box-decoration-break:clone}.card.flow .hd{break-after:avoid}.card li,.card .cell{break-inside:avoid}.card.flow li:first-child{break-after:avoid}h2.sec{break-after:avoid}"+
 ".card .hd{display:flex;align-items:center;gap:10pt;padding:7pt 12pt;background-color:var(--pink);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:9pt 9pt;border-bottom:1px solid var(--line)}"+
 ".card .hd .n{font-family:'Comfortaa',Arial,sans-serif;font-weight:700;color:var(--red);font-size:14pt;min-width:14pt}"+
 ".card .hd .tt{flex:1;font-weight:800;color:var(--red2);font-size:11pt;line-height:1.3}"+
@@ -3092,11 +3092,12 @@ function matPrintDoc(t,g,mode,noPrint){var E=escHtmlAll,th=t.theory||{},subj=mat
     if(long)return "<ol class='it'>"+it.map(function(s,j){return "<li>"+(it.length>1?"<span class='lt'>"+matLetter(j)+")</span>":"")+E(s)+"</li>";}).join("")+"</ol>"+(it.length===1?lines(2):"");
     var two=it.some(function(s){return String(s).length>16;});
     return "<div class='cells"+(two?" c2":"")+"'>"+it.map(function(s,j){return "<div class='cell'><span class='lt'>"+matLetter(j)+")</span><span>"+E(s)+"</span><span class='wr'></span></div>";}).join("")+"</div>";}
-  function card(x,k){return "<div class='card'><div class='hd'><span class='n'>"+(k+1)+"</span><span class='tt'>"+E(x.t||"")+"</span>"+tag(x.tag)+"</div><div class='bd'>"+items(x)+(x.note?"<div class='hint'><b>Подсказка.</b> "+E(x.note)+"</div>":"")+"</div></div>";}
+  function big(x){var it=x.items||[];return it.length>4&&it.join("").length>420;}
+  function card(x,k){return "<div class='card"+(big(x)?" flow":"")+"'><div class='hd'><span class='n'>"+(k+1)+"</span><span class='tt'>"+E(x.t||"")+"</span>"+tag(x.tag)+"</div><div class='bd'>"+items(x)+(x.note?"<div class='hint'><b>Подсказка.</b> "+E(x.note)+"</div>":"")+"</div></div>";}
   function keyCard(x,k,ans){ans=String(ans==null?"":ans);var it=x.items||[],p=matParts(ans,it.length),body;
     if(p)body="<ol>"+it.map(function(s,j){return "<li><span class='lt'>"+matLetter(j)+")</span><span class='q'>"+E(s)+"</span> <span class='ans'>"+E(p[j])+"</span></li>";}).join("")+"</ol>";
     else if(ans&&ans!=="—")body="<div class='ans'>"+E(ans)+"</div>";else body="<div class='mute'>Творческое задание, проверяется по смыслу.</div>";
-    return "<div class='card keys'><div class='hd'><span class='n'>"+(k+1)+"</span><span class='tt'>"+E(x.t||"")+"</span></div><div class='bd'>"+body+"</div></div>";}
+    return "<div class='card keys"+(it.length>4?" flow":"")+"'><div class='hd'><span class='n'>"+(k+1)+"</span><span class='tt'>"+E(x.t||"")+"</span></div><div class='bd'>"+body+"</div></div>";}
   function head(title,sub,nb){return "<h1 class='t'>"+E(title)+"</h1><div class='st'>"+E(sub)+"</div>"+(nb?"<div class='namebox'><div class='r'><span>Фамилия и имя:</span><span class='f'></span></div><div class='r'><span>Класс:</span><span class='f' style='flex:.6'></span><span>Дата:</span><span class='f' style='flex:.6'></span></div></div>":"");}
   function ruleBlock(){if(!th.rule)return "";return String(th.rule).length<=240?"<div class='sticky'>"+E(th.rule)+"</div>":"<div class='rule'><span class='lab'>Правило</span><p>"+E(th.rule)+"</p></div>";}
   var sub=subj+", "+matGName(g)+(t.section?", "+t.section:""),pages=[],title=t.title||"Тема";
@@ -3236,13 +3237,16 @@ function deckSlides(t,g){var S=[],th=t.theory||{},sub=matSubjName(g,t.sj||"ru");
   /* таблица */
   var tb=th.table;if(tb&&(tb.rows||[]).length){chunk(tb.rows,6).forEach(function(rows,pi,arr){var ts=sl("Таблица"+part(pi,arr.length),"c-blue");ts.append(h2("Всё в одной таблице"));var tw=deckEl("div","mid"),tt=deckEl("table","dtbl"),hr=deckEl("tr");(tb.cols||[]).forEach(function(c){hr.append(deckEl("th",null,c));});if(hr.childNodes.length)tt.append(hr);rows.forEach(function(rw,k){var tr=an(deckEl("tr"),"up",.12+k*.06);(rw||[]).forEach(function(c){tr.append(deckEl("td",null,c));});tt.append(tr);});tw.append(tt);ts.append(tw);});}
   /* ловушки */
-  if((th.traps||[]).length){chunk(th.traps,3).forEach(function(ps,pi,arr){var tp=sl("Ловушки"+part(pi,arr.length),"c-red");tp.append(h2("Не попадись"));var gw=deckEl("div","cols fillc "+(ps.length===1?"c1":ps.length===2?"c2":"c3"));ps.forEach(function(x,k){var c=an(deckEl("div","card trap c-red"),"pop",.15+k*.1);c.append(deckEl("span","num","!"),deckEl("p",null,x));gw.append(c);});tp.append(gw);});}
+  if((th.traps||[]).length){chunk(th.traps,th.traps.length===4?2:3).forEach(function(ps,pi,arr){var tp=sl("Ловушки"+part(pi,arr.length),"c-red");tp.append(h2("Не попадись"));var gw=deckEl("div","cols fillc "+(ps.length===1?"c1":ps.length===2?"c2":"c3"));ps.forEach(function(x,k){var c=an(deckEl("div","card trap c-red"),"pop",.15+k*.1);c.append(deckEl("span","num","!"),deckEl("p",null,x));gw.append(c);});tp.append(gw);});}
   if(th.note&&th.note.length>=70){var nt=sl("Важно","c-orange"),nm=deckEl("div","mid");nm.append(an(deckEl("div","callout big",th.note),"pop",.15));nt.append(h2("Обрати внимание"),nm);}
   /* практика: длинные списки делим на несколько слайдов */
-  (t.classwork||[]).forEach(function(x,k){var col=DECK_COL[k%5],it=x.items||[],ans=deckAns(t,k),parts=ans?ans.split(/;\s*/):[],per=it.length>1&&parts.length===it.length,long=it.some(function(s){return String(s).length>26;}),size=long?5:8,chunks=[];
-    if(it.length>size){var nc=Math.ceil(it.length/size);size=Math.ceil(it.length/nc);}
-    if(!it.length)chunks=[[]];else for(var c0=0;c0<it.length;c0+=size)chunks.push(it.slice(c0,c0+size));
-    chunks.forEach(function(ch,ci){var off=ci*size,p=sl("Практика, задание "+(k+1)+part(ci,chunks.length),col);
+  (t.classwork||[]).forEach(function(x,k){var col=DECK_COL[k%5],it=x.items||[],ans=deckAns(t,k),parts=ans?ans.split(/;\s*/):[],per=it.length>1&&parts.length===it.length,long=it.some(function(s){return String(s).length>26;}),size=long?5:8,chunks=[],rows=function(z){return String(z).split("\n").reduce(function(a,y){return a+Math.max(1,Math.ceil(y.length/62));},.6);};
+    /* варианты ответов в столбик: на слайд столько вопросов, сколько прочитают с экрана */
+    if(it.length>1&&it.some(function(z){return String(z).indexOf("\n")>=0;})){var tot=it.reduce(function(a,z){return a+rows(z);},0),need=Math.ceil(tot/9.5),lim=tot/need+1.2,cur=[],h=0;it.forEach(function(z){var w=rows(z);if(cur.length&&h+w>Math.min(lim,10.5)){chunks.push(cur);cur=[];h=0;}cur.push(z);h+=w;});if(cur.length)chunks.push(cur);}
+    else{if(it.length>size){var nc=Math.ceil(it.length/size);size=Math.ceil(it.length/nc);}
+    if(!it.length)chunks=[[]];else for(var c0=0;c0<it.length;c0+=size)chunks.push(it.slice(c0,c0+size));}
+    var before=0;
+    chunks.forEach(function(ch,ci){var off=before;before+=ch.length;var p=sl("Практика, задание "+(k+1)+part(ci,chunks.length),col);
       if(!ch.length){var qm=deckEl("div","mid"),qc=an(deckEl("div","card"),"pop",.12);qc.append(deckEl("p","qbig",x.t||""));for(var z=0;z<2;z++)qc.append(deckEl("div","ln"));qm.append(qc);p.append(qm);}
       else{p.append(h2(x.t||"",(x.t||"").length>60));var md=deckEl("div","mid"),bx=deckEl("div",long?"sent":"chips"+(ch.length>4?" many":""));
         ch.forEach(function(s,jj){var j=off+jj,e=long?deckEl("p"):deckEl("span","chip");an(e,long?"lft":"pop",.12+jj*.06);if(it.length>1)e.append(deckEl("small",null,matLetter(j)));e.append(document.createTextNode(s));if(per){e.append(deckEl("span","rv",parts[j]));e.classList.add("can");}else if(ans&&it.length===1){e.append(deckEl("span","rv",ans));e.classList.add("can");}bx.append(e);});
@@ -3296,9 +3300,13 @@ function matPick(bank,o){var want=o.n,kinds=o.kinds,lv=o.levels,rnd=o.rnd||Math.
 function matHas(bank,t,kind){return (bank.items||[]).filter(function(x){return x[1]===kind&&(!t.blocks||t.blocks.indexOf(x[2])>=0);}).length;}
 /* Рецепт на одно занятие. step: 1 – правило, 2 – отработка, 3 – срез */
 function matRecipe(t,bank,o){o=o||{};var step=Math.max(1,Math.min(3,o.step||1)),used={},rep=0,k=(o.minutes||60)>=90?1.6:(o.minutes||60)<=45?.75:1,seen=(o.seen||{})[t.bank]||[],weak=(o.weak||{})[t.bank]||null,lv=step===1?[1,2]:step===2?[2,1,3]:[3,2];
-  function part(kind,n,lv2){if(!matHas(bank,t,kind))return null;var p=matPick(bank,{n:Math.round(n),kinds:[kind],levels:lv2||lv,blocks:t.blocks,seen:seen,weak:weak,used:used,rnd:o.rnd});rep+=p.rep;return p.ids.length?[kind,t.bank,p.ids]:null;}
+  function fr(kind){return (bank.items||[]).filter(function(x){return x[1]===kind&&(!t.blocks||t.blocks.indexOf(x[2])>=0)&&!used[x[0]]&&seen.indexOf(x[0])<0;}).length;}
+  /* Свежие задания одного вида кончились, а другого ещё много: добираем другим видом, а не повторами */
+  var carry=0;
+  function part(kind,n,lv2){if(!matHas(bank,t,kind))return null;n=Math.round(n);if(kind==="c"){n+=carry;carry=0;}else{var f=fr(kind);if(f<n&&fr("c")>=n-f+12*k){carry+=n-f;n=f;if(!n)return null;}}var p=matPick(bank,{n:n,kinds:[kind],levels:lv2||lv,blocks:t.blocks,seen:seen,weak:weak,used:used,rnd:o.rnd});rep+=p.rep;return p.ids.length?[kind,t.bank,p.ids]:null;}
   function wr(home){var ls=(t.tasks||[]).map(function(x,i){return [x,i];}).filter(function(x){return !!x[0].h===home;});if(!ls.length)return null;return ["w",t.id,ls[(step-1+(o.shift||0))%ls.length][1]];}
   var g=matHas(bank,t,"g"),c=matHas(bank,t,"c"),s=matHas(bank,t,"s"),p=matHas(bank,t,"p"),cw=[],hw=[];
+  var need=(s?24:0)+(g?26:0)+(p?16:0)+(c?(g||s||p?12:22):0);if(need*k>(g+c+s+p)*.8)k=Math.max(.35,(g+c+s+p)*.8/need);
   if(s){cw.push(part("s",12*k));}
   if(g){cw.push(part("g",12*k));}
   if(p){cw.push(part("p",8*k));}
@@ -3315,7 +3323,7 @@ function matLoadBanks(ids){return Promise.all(ids.map(matBank)).then(function(a)
 function matStress(w){return String(w).replace(/([АЕЁИОУЫЭЮЯ])/g,function(m){var l=m.toLowerCase();return l==="ё"?"ё":l+"\u0301";});}
 function matA(x){return String(x==null?"":x).replace(/;\s*/g,", ").trim();}
 function matItemQ(x){var o=x[5];if(x[1]!=="c")return x[1]==="s"?String(x[4]).toLowerCase():String(x[4]);
-  var long=o.some(function(s){return String(s).length>26;})||o.join("").length>70;return x[4]+(long?"\n":"  ")+o.map(function(s,i){return (i+1)+") "+s;}).join(long?"\n":"   ");}
+  var long=o.some(function(s){return String(s).length>26;})||o.join("").length>70||o.some(function(s){return /^\d/.test(String(s));});var q=String(x[4]);return q+(long?"\n":(/[.?!:;,…»)]$/.test(q)&&!/[)»]$/.test(q)?" ":": "))+o.map(function(s,i){return (i+1)+") "+s;}).join(long?"\n":"   ");}
 function matItemA(x){var e=x[7]?matA(x[7]):"";if(x[1]==="s")return matStress(x[6])+(e?" – "+e:"");if(x[1]==="c")return (x[6]+1)+(e?" – "+e:"");return matA(x[6])+(e?" – "+e:"");}
 var MAT_T={g:["Спиши, вставь пропущенное. Устно объясни выбор.","Спиши, вставь пропущенное. Рядом коротко запиши, почему так."],c:["Выбери верный ответ и объясни его.","Выбери верный ответ. Рядом коротко запиши, почему он верный."],s:["Поставь ударение и прочитай вслух.","Выпиши слова, поставь ударение."],p:["Объясни значение.","Объясни значение. С двумя составь предложения."]};
 /* Собирает тему в том же виде, в каком её ждут экран, печать и презентация */
