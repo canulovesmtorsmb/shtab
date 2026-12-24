@@ -736,6 +736,17 @@
     [data-theme="w95"] #botnav .bn{color:#000;box-shadow:var(--w-out);font-size:11px;font-weight:400;padding:6px 2px}
     [data-theme="w95"] #botnav .bn.on{background:var(--w-dither);box-shadow:var(--w-in);font-weight:700;color:#000}
   }
+  /* Уроки из банка */
+  .nb-s,.nb-chip,.mat-pre{white-space:pre-line}
+  .mt-ex{display:inline-block;font-size:10.5px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:6px;color:var(--ink-soft)}
+  .mat-var{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}.mat-var select{width:auto;max-width:230px}.mat-var .note{flex:1;min-width:170px}
+  .mat-lm{z-index:9000}.mat-lw{max-width:980px;width:calc(100vw - 28px)}.mat-lh{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+  .mat-errs{display:flex;flex-wrap:wrap;gap:6px}
+  .mat-err{font:600 13.5px/1.35 'Nunito',var(--ui),sans-serif;text-align:left;background:#fff;color:#2A2A30;border:1.5px solid #e4dfd3;border-radius:10px;padding:8px 11px;cursor:pointer;min-height:38px;max-width:100%}
+  .mat-err.on{background:#FDEDED;border-color:#D9454B;color:#8f2126}.mat-err:focus-visible{outline:3px solid #2167D9;outline-offset:2px}
+  .plan-edh{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.plan-edh select{width:auto}.plan-edl{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+  .plan-edr{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px;cursor:pointer}.plan-edr input[type=number]{width:62px}.plan-edr input[type=checkbox]{width:18px;height:18px;flex:none}
+  .plan-edb{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:10px 4px;font:inherit;color:inherit;cursor:pointer}.plan-edb:hover{color:var(--accent)}
   /* Форма */
   .forma-big{font-size:20px;font-weight:700;margin:2px 0 6px}
   .forma-ex{border-top:1.5px dashed var(--line);padding:10px 0 6px}
@@ -1978,7 +1989,7 @@ function openLessonSession(l){if(!l)return;var sid=l.studentId,nm=refName("stude
  iTask.addEventListener("keydown",function(e){if(e.key==="Enter"){var v=iTask.value.trim();if(!v)return;dbPut("tasks",{id:uid(),text:v,dueDate:"",priority:"",context:"",done:false,created:Date.now(),updatedAt:Date.now()}).then(function(){return dbAll("tasks");}).then(function(x){state.cache.tasks=x;toast("Задача добавлена");});iTask.value="";}});
  function save(done){l.topic=iTopic.value.slice(0,200);l.progressNotes=iPlan.value.slice(0,6000);l.homework=iHw.value.slice(0,4000);if(iGrade.value.trim())l.grade=iGrade.value.trim().slice(0,20);l.hwStatus=iHwSt.value;var nt=iNotes.value.trim();if(nt){l.log=Array.isArray(l.log)?l.log:[];l.log.push({t:nt.slice(0,4000),at:Date.now()});}if(done)l.status="done";l.updatedAt=Date.now();return dbPut("lessons",l).then(function(){return dbAll("lessons");}).then(function(x){state.cache.lessons=x;});}
  var pauseBtn=el("button",{class:"btn btn-sm",onclick:function(){paused=!paused;pauseBtn.textContent=paused?"Продолжить":"Пауза";}},"Пауза");
- var head=el("div",{class:"ls-head"},el("div",{style:"flex:1;min-width:0"},el("div",{class:"ls-name",text:nm}),el("div",{class:"ls-sub",text:[l.subject,lessonTimeLabel(l),(l.duration?l.duration+" мин":null)].filter(Boolean).join(" · ")})),timerEl,pauseBtn,el("button",{class:"btn btn-sm",title:"Открыть конференцию Zoom",onclick:function(){zoomGo(l);}},"Zoom"),el("button",{class:"btn btn-sm",title:"Скопировать приглашение для ученика",onclick:function(){zoomCopyInvite(l);}},"Приглашение"),el("button",{class:"btn btn-sm btn-primary",onclick:function(){save(true).then(function(){render();toast("Урок проведён");close();});}},"Закончить урок"),el("button",{class:"btn btn-sm",onclick:function(){save(false).then(function(){render();close();});}},"Выйти"));
+ var head=el("div",{class:"ls-head"},el("div",{style:"flex:1;min-width:0"},el("div",{class:"ls-name",text:nm}),el("div",{class:"ls-sub",text:[l.subject,lessonTimeLabel(l),(l.duration?l.duration+" мин":null)].filter(Boolean).join(" · ")})),timerEl,pauseBtn,el("button",{class:"btn btn-sm btn-primary",title:"Презентация, задания, ключи и отметка ошибок",onclick:function(){matLessonModal(l,function(){var x=(state.cache.lessons||[]).filter(function(y){return y.id===l.id;})[0];if(x)l=x;if(!iTopic.value&&l.topic)iTopic.value=l.topic;if(!iHw.value&&l.homework)iHw.value=l.homework;});}},"Материалы"),el("button",{class:"btn btn-sm",title:"Открыть конференцию Zoom",onclick:function(){zoomGo(l);}},"Zoom"),el("button",{class:"btn btn-sm",title:"Скопировать приглашение для ученика",onclick:function(){zoomCopyInvite(l);}},"Приглашение"),el("button",{class:"btn btn-sm btn-primary",onclick:function(){save(true).then(function(){var st=matStud(sid);return st?planSync(st).then(matReload):null;}).then(function(){render();toast("Урок проведён");close();});}},"Закончить урок"),el("button",{class:"btn btn-sm",onclick:function(){save(false).then(function(){render();close();});}},"Выйти"));
  function fld(t,c){return el("label",{class:"fld"},el("span",{class:"l",text:t}),c);}
  var colL=el("div",{class:"ls-col"},fld("Тема и план",iTopic),iPlan,fld("Домашнее задание",iHw));
  var _phw=prevHwBlock(sid,l.date);
@@ -2247,6 +2258,7 @@ function dayCard(it){var c=el("div",{class:"dcard"});
   if(prev)row("Прошлое занятие",prev.date.slice(8)+"."+prev.date.slice(5,7)+(prev.topic?" · "+prev.topic:"")+(prev.homework?" · ДЗ: "+prev.homework:""));
   if(st&&st.notes){var sn=String(st.notes);row("Об ученике",sn.length>320?sn.slice(0,320)+"…":sn);}
   acts.append(el("button",{class:"btn btn-sm btn-primary",onclick:function(){openLessonSession(l);}},"Запустить урок"));
+  acts.append(el("button",{class:"btn btn-sm"+(l.mat?" btn-primary":""),onclick:function(){matLessonModal(l,render);}},l.mat?"Материалы урока":"Подобрать материалы"));
   if(zoomFor(l).url)acts.append(el("button",{class:"btn btn-sm",onclick:function(){zoomGo(l);}},"Zoom"));
   acts.append(el("button",{class:"btn btn-sm",onclick:function(){editFrom("lessons",l);}},"Открыть"));
   acts.append(el("button",{class:"btn btn-sm",onclick:function(){moveLesson(l);}},"Перенести"));
@@ -2613,20 +2625,21 @@ function renderStudents(view){var data=(state.cache.students||[]).slice().filter
 var PLAN_ST={done:"пройдено",now:"сейчас",next:"дальше"};
 function planMark(sid,mid){var st=(state.cache.students||[]).filter(function(x){return x.id===sid;})[0];if(!st||!st.plan||!Array.isArray(st.plan.items))return Promise.resolve();var ch=false;st.plan.items.forEach(function(it){if(it.mid===mid&&it.st==="next"){it.st="now";ch=true;}});if(!ch)return Promise.resolve();st.updatedAt=Date.now();return dbPut("students",st);}
 function planGrade(mid){var m=/^ru(\d+)-/.exec(mid||"");return m?Number(m[1]):0;}
+function planTools(s,ov,redraw){var P=s.plan,has=P&&Array.isArray(P.items)&&P.items.length;return el("div",{class:"row-actions",style:"margin:8px 0 2px"},has?el("button",{class:"btn btn-sm btn-primary",title:"Поставить темы в занятия на 30 дней вперёд",onclick:function(){matFill(s,30).then(function(r){return matReload().then(function(){uiBox("Подготовка занятий",el("div",{class:"note",text:matFillText(r)}),[{t:"Понятно",p:1,fn:function(){uiClose();redraw(matStud(s.id)||s);}}]);});});}},"Подготовить занятия"):null,el("button",{class:"btn btn-sm",onclick:function(){planEditor(s,redraw);}},has?"Изменить":"Составить"));}
 function planPanel(s,ov){var P=s.plan;var box=el("details",{class:"plan"});
- if(!P||!Array.isArray(P.items)||!P.items.length){box.append(el("summary",{},el("b",{text:"Траектория обучения"}),el("span",{class:"plan-sum",text:"не задана"})));box.append(el("div",{class:"note",style:"padding:8px 0",text:"План пока не составлен."}));return box;}
+ if(!P||!Array.isArray(P.items)||!P.items.length){box.append(el("summary",{},el("b",{text:"Траектория обучения"}),el("span",{class:"plan-sum",text:"не задана"})));box.append(el("div",{class:"note",style:"padding:8px 0",text:"План пока не составлен. Выбери программу, и ШТАБ сам поставит темы в занятия."}),planTools(s,ov,function(n){var nb=planPanel(n,ov);nb.open=true;box.replaceWith(nb);}));return box;}
  var items=P.items,nd=items.filter(function(x){return x.st==="done";}).length,cur=items.filter(function(x){return x.st==="now";})[0];
  try{box.open=localStorage.getItem("shtab-plan-open")!=="0";}catch(e){box.open=true;}
  box.addEventListener("toggle",function(){try{localStorage.setItem("shtab-plan-open",box.open?"1":"0");}catch(e){}});
  var bar=el("span",{class:"plan-bar"},el("i",{style:"width:"+Math.round(nd/items.length*100)+"%"}));
- box.append(el("summary",{},el("b",{text:"Траектория обучения"}),el("span",{class:"plan-sum",text:nd+" из "+items.length+(cur?" · сейчас: "+cur.t:"")}),bar));
- if(P.goal||P.rule)box.append(el("div",{class:"plan-goal",text:[P.goal,P.rule].filter(Boolean).join(" · ")}));
+ box.append(el("summary",{},el("b",{text:"Траектория обучения"}),el("span",{class:"plan-sum",text:nd+" из "+items.length+(cur?", сейчас: "+cur.t:"")}),bar));
+ if(P.goal||P.rule)box.append(el("div",{class:"plan-goal",text:[P.goal,P.rule].filter(Boolean).join(". ")}));box.append(planTools(s,ov,function(n){var nb=planPanel(n,ov);nb.open=true;box.replaceWith(nb);}));
  var list=el("div",{class:"plan-list"}),lastM=null;
  items.forEach(function(it,i){if(it.m&&it.m!==lastM){lastM=it.m;list.append(el("div",{class:"plan-m",text:it.m}));}
-  var b=el("button",{class:"plan-st st-"+(it.st||"next"),title:"Нажми, чтобы сменить статус",text:it.st==="done"?"✓":it.st==="now"?"▶":"·"});
+  var b=el("button",{class:"plan-st st-"+(it.st||"next"),title:"Нажми, чтобы сменить статус",text:it.st==="done"?"✓":it.st==="now"?"▶":""});
   var row=el("div",{class:"plan-row"+(it.st==="now"?" now":"")+(it.st==="done"?" done":"")},b,el("span",{class:"plan-t",text:it.t}));
-  if(it.n)row.append(el("span",{class:"plan-n",text:it.n}));
-  var g=planGrade(it.mid);if(it.mid&&MAT.idx&&(MAT.idx.grades||[]).some(function(x){return x.g===g;})){row.append(el("button",{class:"btn btn-sm plan-go",onclick:function(){var m=matSt();m.g=g;m.sj="ru";m.id=it.mid;m.tab="theory";matSave();ov.remove();go("materials");}},"В материалы"));}
+  if(it.n)row.append(el("span",{class:"plan-n",text:it.mid&&!isNaN(it.n)?planUsed(s.id,it).length+" из "+it.n:it.n}));
+  var g=planG(it);if(it.mid&&MAT.idx&&(MAT.idx.grades||[]).some(function(x){return x.g===g;})){row.append(el("button",{class:"btn btn-sm plan-go",onclick:function(){var m=matSt();m.g=g;m.sj="ru";m.id=it.mid;m.tab="theory";matSave();ov.remove();go("materials");}},"В материалы"));}
   b.onclick=function(){it.st=it.st==="next"?"now":it.st==="now"?"done":"next";s.updatedAt=Date.now();dbPut("students",s).then(function(){var nb=planPanel(s,ov);nb.open=true;box.replaceWith(nb);});};
   list.append(row);});
  box.append(list);setTimeout(function(){var nr=list.querySelector(".plan-row.now");if(nr)list.scrollTop=Math.max(0,nr.offsetTop-list.offsetTop-70);},30);if(!MAT.idx)matIndex().then(function(){var nb=planPanel(s,ov);nb.open=box.open;if(box.isConnected)box.replaceWith(nb);},function(){});return box;}
@@ -2984,7 +2997,7 @@ function buildEventEditor(){var ev=state.evEditing||{},isNew=!ev.id,form=el("div
 
 // ===== Материалы 1–11: универсальные темы, классные и домашние работы. Лежат файлами materials/gN.json, грузятся по классу.
 var MAT={idx:null,g:{},err:{}};
-function matSt(){if(!state.mat){var g=1,sj="ru";try{var o=JSON.parse(localStorage.getItem("shtab-mat")||"{}");if(o.g)g=o.g;if(o.sj)sj=o.sj;}catch(e){}state.mat={g:g,sj:sj,id:null,tab:"theory",q:""};}return state.mat;}
+function matSt(){if(!state.mat){var g=1,sj="ru";try{var o=JSON.parse(localStorage.getItem("shtab-mat")||"{}");if(o.g)g=matGKey(o.g);if(o.sj)sj=o.sj;}catch(e){}state.mat={g:g,sj:sj,id:null,tab:"theory",q:""};}return state.mat;}
 function matSave(){var m=matSt();try{localStorage.setItem("shtab-mat",JSON.stringify({g:m.g,sj:m.sj}));}catch(e){}}
 function matFetch(url){return fetch(url,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();});}
 function matIndex(){if(MAT.idx)return Promise.resolve(MAT.idx);return matFetch("materials/index.json").then(function(j){MAT.idx=j;return j;});}
@@ -3052,7 +3065,7 @@ var MAT_PRINT_CSS="*{box-sizing:border-box}html{-webkit-print-color-adjust:exact
 ".card .hd .tt{flex:1;font-weight:800;color:var(--red2);font-size:11pt;line-height:1.3}"+
 ".tag{font-size:7.5pt;font-weight:800;color:#fff;background:var(--red);border-radius:20pt;padding:2.5pt 8pt;white-space:nowrap;text-transform:lowercase;letter-spacing:.02em}.tag.warm{background:var(--blue)}.tag.navy{background:var(--navy)}"+
 ".card .bd{padding:8pt 12pt 10pt}"+
-"ol.it{margin:2pt 0 0;padding-left:0;list-style:none}ol.it li{margin:0 0 6pt;padding:0 0 5pt;border-bottom:1px dotted #cfc9cc}ol.it li .lt{font-weight:800;color:var(--red);margin-right:4pt}"+
+"ol.it{margin:2pt 0 0;padding-left:0;list-style:none}ol.it li{white-space:pre-line;margin:0 0 6pt;padding:0 0 5pt;border-bottom:1px dotted #cfc9cc}ol.it li .lt{font-weight:800;color:var(--red);margin-right:4pt}"+
 ".cells{display:grid;grid-template-columns:repeat(3,1fr);gap:4pt 14pt}.cells.c2{grid-template-columns:repeat(2,1fr)}"+
 ".cell{display:flex;align-items:flex-end;gap:5pt;padding:3pt 0;min-height:20pt}.cell .lt{font-weight:800;color:var(--red)}.cell .wr{flex:1;min-width:24pt;border-bottom:1px dotted #b9b3b6;height:12pt}"+
 ".lines .l{border-bottom:1px dotted #b9b3b6;height:21pt}"+
@@ -3071,7 +3084,7 @@ var MAT_PRINT_CSS="*{box-sizing:border-box}html{-webkit-print-color-adjust:exact
 "body.m-cheat .rule p{font-size:13.5pt;line-height:1.45}body.m-cheat .path li{font-size:12pt}body.m-cheat .ex{font-size:12pt}body.m-cheat .ex i{font-size:15pt}body.m-cheat .exs{flex-direction:column;align-items:flex-start;gap:7pt}body.m-cheat table.tb{font-size:11pt}body.m-cheat .trap{font-size:11.4pt}body.m-cheat .sticky{font-size:19pt}body.m-cheat h2.sec{font-size:14.5pt;margin-top:10pt}"+
 "@page{size:A4;margin:14mm 13mm 16mm 13mm}";
 function matPrintDoc(t,g,mode,noPrint){var E=escHtmlAll,th=t.theory||{},subj=matSubjName(g,t.sj||"ru"),cw=t.classwork||[],hw=t.homework||[],a=t.answers||{};
-  var foot=(subj+" / "+g+" класс / "+(t.title||"")).replace(/["\\\n]/g," ").slice(0,150);
+  var foot=(subj+" / "+matGName(g)+" / "+(t.title||"")).replace(/["\\\n]/g," ").slice(0,150);
   function tag(x){if(!x)return "";return "<span class='tag"+(/разминк/i.test(x)?" warm":"")+"'>"+E(x)+"</span>";}
   function lines(n){var s="";for(var i=0;i<n;i++)s+="<div class='l'></div>";return "<div class='lines'>"+s+"</div>";}
   function items(x){var it=x.items||[];if(!it.length)return lines(x.lines||3);
@@ -3086,7 +3099,7 @@ function matPrintDoc(t,g,mode,noPrint){var E=escHtmlAll,th=t.theory||{},subj=mat
     return "<div class='card keys'><div class='hd'><span class='n'>"+(k+1)+"</span><span class='tt'>"+E(x.t||"")+"</span></div><div class='bd'>"+body+"</div></div>";}
   function head(title,sub,nb){return "<h1 class='t'>"+E(title)+"</h1><div class='st'>"+E(sub)+"</div>"+(nb?"<div class='namebox'><div class='r'><span>Фамилия и имя:</span><span class='f'></span></div><div class='r'><span>Класс:</span><span class='f' style='flex:.6'></span><span>Дата:</span><span class='f' style='flex:.6'></span></div></div>":"");}
   function ruleBlock(){if(!th.rule)return "";return String(th.rule).length<=240?"<div class='sticky'>"+E(th.rule)+"</div>":"<div class='rule'><span class='lab'>Правило</span><p>"+E(th.rule)+"</p></div>";}
-  var sub=subj+", "+g+" класс"+(t.section?", "+t.section:""),pages=[],title=t.title||"Тема";
+  var sub=subj+", "+matGName(g)+(t.section?", "+t.section:""),pages=[],title=t.title||"Тема";
   if(mode==="cheat"){var p=head("Шпаргалка: "+title,sub,false);
     if(th.rule)p+="<div class='rule'><span class='lab'>Правило</span><p>"+E(th.rule)+"</p></div>";
     var left="",right="";
@@ -3112,17 +3125,17 @@ function matPrint(t,g,mode){if(mode===true)mode="ans";else if(!mode)mode="a4";va
 function matToLesson(t,g){var now=todayIso(),ls=(state.cache.lessons||[]).filter(function(l){return l&&l.status!=="cancelled"&&l.date>=isoAddDays(now,-3)&&l.date<=isoAddDays(now,21);}).sort(function(a,b){return(a.date+(a.time||""))<(b.date+(b.time||""))?-1:1;});
   if(!ls.length){toast("Нет занятий в ближайшие три недели");return;}
   var sel=el("select",{});ls.forEach(function(l){var x=lessonLocal(l);sel.append(el("option",{value:l.id,text:fmtDM(x.date)+" "+(x.time||"")+" · "+(refName("students",l.studentId,"name")||"занятие")}));});
-  var hw="«"+t.title+"» ("+g+" кл.)\n"+matPlain(t.homework);
-  var box=el("div",{class:"ui-box"},el("div",{style:"font-weight:700;margin-bottom:8px",text:"Домашка в занятие"}),el("div",{class:"note",style:"margin-bottom:8px",text:"Текст домашней работы добавится в поле «Домашнее задание» выбранного занятия."}),sel,el("pre",{class:"mat-pre",text:hw}));
+  var hw="«"+t.title+"» ("+matGName(g)+")\n"+matPlain(t.homework);
+  var box=el("div",{class:"ui-box"},el("div",{style:"font-weight:700;margin-bottom:8px",text:t.bank?"Урок в занятие":"Домашка в занятие"}),el("div",{class:"note",style:"margin-bottom:8px",text:t.bank?"К занятию прикрепится именно этот вариант: теория, классная, домашняя и ключи.":"Текст домашней работы добавится в поле «Домашнее задание» выбранного занятия."}),sel,el("pre",{class:"mat-pre",text:hw}));
   var ov=el("div",{class:"ui-ov"});function close(){ov.remove();}
-  box.append(el("div",{class:"row-actions",style:"margin-top:10px;justify-content:flex-end"},el("button",{class:"btn",onclick:close},"Отмена"),el("button",{class:"btn btn-primary",onclick:function(){var l=(state.cache.lessons||[]).filter(function(x){return x.id===sel.value;})[0];if(!l)return close();l.homework=(l.homework?String(l.homework).trim()+"\n\n":"")+hw;if(!l.hwStatus)l.hwStatus="задано";if(!l.topic)l.topic=t.title;l.updatedAt=Date.now();dbPut("lessons",l).then(function(){return planMark(l.studentId,t.id);}).then(function(){return dbAll("lessons");}).then(function(x){state.cache.lessons=x;close();toast("Домашка добавлена в занятие");});}},"Добавить")));
+  box.append(el("div",{class:"row-actions",style:"margin-top:10px;justify-content:flex-end"},el("button",{class:"btn",onclick:close},"Отмена"),el("button",{class:"btn btn-primary",onclick:function(){var l=(state.cache.lessons||[]).filter(function(x){return x.id===sel.value;})[0];if(!l)return close();if(t.bank){matAttach(l,t,g,{rec:t.rec,step:matSt().step||1}).then(function(){return planMark(l.studentId,t.id);}).then(matReload).then(function(){close();toast("Урок прикреплён к занятию");});return;}l.homework=(l.homework?String(l.homework).trim()+"\n\n":"")+hw;if(!l.hwStatus)l.hwStatus="задано";if(!l.topic)l.topic=t.title;l.updatedAt=Date.now();dbPut("lessons",l).then(function(){return planMark(l.studentId,t.id);}).then(function(){return dbAll("lessons");}).then(function(x){state.cache.lessons=x;close();toast("Домашка добавлена в занятие");});}},"Добавить")));
   ov.append(box);ov.addEventListener("click",function(e){if(e.target===ov)close();});document.body.append(ov);}
 var DECK_CSS="@font-face{font-family:'Montserrat';src:url(fonts/Montserrat.woff2) format('woff2');font-weight:100 900}@font-face{font-family:'Caveat';src:url(fonts/Caveat.woff2) format('woff2');font-weight:400 700}"+
 "#mdeck{position:fixed;inset:0;z-index:2147483000;background:#2a2a30}"+
 "#mdeck .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}"+
 "#mdeck .sl{--blue:#2167D9;--blue-l:#E3EDFC;--red:#DC3A3F;--red-l:#FBE4E4;--violet:#8B2FD0;--violet-l:#F1E4FB;--orange:#F27B1A;--orange-l:#FDEBDB;--green:#1FA06B;--green-l:#DFF4EA;--yellow:#FFD13B;--navy:#1E2F55;--ink:#25252A;--muted:#6B6870;--paper:#F7F4EC;--sticky:#FCE98A;--tape:rgba(246,226,140,.82);"+
 "position:absolute;inset:0;padding:78px 105px 96px;display:none;flex-direction:column;font-family:'Montserrat',sans-serif;font-weight:500;color:var(--ink);font-size:42px;line-height:1.3;box-sizing:border-box;background-color:var(--paper);background-image:linear-gradient(rgba(33,103,217,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(33,103,217,.10) 1.5px,transparent 1.5px);background-size:48px 48px;overflow:hidden}"+
-"#mdeck .sl.on{display:flex}#mdeck .sl *{box-sizing:border-box;margin:0;padding:0}"+
+"#mdeck .sl.on{display:flex}#mdeck .sl *{box-sizing:border-box;margin:0;padding:0}#mdeck .sent p{white-space:pre-line}"+
 "#mdeck .sl::before{content:'';position:absolute;inset:22px;border:2px solid rgba(33,103,217,.35);border-radius:6px;pointer-events:none}"+
 "#mdeck .in{position:relative;flex:1;display:flex;flex-direction:column;transform-origin:top left;z-index:2}"+
 /* переходы между слайдами */
@@ -3209,7 +3222,7 @@ function deckSlides(t,g){var S=[],th=t.theory||{},sub=matSubjName(g,t.sj||"ru");
   [["#E3EDFC",620,1380,-160],["#FDEBDB",420,1500,560],["#DFF4EA",300,1180,700]].forEach(function(b){var o=deckEl("div","blob");o.style.cssText="width:"+b[1]+"px;height:"+b[1]+"px;left:"+b[2]+"px;top:"+b[3]+"px;background:"+b[0];sec.insertBefore(o,sec.firstChild);});
   var box=deckEl("div");box.style.cssText="flex:1;display:flex;flex-direction:column;justify-content:center;max-width:1350px";
   var h1=deckEl("h1");String(t.title).split(" ").forEach(function(w,k){var s=deckEl("span","w",w);s.style.animationDelay=Math.min(.05+k*.04,.6)+"s";h1.append(s,document.createTextNode(" "));});
-  box.append(an(deckEl("div","kk",sub+", "+g+" класс"+(t.code?", "+t.code:"")),"lft",0),h1);
+  box.append(an(deckEl("div","kk",sub+", "+matGName(g)+(t.code?", "+t.code:"")),"lft",0),h1);
   var tags=deckEl("div","tags");[[t.section,"c-navy"],[matPlur((t.classwork||[]).length,"задание","задания","заданий")+" в классе","c-green"],[matPlur((t.homework||[]).length,"задание","задания","заданий")+" дома","c-orange"]].forEach(function(x,k){if(!x[0])return;var tg=an(deckEl("span","tag "+x[1],x[0]),"pop",.3+k*.08);tags.append(tg);});box.append(tags);a.append(box);
   if(th.note&&th.note.length<70){var stk=deckEl("div","sticky an drop",th.note);stk.style.setProperty("--d",".45s");a.append(stk);}
   /* правило */
@@ -3260,23 +3273,167 @@ function matDeck(t,g){if(!document.getElementById("mdeck-css")){var cs=document.
   stage.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest(".can");if(c){c.classList.toggle("open");setTimeout(function(){auto(slides[i]);},400);return;}if(e.clientX<(document.documentElement.clientWidth||innerWidth)/2)show(i-1);else show(i+1);});
   document.addEventListener("keydown",key,true);addEventListener("resize",rs);document.addEventListener("fullscreenchange",rs);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rs);fit();show(0);}
+/* ===== Уроки из банка заданий: сборка варианта, материалы урока, траектория =====
+   Рецепт хранит только ссылки на задания: [["g","nn",["a1b2c",..]],["w","nn7",0],["r","nn",[..]]].
+   Подробности: docs/superpowers/specs/2026-12-24-avtonomnye-uroki-design.md */
+var MATB={};
+function matBank(id){if(MATB[id])return Promise.resolve(MATB[id]);return matFetch("materials/bank/"+id+".json").then(function(b){var ix={};(b.items||[]).forEach(function(x){ix[x[0]]=x;});b.ix=ix;MATB[id]=b;return b;});}
+function matGName(g){return g==="oge"?"ОГЭ":g==="ege"?"ЕГЭ":g+" класс";}
+function matGKey(v){return v==="oge"||v==="ege"?v:Number(v)||1;}
+function matTracks(){return [1,2,3,4,5,6,7,8,9,10,11,"oge","ege"];}
+function matShuffle(a,rnd){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor((rnd||Math.random)()*(i+1)),x=a[i];a[i]=a[j];a[j]=x;}return a;}
+/* Выбор заданий: поровну по блокам, слабые блоки чаще, виденное – только когда свежего нет */
+function matPick(bank,o){var want=o.n,kinds=o.kinds,lv=o.levels,rnd=o.rnd||Math.random,used=o.used||{},seen={},out=[],rep=0;
+  (o.seen||[]).forEach(function(id,k){seen[id]=k+1;});
+  var pool=(bank.items||[]).filter(function(x){return kinds.indexOf(x[1])>=0&&(!o.blocks||o.blocks.indexOf(x[2])>=0)&&!used[x[0]];});
+  function take(list){var by={},order=[];list.forEach(function(x){if(!by[x[2]]){by[x[2]]=[];order.push(x[2]);}by[x[2]].push(x);});
+    order.sort(function(a,b){return a-b;});var ring=[];order.forEach(function(b){ring.push(b);if(o.weak&&o.weak[b])ring.push(b);});if(ring.length>want)ring=matShuffle(ring,rnd);
+    var guard=0;while(out.length<want&&guard++<want*8){var any=false;for(var i=0;i<ring.length&&out.length<want;i++){var x=by[ring[i]].shift();if(x){out.push(x);used[x[0]]=1;any=true;}}if(!any)break;}}
+  var fresh=matShuffle(pool.filter(function(x){return !seen[x[0]];}),rnd);
+  if(lv){take(fresh.filter(function(x){return lv.indexOf(x[3])>=0;}));if(out.length<want)take(fresh.filter(function(x){return !used[x[0]];}));}else take(fresh);
+  if(out.length<want){var b4=out.length;take(pool.filter(function(x){return seen[x[0]]&&!used[x[0]];}).sort(function(a,b){return seen[a[0]]-seen[b[0]];}).slice(0,(want-out.length)*3));rep=out.length-b4;}
+  out.sort(function(a,b){return a[2]-b[2]||a[3]-b[3];});return {ids:out.map(function(x){return x[0];}),rep:rep};}
+function matHas(bank,t,kind){return (bank.items||[]).filter(function(x){return x[1]===kind&&(!t.blocks||t.blocks.indexOf(x[2])>=0);}).length;}
+/* Рецепт на одно занятие. step: 1 – правило, 2 – отработка, 3 – срез */
+function matRecipe(t,bank,o){o=o||{};var step=Math.max(1,Math.min(3,o.step||1)),used={},rep=0,k=(o.minutes||60)>=90?1.6:(o.minutes||60)<=45?.75:1,seen=(o.seen||{})[t.bank]||[],weak=(o.weak||{})[t.bank]||null,lv=step===1?[1,2]:step===2?[2,1,3]:[3,2];
+  function part(kind,n,lv2){if(!matHas(bank,t,kind))return null;var p=matPick(bank,{n:Math.round(n),kinds:[kind],levels:lv2||lv,blocks:t.blocks,seen:seen,weak:weak,used:used,rnd:o.rnd});rep+=p.rep;return p.ids.length?[kind,t.bank,p.ids]:null;}
+  function wr(home){var ls=(t.tasks||[]).map(function(x,i){return [x,i];}).filter(function(x){return !!x[0].h===home;});if(!ls.length)return null;return ["w",t.id,ls[(step-1+(o.shift||0))%ls.length][1]];}
+  var g=matHas(bank,t,"g"),c=matHas(bank,t,"c"),s=matHas(bank,t,"s"),p=matHas(bank,t,"p"),cw=[],hw=[];
+  if(s){cw.push(part("s",12*k));}
+  if(g){cw.push(part("g",12*k));}
+  if(p){cw.push(part("p",8*k));}
+  if(c){cw.push(part("c",(g||s||p?7:9)*k));if(!g&&!s&&!p)cw.push(part("c",5*k,step===1?[2,3]:[3]));}
+  cw.push(wr(false));
+  if(s)hw.push(part("s",12*k));if(g)hw.push(part("g",14*k));if(p)hw.push(part("p",8*k));
+  if(c)hw.push(part("c",(g||s||p?5:8)*k));hw.push(wr(true)||wr(false));
+  cw=cw.filter(Boolean);hw=hw.filter(Boolean);
+  if(hw.length>1&&hw[hw.length-1][0]==="w"&&cw.some(function(x){return x[0]==="w"&&x[2]===hw[hw.length-1][2];}))hw.pop();
+  return {cw:cw,hw:hw,rep:rep};}
+function matIds(rec){var r={};(rec||[]).forEach(function(x){if(x[0]!=="w")r[x[1]]=(r[x[1]]||[]).concat(x[2]);});return r;}
+function matBanksOf(){var s={};for(var i=0;i<arguments.length;i++)(arguments[i]||[]).forEach(function(x){if(x[0]!=="w")s[x[1]]=1;});return Object.keys(s);}
+function matLoadBanks(ids){return Promise.all(ids.map(matBank)).then(function(a){var r={};a.forEach(function(b,i){r[ids[i]]=b;});return r;});}
+function matStress(w){return String(w).replace(/([АЕЁИОУЫЭЮЯ])/g,function(m){var l=m.toLowerCase();return l==="ё"?"ё":l+"\u0301";});}
+function matA(x){return String(x==null?"":x).replace(/;\s*/g,", ").trim();}
+function matItemQ(x){var o=x[5];if(x[1]!=="c")return x[1]==="s"?String(x[4]).toLowerCase():String(x[4]);
+  var long=o.some(function(s){return String(s).length>26;})||o.join("").length>70;return x[4]+(long?"\n":"  ")+o.map(function(s,i){return (i+1)+") "+s;}).join(long?"\n":"   ");}
+function matItemA(x){var e=x[7]?matA(x[7]):"";if(x[1]==="s")return matStress(x[6])+(e?" – "+e:"");if(x[1]==="c")return (x[6]+1)+(e?" – "+e:"");return matA(x[6])+(e?" – "+e:"");}
+var MAT_T={g:["Спиши, вставь пропущенное. Устно объясни выбор.","Спиши, вставь пропущенное. Рядом коротко запиши, почему так."],c:["Выбери верный ответ и объясни его.","Выбери верный ответ. Рядом коротко запиши, почему он верный."],s:["Поставь ударение и прочитай вслух.","Выпиши слова, поставь ударение."],p:["Объясни значение.","Объясни значение. С двумя составь предложения."]};
+/* Собирает тему в том же виде, в каком её ждут экран, печать и презентация */
+function matBuild(t,rec,banks){if(!t.bank&&!rec)return t;var T={};for(var k in t)T[k]=t[k];
+  function side(list,home){var tasks=[],ans=[];(list||[]).forEach(function(r){
+    if(r[0]==="w"){var w=(t.tasks||[])[r[2]];if(!w||r[1]!==t.id)return;tasks.push({t:w.t,items:w.items||[],note:w.note,tag:w.tag});ans.push(w.a||"");return;}
+    var b=banks[r[1]];if(!b)return;var xs=(r[2]||[]).map(function(id){return b.ix[id];}).filter(Boolean);if(!xs.length)return;
+    var kinds=r[0]==="r"?["g","s","p","c"]:[r[0]];kinds.forEach(function(kd){var ys=xs.filter(function(x){return x[1]===kd;});if(!ys.length)return;
+      tasks.push({t:(r[0]==="r"?"Работа над ошибками. ":"")+((kd==="g"&&b.gt)||(kd==="p"&&b.pt)||MAT_T[kd][home?1:0]),items:ys.map(matItemQ),tag:r[0]==="r"?"повторение":undefined,_r:ys.map(function(x){return [r[1],x[0],x[2]];})});ans.push(ys.map(matItemA).join("; "));});});
+    return [tasks,ans];}
+  var c=side((rec||{}).cw,false),h=side((rec||{}).hw,true);T.classwork=c[0];T.homework=h[0];T.answers={cw:c[1],hw:h[1]};T.rec=rec;return T;}
+function matFindTopic(g,id){return matGrade(g).then(function(G){var t=(G.topics||[]).filter(function(x){return x.id===id;})[0];if(!t)throw new Error("no-topic");t.sj=t.sj||"ru";return t;});}
+function matStud(id){return (state.cache.students||[]).filter(function(x){return x.id===id;})[0]||null;}
+/* Запомнить, что ученик видел: список по порядку, старое в начале */
+function matSee(st,rec){if(!st)return false;var n=matIds((rec.cw||[]).concat(rec.hw||[])),ch=false;st.matSeen=st.matSeen||{};Object.keys(n).forEach(function(b){var have=st.matSeen[b]||[],add={};n[b].forEach(function(i){add[i]=1;});st.matSeen[b]=have.filter(function(i){return !add[i];}).concat(n[b]);ch=true;});return ch;}
+/* Долг по ошибкам: до шести свежих заданий по слабым блокам */
+function matReview(st,banks,rnd,rec){var W=(st&&st.matWeak)||{},out=[],in0=matIds(((rec||{}).cw||[]).concat((rec||{}).hw||[]));Object.keys(W).forEach(function(b){var bank=banks[b],w=W[b];if(!bank)return;var bl=Object.keys(w).filter(function(k){return w[k]>0;}).map(Number);if(!bl.length)return;
+  var p=matPick(bank,{n:Math.min(6,bl.length*3),kinds:["g","s","p","c"],blocks:bl,seen:(st.matSeen||{})[b]||[],used:(in0[b]||[]).reduce(function(a,i){a[i]=1;return a;},{}),rnd:rnd});if(p.ids.length)out.push(["r",b,p.ids]);});return out;}
+function matWeakBanks(st){var W=(st&&st.matWeak)||{};return Object.keys(W).filter(function(b){return Object.keys(W[b]).some(function(k){return W[b][k]>0;});});}
+function matStepName(step,n){return n>1?(step===1?"правило":step>=n?"срез":"отработка"):"";}
+function matHwLine(T,g){return "«"+T.title+"» ("+matGName(g)+"): "+matPlur(T.homework.length,"задание","задания","заданий")+", "+matPlur(matPos(T.homework),"позиция","позиции","позиций")+". Лист – в «Материалах урока».";}
+/* Прикрепить тему к занятию. o: {rec, step, n, auto} */
+function matAttach(l,t,g,o){o=o||{};var st=matStud(l.studentId),step=o.step||1,n=o.n||1,need=[];if(t.bank)need.push(t.bank);matWeakBanks(st).forEach(function(b){if(need.indexOf(b)<0)need.push(b);});
+  return matLoadBanks(need.concat(o.rec?matBanksOf(o.rec.cw,o.rec.hw).filter(function(b){return need.indexOf(b)<0;}):[])).then(function(B){var rec=null;
+    if(t.bank){rec=o.rec?{cw:o.rec.cw,hw:o.rec.hw}:matRecipe(t,B[t.bank],{step:n>1&&step>=n?3:step,seen:(st&&st.matSeen)||{},weak:(st&&st.matWeak)||{},minutes:l.duration,shift:step-1});
+      var rv=matReview(st,B,null,rec);if(rv.length){rec.hw=rv.concat(rec.hw);st.matWeak={};}matSee(st,rec);}
+    l.mat={g:g,id:t.id,step:step,n:n,at:Date.now()};if(rec){l.mat.cw=rec.cw;l.mat.hw=rec.hw;}
+    var T=matBuild(t,rec,B),nm=matStepName(step,n);if(!l.topic||l.matTopic===l.topic){l.topic=t.title+(nm&&nm!=="правило"?": "+nm:"");l.matTopic=l.topic;}
+    if(!l.homework||l.matHw===l.homework){l.homework=t.bank?matHwLine(T,g):"«"+t.title+"» ("+matGName(g)+")\n"+matPlain(t.homework);l.matHw=l.homework;}
+    l.updatedAt=Date.now();return dbPut("lessons",l).then(function(){if(!st)return;st.updatedAt=Date.now();return dbPut("students",st);}).then(function(){return {rep:rec?rec.rep:0,T:T};});});}
+function matReload(){return Promise.all([dbAll("lessons"),dbAll("students")]).then(function(r){state.cache.lessons=r[0];state.cache.students=r[1];});}
+/* Открыть урок таким, каким он был собран */
+function matOpen(l){var M=l.mat;return matFindTopic(M.g,M.id).then(function(t){var rec=M.cw||M.hw?{cw:M.cw||[],hw:M.hw||[]}:null;return matLoadBanks(matBanksOf(M.cw,M.hw)).then(function(B){return matBuild(t,rec,B);});});}
+function matErrToggle(l,ref){l.mat.err=l.mat.err||[];var k=ref.join("/"),i=l.mat.err.indexOf(k);if(i>=0)l.mat.err.splice(i,1);else l.mat.err.push(k);}
+/* Ошибки урока: новые отметки идут в ближайшую подготовленную домашнюю, иначе ждут следующей сборки */
+function matErrSave(l){var st=matStud(l.studentId),done={};(l.mat.errDone||[]).forEach(function(k){done[k]=1;});var fresh=(l.mat.err||[]).filter(function(k){return !done[k];});
+  l.updatedAt=Date.now();if(!st||!fresh.length)return dbPut("lessons",l).then(function(){return {n:0};});
+  l.mat.errDone=(l.mat.err||[]).slice();st.matWeak=st.matWeak||{};fresh.forEach(function(k){var p=k.split("/");var w=st.matWeak[p[0]]=st.matWeak[p[0]]||{};w[p[2]]=(w[p[2]]||0)+1;});
+  var key=function(x){return (x.date||"")+" "+(x.time||"");},nx=(state.cache.lessons||[]).filter(function(x){return x.studentId===l.studentId&&x.id!==l.id&&x.status==="planned"&&key(x)>key(l)&&x.mat&&x.mat.hw;}).sort(function(a,b){return key(a)<key(b)?-1:1;})[0];
+  return matLoadBanks(matWeakBanks(st)).then(function(B){var ps=[dbPut("lessons",l)];if(nx){var rv=matReview(st,B,null,nx.mat);if(rv.length){nx.mat.hw=rv.concat(nx.mat.hw);matSee(st,{hw:rv});st.matWeak={};nx.updatedAt=Date.now();ps.push(dbPut("lessons",nx));}}
+    st.updatedAt=Date.now();ps.push(dbPut("students",st));return Promise.all(ps).then(function(){return {n:fresh.length,next:nx||null};});});}
+/* ----- Траектория ----- */
+function planUsed(sid,it){return (state.cache.lessons||[]).filter(function(l){return l.studentId===sid&&l.status!=="cancelled"&&l.mat&&l.mat.id===it.mid&&String(l.mat.g)===String(planG(it));});}
+function planG(it){return it.g!=null?matGKey(it.g):planGrade(it.mid);}
+function planNext(st,extra){var items=(st.plan&&st.plan.items)||[];for(var i=0;i<items.length;i++){var it=items[i];if(it.st==="done"||!it.mid)continue;var u=planUsed(st.id,it).length+((extra||{})[i]||0),n=Number(it.n)||1;if(u<n)return {i:i,it:it,step:u+1,n:n};}return null;}
+/* Тема пройдена, когда проведены все её занятия */
+function planSync(st){if(!st||!st.plan||!Array.isArray(st.plan.items))return Promise.resolve(false);var ch=false,now=false;st.plan.items.forEach(function(it){if(!it.mid)return;var u=planUsed(st.id,it),d=u.filter(function(l){return l.status==="done";}).length,n=Number(it.n)||1;
+    if(it.st!=="done"&&d>=n){it.st="done";ch=true;}else if(it.st==="next"&&d>0){it.st="now";ch=true;}if(it.st==="now")now=true;});
+  if(!now){var f=st.plan.items.filter(function(x){return x.st!=="done";})[0];if(f&&f.st!=="now"){f.st="now";ch=true;}}
+  if(!ch)return Promise.resolve(false);st.updatedAt=Date.now();return dbPut("students",st).then(function(){return true;});}
+/* Поставить темы в ближайшие занятия ученика. Тему, вписанную руками, не трогаем */
+function matFill(st,days){var now=todayIso(),end=isoAddDays(now,days||30),res={made:0,manual:0,over:0,rep:0};
+  var ls=(state.cache.lessons||[]).filter(function(l){return l.studentId===st.id&&l.status==="planned"&&!l.mat&&l.date>=now&&l.date<=end;}).sort(function(a,b){return (a.date+(a.time||""))<(b.date+(b.time||""))?-1:1;});
+  return ls.reduce(function(p,l){return p.then(function(){if(l.topic&&l.matTopic!==l.topic){res.manual++;return;}var nx=planNext(st);if(!nx){res.over++;return;}
+    return matFindTopic(planG(nx.it),nx.it.mid).then(function(t){return matAttach(l,t,planG(nx.it),{step:nx.step,n:nx.n});}).then(function(r){res.made++;if(r.rep)res.rep++;},function(e){res.bad=(res.bad||0)+1;});});},Promise.resolve()).then(function(){return res;});}
+function matFillText(r){var a=["Подготовлено: "+matPlur(r.made,"занятие","занятия","занятий")];if(r.manual)a.push("с темой, вписанной руками, не тронуто: "+r.manual);if(r.over)a.push("траектория кончилась, без темы осталось: "+r.over);if(r.rep)a.push("свежих заданий не хватило, есть повторы: "+r.rep);if(r.bad)a.push("не удалось загрузить тему: "+r.bad);return a.join("; ")+".";}
+function matFillAll(days){var sts=(state.cache.students||[]).filter(function(s){return s.plan&&Array.isArray(s.plan.items)&&s.plan.items.length&&!stGone(s,todayIso());}),sum={made:0,manual:0,over:0,rep:0,bad:0};
+  return sts.reduce(function(p,s){return p.then(function(){return matFill(s,days).then(function(r){Object.keys(sum).forEach(function(k){sum[k]+=r[k]||0;});});});},Promise.resolve()).then(matReload).then(function(){sum.students=sts.length;return sum;});}
+function matGuessTrack(st){var s=[st.grade,st.subject,st.goal].join(" ").toLowerCase();if(/егэ/.test(s))return "ege";if(/огэ/.test(s))return "oge";var m=/(\d{1,2})/.exec(String(st.grade||""));var g=m?Number(m[1]):0;return g>=1&&g<=11?(g>=10?"ege":g):"ege";}
+function planEditor(st,cb){var cur=(st.plan&&st.plan.items)||[],g=cur.length?planG(cur.filter(function(x){return x.mid;})[0]||{g:matGuessTrack(st)})||matGuessTrack(st):matGuessTrack(st),box=el("div",{class:"plan-ed"}),sel=el("select",{"aria-label":"Программа"}),list=el("div",{class:"plan-edl"}),rows=[];
+  matIndex().then(function(idx){var have={};(idx.grades||[]).forEach(function(x){have[x.g]=x;});matTracks().forEach(function(x){if(have[x])sel.append(el("option",{value:String(x),selected:String(x)===String(g)?"":null,text:matGName(x)+" ("+have[x].n+")"}));});if(!have[g])g=matGKey(sel.value);sel.value=String(g);draw();});
+  function draw(){clear(list);rows=[];list.append(el("div",{class:"note",text:"Загружаю темы…"}));matGrade(g).then(function(G){clear(list);var sec=null,ts=(G.topics||[]).filter(function(t){return (t.sj||"ru")==="ru";});var old={};cur.forEach(function(x){if(x.mid)old[planG(x)+"/"+x.mid]=x;});var anyOld=ts.some(function(t){return old[g+"/"+t.id];});
+    ts.forEach(function(t){if(t.section!==sec){sec=t.section;list.append(el("div",{class:"plan-m",text:sec||""}));}var o=old[g+"/"+t.id],ck=el("input",{type:"checkbox"}),nn=el("input",{type:"number",min:"1",max:"9","aria-label":"Занятий на тему"});ck.checked=anyOld?!!o:true;nn.value=o?(Number(o.n)||1):(t.n||2);
+      list.append(el("label",{class:"plan-edr"},ck,el("span",{class:"plan-t",text:(t.ex?t.ex+". ":"")+t.title}),nn));rows.push([t,ck,nn,o]);});});}
+  sel.addEventListener("change",function(){g=matGKey(sel.value);draw();});
+  var all=el("button",{class:"btn btn-sm",type:"button",onclick:function(){var on=rows.some(function(r){return !r[1].checked;});rows.forEach(function(r){r[1].checked=on;});}},"Все / ничего");
+  box.append(el("div",{class:"note",text:"Отметь темы и сколько занятий на каждую. Порядок – как в списке."}),el("div",{class:"plan-edh"},sel,all),list);
+  uiBox("Траектория: "+(st.name||"ученик"),box,[{t:"Отмена",fn:function(){uiClose();}},{t:"Сохранить",p:1,fn:function(){var items=rows.filter(function(r){return r[1].checked;}).map(function(r){return {g:g,mid:r[0].id,t:(r[0].ex?r[0].ex+". ":"")+r[0].title,m:r[0].section||"",n:Math.max(1,Math.min(9,Number(r[2].value)||1)),st:(r[3]&&r[3].st)||"next"};});
+    if(!items.length){toast("Не выбрано ни одной темы");return;}st.plan=Object.assign({},st.plan||{},{items:items});st.updatedAt=Date.now();dbPut("students",st).then(function(){return planSync(st);}).then(matReload).then(function(){uiClose();toast("Траектория сохранена");if(cb)cb(matStud(st.id)||st);});}}]);}
+/* ----- Окно «Материалы урока» ----- */
+function matErrEls(T,l,upd){var w=el("div",{class:"nb nb-tasks"});w.append(el("div",{class:"nb-sec"},el("span",{class:"nb-sec-t",text:"Что не пошло"}),el("span",{class:"nb-sec-n",text:"нажми на задание с ошибкой"})));var any=false,on={};(l.mat.err||[]).forEach(function(k){on[k]=1;});
+  [["Классная работа",T.classwork],["Домашняя работа",T.homework]].forEach(function(p){(p[1]||[]).forEach(function(x,k){if(!x._r)return;any=true;var bd=el("div",{class:"nb-bd mat-errs"});x._r.forEach(function(ref,j){var key=ref.join("/"),b=el("button",{type:"button",class:"mat-err"+(on[key]?" on":""),"aria-pressed":on[key]?"true":"false"},el("b",{text:matLetter(j)+") "}),document.createTextNode(String((x.items||[])[j]).split("\n")[0].slice(0,90)));
+      b.onclick=function(){matErrToggle(l,ref);var y=(l.mat.err||[]).indexOf(key)>=0;b.classList.toggle("on",y);b.setAttribute("aria-pressed",y?"true":"false");};bd.append(b);});w.append(el("div",{class:"nb-task"},el("div",{class:"nb-hd"},el("span",{class:"nb-n",text:String(k+1)}),el("span",{class:"nb-q",text:p[0]+", задание "+(k+1)})),bd));});});
+  if(!any)w.append(el("div",{class:"nb-empty",text:"В этой теме готовые задания без банка, отмечать нечего."}));
+  else w.append(el("div",{class:"row-actions"},el("button",{class:"btn btn-primary",onclick:function(){matErrSave(l).then(function(r){return matReload().then(function(){toast(!r.n?"Новых отметок нет":r.next?"Работа над ошибками добавлена в домашнюю "+fmtDM(r.next.date):"Ошибки войдут в следующую домашнюю");upd();});});}},"Сохранить ошибки")));return w;}
+function matLessonModal(l,after){var ov=el("div",{class:"modal-ov2 mat-lm"}),win=el("div",{class:"modal-card mat-lw"}),tab="cw";ov.append(win);function close(){ov.remove();if(after)after();}
+  ov.addEventListener("click",function(e){if(e.target===ov)close();});document.body.append(ov);
+  function head(t){return el("div",{class:"mat-lh"},el("div",{style:"flex:1;min-width:0"},el("div",{class:"nb-kick",text:(refName("students",l.studentId,"name")||"занятие")+", "+fmtDM(lessonLocal(l).date)+(l.mat?", "+matGName(l.mat.g):"")}),el("h3",{class:"mat-title nb-title",text:t})),el("button",{class:"btn btn-sm","aria-label":"Закрыть",onclick:close},"✕"));}
+  function fail(msg){clear(win);win.append(head("Материалы урока"),el("div",{class:"empty",style:"padding:18px"},el("div",{text:msg})),el("div",{class:"row-actions"},el("button",{class:"btn btn-primary",onclick:choose},"Выбрать тему")));}
+  function choose(){matChoose(l,function(){draw();});}
+  function draw(){var cur=(state.cache.lessons||[]).filter(function(x){return x.id===l.id;})[0];if(cur)l=cur;if(!l.mat){clear(win);var st=matStud(l.studentId),nx=st&&planNext(st);win.append(head("Материалов пока нет"),el("div",{class:"note",style:"margin:6px 0 12px",text:nx?"Следующая тема по траектории: "+nx.it.t+(nx.n>1?" (занятие "+nx.step+" из "+nx.n+")":"")+".":st?"У ученика ещё нет траектории. Можно составить её или выбрать тему один раз.":"К занятию не привязан ученик, выбери тему вручную."}));
+      win.append(el("div",{class:"row-actions"},nx?el("button",{class:"btn btn-primary",onclick:function(){matFindTopic(planG(nx.it),nx.it.mid).then(function(t){return matAttach(l,t,planG(nx.it),{step:nx.step,n:nx.n});}).then(matReload).then(draw,function(){fail("Не удалось загрузить тему. Проверь интернет.");});}},"Подготовить по траектории"):st?el("button",{class:"btn btn-primary",onclick:function(){planEditor(st,draw);}},"Составить траекторию"):null,el("button",{class:"btn",onclick:choose},"Выбрать тему")));return;}
+    matOpen(l).then(function(T){clear(win);var g=l.mat.g,tb=el("div",{class:"mat-tabs"});[["theory","Теория"],["cw","Классная"],["hw","Домашняя"],["ans","Ответы"],["err","Что не пошло"]].forEach(function(x){tb.append(el("button",{class:"chip"+(tab===x[0]?" on":""),onclick:function(){tab=x[0];draw();}},x[1]));});
+      var acts=el("div",{class:"row-actions mat-acts"},el("button",{class:"btn btn-sm btn-primary",onclick:function(){matDeck(T,g);}},"Презентация"),el("button",{class:"btn btn-sm",onclick:function(){matPrint(T,g,"a4");}},"Печать A4"),el("button",{class:"btn btn-sm",onclick:function(){matPrint(T,g,"ans");}},"С ответами"),el("button",{class:"btn btn-sm",onclick:function(){matPrint(T,g,"cheat");}},"Шпаргалка"),el("button",{class:"btn btn-sm",onclick:function(){copyText("Тема: "+T.title+"\n\nДомашняя работа:\n"+matPlain(T.homework));}},"Ученику"),
+        T.bank?el("button",{class:"btn btn-sm",onclick:function(){matRemake(l).then(function(r){toast(r.rep?"Свежих заданий не хватило, часть повторяется":"Новый вариант готов");draw();});}},"Новый вариант"):null,el("button",{class:"btn btn-sm",onclick:choose},"Другая тема"));
+      var body=tab==="theory"?matTheoryEls(T.theory):tab==="hw"?matTaskEls(T.homework,{title:"Домашняя работа"}):tab==="ans"?matAnsEls(T):tab==="err"?matErrEls(T,l,draw):matTaskEls(T.classwork,{title:"Классная работа"});
+      win.append(head(T.title+(l.mat.n>1?", занятие "+l.mat.step+" из "+l.mat.n:"")),el("div",{class:"mat-bar"},tb,acts),body);},function(e){fail(e&&e.message==="no-topic"?"Этой темы больше нет в Материалах. Выбери другую.":"Не удалось загрузить материалы. Проверь интернет.");});}
+  draw();return ov;}
+function matRemake(l){return matFindTopic(l.mat.g,l.mat.id).then(function(t){return matAttach(l,t,l.mat.g,{step:l.mat.step,n:l.mat.n});}).then(function(r){return matReload().then(function(){return r;});});}
+function matChoose(l,cb){var st=matStud(l.studentId),g=l.mat?l.mat.g:st?matGuessTrack(st):"ege",box=el("div",{class:"plan-ed"}),sel=el("select",{"aria-label":"Класс или экзамен"}),q=el("input",{type:"search",placeholder:"Поиск темы…"}),list=el("div",{class:"plan-edl"}),ts=[];
+  function paint(){clear(list);var qq=q.value.toLowerCase().trim();ts.forEach(function(t){if(qq&&((t.ex||"")+" "+t.title+" "+(t.section||"")).toLowerCase().indexOf(qq)<0)return;list.append(el("button",{class:"plan-edb",type:"button",onclick:function(){var stp=el("div");uiClose();matAttach(l,t,g,{step:1,n:1}).then(function(r){return matReload().then(function(){toast(r.rep?"Готово, но часть заданий повторяется":"Материалы готовы");if(cb)cb();});},function(){toast("Не удалось загрузить тему");});}},(t.ex?t.ex+". ":"")+t.title));});if(!list.childNodes.length)list.append(el("div",{class:"note",text:"Ничего не нашлось"}));}
+  function load(){matGrade(g).then(function(G){ts=G.topics||[];paint();});}
+  matIndex().then(function(idx){var have={};(idx.grades||[]).forEach(function(x){have[x.g]=x;});matTracks().forEach(function(x){if(have[x])sel.append(el("option",{value:String(x),text:matGName(x)}));});if(!have[g])g=matGKey(sel.value);sel.value=String(g);load();});
+  sel.addEventListener("change",function(){g=matGKey(sel.value);load();});q.addEventListener("input",paint);box.append(el("div",{class:"plan-edh"},sel,q),list);uiBox("Тема для занятия",box,[{t:"Отмена",fn:function(){uiClose();}}]);}
+/* ----- Вариант на экране Материалов ----- */
+function matScreenT(t,m){if(!t.bank)return Promise.resolve(t);m.gen=m.gen||{};var key=m.g+"/"+t.id+"/"+(m.who||"")+"/"+(m.step||1);return matBank(t.bank).then(function(b){if(!m.gen[key]){var st=matStud(m.who);m.gen[key]=matRecipe(t,b,{step:m.step||1,seen:(st&&st.matSeen)||m.shown||{},weak:(st&&st.matWeak)||{}});}
+  var B={};B[t.bank]=b;var T=matBuild(t,m.gen[key],B);T.rep=m.gen[key].rep;T.key=key;T.size=(b.items||[]).filter(function(x){return !t.blocks||t.blocks.indexOf(x[2])>=0;}).length;return T;});}
+function matVarBar(t,m){var who=el("select",{"aria-label":"Для кого"}),st=el("select",{"aria-label":"Какое занятие"});who.append(el("option",{value:"",text:"Для кого: общий вариант"}));(state.cache.students||[]).filter(function(s){return !stGone(s,todayIso());}).sort(function(a,b){return String(a.name).localeCompare(String(b.name),"ru");}).forEach(function(s){who.append(el("option",{value:s.id,text:s.name||"Без имени",selected:m.who===s.id?"":null}));});
+  [["1","Правило"],["2","Отработка"],["3","Срез"]].forEach(function(x){st.append(el("option",{value:x[0],text:x[1],selected:String(m.step||1)===x[0]?"":null}));});who.addEventListener("change",function(){m.who=who.value;render();});st.addEventListener("change",function(){m.step=Number(st.value);render();});
+  var seen=((matStud(m.who)||{}).matSeen||{})[t.bank]||[];return el("div",{class:"mat-var"},who,st,el("button",{class:"btn btn-sm btn-primary",onclick:function(){matNewVar(t,m);render();}},"Новый вариант"),el("span",{class:"note",text:"В банке: "+matPlur(t.size,"задание","задания","заданий")+(m.who?", уже давали: "+seen.length:"")+(t.rep?". Свежих не хватило, часть повторяется":"")}));}
+function matNewVar(T,m){var n=matIds((T.rec.cw||[]).concat(T.rec.hw||[]));m.shown=m.shown||{};Object.keys(n).forEach(function(b){m.shown[b]=(m.shown[b]||[]).filter(function(i){return n[b].indexOf(i)<0;}).concat(n[b]);});delete m.gen[T.key];}
 function renderMaterials(view){var m=matSt(),wrap=el("div",{class:"mat"}),left=el("div",{class:"panel mat-l"}),right=el("div",{class:"panel mat-r"});wrap.append(left,right);view.append(wrap);
   right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Загружаю материалы…"})));
   matIndex().then(function(idx){var ready={};(idx.grades||[]).forEach(function(x){ready[x.g]=x;});
-    var gc=el("div",{class:"mat-gr"});for(var g=1;g<=11;g++)(function(g){var r=ready[g];gc.append(el("button",{class:"chip"+(m.g===g?" on":"")+(r?"":" off"),title:r?(r.n+" тем"):"скоро",onclick:function(){m.g=g;m.id=null;matSave();render();}},String(g)));})(g);
+    var gc=el("div",{class:"mat-gr"});matTracks().forEach(function(g){var r=ready[g];gc.append(el("button",{class:"chip"+(m.g===g?" on":"")+(r?"":" off"),title:r?matPlur(r.n,"тема","темы","тем"):"скоро",onclick:function(){m.g=g;m.id=null;matSave();render();}},typeof g==="number"?String(g):matGName(g)));});
     var sc=el("div",{class:"mat-sj"},el("button",{class:"btn btn-sm"+(m.sj==="ru"?" btn-primary":""),onclick:function(){m.sj="ru";m.id=null;matSave();render();}},"Русский"),el("button",{class:"btn btn-sm"+(m.sj==="lit"?" btn-primary":""),onclick:function(){m.sj="lit";m.id=null;matSave();render();}},m.g<=4?"Лит. чтение":"Литература"));
     var q=el("input",{type:"search",placeholder:"Поиск темы…",value:m.q||""});var paint=function(){};q.addEventListener("input",function(){m.q=q.value;paint();});
-    var tree=el("div",{class:"mat-tree"}),fold=el("button",{class:"btn btn-sm mat-fold",onclick:function(){m.fold=!m.fold;left.classList.toggle("fold",!!m.fold);fold.textContent=m.fold?"Все темы ▾":"Свернуть темы ▴";}},m.fold?"Все темы ▾":"Свернуть темы ▴");if(m.fold)left.classList.add("fold");left.append(el("span",{class:"lg",text:matSubjName(m.g,m.sj)+" · "+m.g+" класс"}),gc,sc,fold,q,tree);
-    if(!ready[m.g]){tree.append(el("div",{class:"empty",style:"padding:14px"},el("div",{text:"Материалы для "+m.g+" класса ещё готовятся"})));clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Выбери класс, где уже есть темы: "+Object.keys(ready).join(", ")})));return;}
+    var tree=el("div",{class:"mat-tree"}),fold=el("button",{class:"btn btn-sm mat-fold",onclick:function(){m.fold=!m.fold;left.classList.toggle("fold",!!m.fold);fold.textContent=m.fold?"Все темы ▾":"Свернуть темы ▴";}},m.fold?"Все темы ▾":"Свернуть темы ▴");if(m.fold)left.classList.add("fold");left.append(el("span",{class:"lg",text:matSubjName(m.g,m.sj)+", "+matGName(m.g)}),gc,sc,fold,q,tree);
+    if(!ready[m.g]){tree.append(el("div",{class:"empty",style:"padding:14px"},el("div",{text:"Материалы ещё готовятся: "+matGName(m.g)})));clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Выбери класс, где уже есть темы: "+matTracks().filter(function(x){return ready[x];}).map(function(x){return typeof x==="number"?x:matGName(x);}).join(", ")})));return;}
     matGrade(m.g).then(function(G){var topics=(G.topics||[]).filter(function(t){return (t.sj||"ru")===m.sj;});if(!m.id||!topics.some(function(t){return t.id===m.id;}))m.id=topics.length?topics[0].id:null;
-      paint=paintTree;function paintTree(){clear(tree);var qq=(m.q||"").toLowerCase().trim(),sec=null,shown=0;topics.forEach(function(t){if(qq&&(t.title+" "+(t.section||"")).toLowerCase().indexOf(qq)<0)return;if(t.section!==sec){sec=t.section;tree.append(el("div",{class:"mt-sec",text:sec||""}));}shown++;tree.append(el("div",{class:"mt-t"+(t.id===m.id?" on":""),onclick:function(){m.id=t.id;m.tab=m.tab||"theory";if(window.matchMedia&&matchMedia("(max-width:740px)").matches)m.fold=true;matSave();render();}},t.title));});if(!shown)tree.append(el("div",{class:"note",style:"padding:8px",text:topics.length?"Ничего не нашлось":"Темы по этому предмету скоро появятся"}));}
+      paint=paintTree;function paintTree(){clear(tree);var qq=(m.q||"").toLowerCase().trim(),sec=null,shown=0;topics.forEach(function(t){if(qq&&((t.ex||"")+" "+t.title+" "+(t.section||"")).toLowerCase().indexOf(qq)<0)return;if(t.section!==sec){sec=t.section;tree.append(el("div",{class:"mt-sec",text:sec||""}));}shown++;tree.append(el("div",{class:"mt-t"+(t.id===m.id?" on":""),onclick:function(){m.id=t.id;m.tab=m.tab||"theory";if(window.matchMedia&&matchMedia("(max-width:740px)").matches)m.fold=true;matSave();render();}},t.ex?el("span",{class:"mt-ex",text:t.ex}):null,t.title));});if(!shown)tree.append(el("div",{class:"note",style:"padding:8px",text:topics.length?"Ничего не нашлось":"Темы по этому предмету скоро появятся"}));}
       paintTree();clear(right);var t=topics.filter(function(x){return x.id===m.id;})[0];if(!t){right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Темы по этому предмету скоро появятся"})));return;}
-      t.sj=t.sj||m.sj;var tabs=[["theory","Теория"],["cw","Классная работа"],["hw","Домашняя работа"],["ans","Ответы"]];
+      t.sj=t.sj||m.sj;return matScreenT(t,m).then(function(t){clear(right);var tabs=[["theory","Теория"],["cw","Классная работа"],["hw","Домашняя работа"],["ans","Ответы"]];
       var tb=el("div",{class:"mat-tabs"});tabs.forEach(function(x){tb.append(el("button",{class:"chip"+(m.tab===x[0]?" on":""),onclick:function(){m.tab=x[0];render();}},x[1]));});
       var acts=el("div",{class:"row-actions mat-acts"},el("button",{class:"btn btn-sm btn-primary",onclick:function(){matDeck(t,m.g);}},"Презентация"),el("button",{class:"btn btn-sm",title:"Классная и домашняя на листах A4 для ученика",onclick:function(){matPrint(t,m.g,"a4");}},"Печать A4"),el("button",{class:"btn btn-sm",title:"Те же листы и отдельная страница ключей",onclick:function(){matPrint(t,m.g,"ans");}},"С ответами"),el("button",{class:"btn btn-sm",title:"Теория на одну страницу",onclick:function(){matPrint(t,m.g,"cheat");}},"Шпаргалка"),el("button",{class:"btn btn-sm",onclick:function(){copyText("Тема: "+t.title+"\n\nДомашняя работа:\n"+matPlain(t.homework));toast("Домашка скопирована, можно вставить в чат");}},"Ученику"),el("button",{class:"btn btn-sm btn-primary",onclick:function(){matToLesson(t,m.g);}},"В занятие"));
       var body=m.tab==="cw"?matTaskEls(t.classwork,{title:"Классная работа"}):m.tab==="hw"?matTaskEls(t.homework,{title:"Домашняя работа"}):m.tab==="ans"?matAnsEls(t):matTheoryEls(t.theory);
-      var hero=el("div",{class:"nb-hero"},el("div",{class:"nb-kick",text:m.g+" класс, "+matSubjName(m.g,t.sj)+(t.section?", "+t.section:"")+(t.code?", код "+t.code:"")}),el("h3",{class:"mat-title nb-title",text:t.title}),el("div",{class:"nb-meta"},el("span",{class:"c1",text:"В классе: "+matPlur((t.classwork||[]).length,"задание","задания","заданий")+", "+matPlur(matPos(t.classwork),"позиция","позиции","позиций")}),el("span",{class:"c2",text:"Дома: "+matPlur((t.homework||[]).length,"задание","задания","заданий")}),((t.theory||{}).traps||[]).length?el("span",{class:"c3",text:"Ловушки: "+t.theory.traps.length}):null));
-      right.append(hero,el("div",{class:"mat-bar"},tb,acts),body,el("div",{class:"note",style:"margin-top:12px",text:G.source?"Источник: "+G.source:""}));
+      var hero=el("div",{class:"nb-hero"},el("div",{class:"nb-kick",text:matGName(m.g)+(t.ex?", "+t.ex:"")+", "+matSubjName(m.g,t.sj)+(t.section?", "+t.section:"")+(t.code?", код "+t.code:"")}),el("h3",{class:"mat-title nb-title",text:t.title}),el("div",{class:"nb-meta"},el("span",{class:"c1",text:"В классе: "+matPlur((t.classwork||[]).length,"задание","задания","заданий")+", "+matPlur(matPos(t.classwork),"позиция","позиции","позиций")}),el("span",{class:"c2",text:"Дома: "+matPlur((t.homework||[]).length,"задание","задания","заданий")}),((t.theory||{}).traps||[]).length?el("span",{class:"c3",text:"Ловушки: "+t.theory.traps.length}):null));
+      right.append(hero);if(t.bank)right.append(matVarBar(t,m));right.append(el("div",{class:"mat-bar"},tb,acts),body,el("div",{class:"note",style:"margin-top:12px",text:G.source?"Источник: "+G.source:""}));});
     }).catch(function(){clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Не удалось загрузить материалы. Проверь интернет и обнови страницу."})));});
   }).catch(function(){clear(right);right.append(el("div",{class:"empty",style:"padding:20px"},el("div",{text:"Не удалось загрузить список материалов."})));});}
 function renderTrainers(view){var up=el("input",{type:"file",accept:".html,.htm,text/html",multiple:"true"});
