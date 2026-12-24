@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Автор и птица-тройка</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:block;src:url(b1bb2640e.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:900;font-display:block;src:url(b5f496bf1.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:block;src:url(bb4132213.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:block;src:url(bd0545e6c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(b8565c89f.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(b1f4d4440.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+
+/* B. Журнальная обложка */
+
+.sB{--cream:#f1e9dd;--ink:#2a2017;--red:#9e2b1e;--paper:#f7f1e7;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);background:var(--cream)}
+.sB .pf{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:.86;letter-spacing:-.005em}
+.sB .pfi{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-style:italic;line-height:.9}
+.sB .cg{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.sB .cgi{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic}
+.sB .mr{font-family:'Manrope',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.sB .mrs{font-family:'Manrope',sans-serif;font-weight:500}
+.sB .vline{width:2px;background:var(--ink)}
+.sB .mult{mix-blend-mode:multiply}
+.sB .num{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:var(--red);font-size:84px;line-height:.8;width:90px}
+.sB .rules{display:grid;grid-template-columns:90px 1fr;column-gap:26px;row-gap:30px;align-items:start}
+.sB .rules .r{font-size:50px;line-height:1.08}
+
+
+
+.sB .redbox{background:var(--red);color:var(--paper)}
+.sB .inset{background:var(--paper);border-top:8px solid var(--red)}
+.sB .cg{line-height:1.2}
+.sB table.mag{border-collapse:collapse;width:100%}
+.sB table.mag td{border-bottom:2px solid rgba(42,32,23,.28);padding:16px 22px 16px 0;vertical-align:top}
+.sB table.mag th{font-family:'Manrope',sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;text-align:left;border-bottom:3px solid var(--ink);padding:0 0 10px}
+.sB .col{border-top:6px solid var(--ink);padding-top:18px}
+.sB .col.red{border-top-color:var(--red)}
+.sB .lbl{font-family:'Manrope',sans-serif;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+.sB .rq{color:var(--red)}
+.sB .frame{border:2px solid var(--ink);padding:14px;background:var(--paper)}
+.sB .card{border-top:6px solid var(--ink);padding-top:14px}
+.sB .card.red{border-top-color:var(--red)}
+.sB .card .n{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:var(--red);font-size:56px;line-height:.9}
+.sB .vv{color:var(--red);font-weight:700}
+.sB svg text{font-family:'Manrope',sans-serif}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sB on"><div class="fit">
+<div class="abs pf" style="left:86px;top:66px;font-size:164px">ПТИЦА-<br>ТРОЙКА</div>
+<div class="abs vline" style="left:1370px;top:84px;height:300px"></div>
+<div class="abs cgi" style="left:1410px;top:80px;font-size:48px;line-height:1.06;width:470px">Автор, его отступления и&nbsp;финал первого тома</div>
+<div class="abs mr" style="left:1412px;top:250px;font-size:24px;color:var(--red)">Главы V–VII, XI</div>
+<div class="abs mrs" style="left:1412px;top:296px;font-size:24px;line-height:1.35">9 класс. <br>«Мёртвые души», занятие 3 из 3</div>
+<img class="abs" style="left:0;top:420px;width:1920px;height:660px" src="bde68e7ad.jpg" alt="Сверчков. Тройка">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:760px;font-size:20px;line-height:1.3">Н.&nbsp;Е.&nbsp;Сверчков. Тройка. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:96px;top:96px;width:700px;height:800px" src="b21b777b3.jpg" alt="Иванов. Портрет Гоголя">
+<div class="abs mrs" style="left:96px;top:916px;width:700px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Иванов. Портрет Н.&nbsp;В.&nbsp;Гоголя. Викисклад</div>
+<div class="abs redbox" style="left:880px;top:96px;width:944px;height:888px;padding:60px 64px">
+  <div class="mr" style="font-size:24px">Вход. Что ты прочитал</div>
+  <div class="pfi" style="font-size:92px;margin-top:30px;line-height:1">Где автор говорит «я»?</div>
+  <div class="cg" style="font-size:40px;line-height:1.2;margin-top:34px">Ты читал три куска: «Русь! Русь!» и конец главы XI, начало главы VII. Сюжета там почти нет.</div>
+  <div class="cg" style="font-size:40px;line-height:1.2;margin-top:26px">Сначала честно: где было скучно, а что перечитал дважды?</div>
+  <div class="cgi" style="font-size:40px;line-height:1.2;margin-top:26px">Потом покажи одно место, где автор говорит «я». К кому он обращается?</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Домашняя. Задание 1</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1000px;font-size:84px">Скупец или нет?</div>
+<div class="abs cg" style="left:1100px;top:122px;width:724px;font-size:32px;line-height:1.18">Прочитай свой ответ вслух. Потом сверим его с тем, что говорит сам фрагмент.</div>
+<div class="abs col" style="left:96px;top:260px;width:840px;height:540px">
+  <div class="pf" style="font-size:52px">Не скупец</div>
+  <div class="cgi" style="font-size:44px;line-height:1.12;margin-top:26px">«Но в нем не было привязанности собственно к деньгам для денег; им не владели скряжничество и скупость.»</div><div class="mrs" style="font-size:20px;margin-top:6px;opacity:.85">строки 7–9</div>
+  <div class="cgi" style="font-size:44px;line-height:1.12;margin-top:26px">«экипажи, дом, отлично устроенный, вкусные обеды»</div><div class="mrs" style="font-size:20px;margin-top:6px;opacity:.85">строки 10–11</div>
+</div>
+<div class="abs col red" style="left:984px;top:260px;width:840px;height:540px">
+  <div class="pf rq" style="font-size:52px">Но скуп с другими</div>
+  <div class="cgi" style="font-size:44px;line-height:1.12;margin-top:26px">«чтобы не трогать уже тех денег, которых положено было не трогать»</div><div class="mrs" style="font-size:20px;margin-top:6px;opacity:.85">строки 5–6</div>
+  <div class="cgi" style="font-size:44px;line-height:1.12;margin-top:26px">«скупо отказываемая до времени и себе и другому»</div><div class="mrs" style="font-size:20px;margin-top:6px;opacity:.85">строки 13–14</div>
+</div>
+<div class="abs inset" style="left:96px;top:820px;width:1728px;padding:22px 34px">
+  <div class="lbl">проверь свой ответ</div>
+  <div class="cg" style="font-size:34px;line-height:1.18;margin-top:8px">Первое предложение – прямой ответ на вопрос? Есть два примера именно из фрагмента, с номерами строк? Всего 3–5 предложений?</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Домашняя. Задание 2</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Одно слово – три голоса</div>
+<div class="abs cg" style="left:1200px;top:122px;width:624px;font-size:32px;line-height:1.18">Сначала прочитай, что написал ты. Потом сверим с нижней строкой.</div>
+<div class="abs card" style="left:96px;top:250px;width:556px;height:650px;background:rgba(42,32,23,0.03);padding:18px 24px 0"><div class="n">1</div><div class="lbl" style="font-size:20px;margin-top:14px">Глава I. Чичиков о себе</div><div class="cgi" style="font-size:40px;line-height:1.14;margin-top:16px">«незначащий червь мира сего»</div></div><div class="abs" style="left:120px;top:772px;width:508px;border-top:2px solid var(--ink);padding-top:10px"><div class="lbl" style="font-size:20px">что значит здесь</div><div class="cg" style="font-size:34px;line-height:1.1;margin-top:6px">поза: скромничает перед чиновниками</div></div><div class="abs card" style="left:680px;top:360px;width:556px;height:540px;background:rgba(42,32,23,0.06);padding:18px 24px 0"><div class="n">2</div><div class="lbl" style="font-size:20px;margin-top:14px">Глава XI. Чичиков после краха</div><div class="cgi" style="font-size:40px;line-height:1.14;margin-top:16px">«почему должен я пропасть червем?»</div></div><div class="abs" style="left:704px;top:772px;width:508px;border-top:2px solid var(--ink);padding-top:10px"><div class="lbl" style="font-size:20px">что значит здесь</div><div class="cg" style="font-size:34px;line-height:1.1;margin-top:6px">жалость к себе</div></div><div class="abs card red" style="left:1264px;top:470px;width:556px;height:430px;background:rgba(42,32,23,0.09);padding:18px 24px 0"><div class="n">3</div><div class="lbl" style="font-size:20px;margin-top:14px">Глава XI. Автор о страсти</div><div class="cgi" style="font-size:40px;line-height:1.14;margin-top:16px">«вырос внутри страшный червь, самовластно обративший к себе все жизненные соки»</div></div><div class="abs" style="left:1288px;top:772px;width:508px;border-top:2px solid var(--red);padding-top:10px"><div class="lbl rq" style="font-size:20px">что значит здесь</div><div class="cg" style="font-size:34px;line-height:1.1;margin-top:6px">приговор: страсть съела человека</div></div>
+<div class="abs cgi rq" style="left:96px;top:930px;width:1728px;font-size:40px;line-height:1.15">Где это слово звучит страшнее всего – и почему?</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs pf" style="left:90px;top:64px;font-size:300px;color:var(--red)">01</div>
+<div class="abs pf" style="left:96px;top:370px;font-size:112px;width:1000px">Почему «поэма»?</div>
+<div class="abs cg" style="left:100px;top:530px;width:960px;font-size:44px;line-height:1.22">Книга написана прозой, а на титуле первого издания крупно стоит: «поэма». Так назвал её сам Гоголь.</div>
+<div class="abs" style="left:100px;top:780px;width:960px;height:3px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:100px;top:806px;width:960px;font-size:40px;line-height:1.2">Ответь сразу, наугад. В конце занятия вернёмся и проверим, что изменилось.</div>
+<div class="abs frame" style="left:1250px;top:70px;width:574px;height:900px"><img style="width:100%;height:100%" class="mult" src="b2451ef59.jpg" alt="Титул 1842"></div>
+<div class="abs mrs" style="left:1250px;top:990px;width:574px;font-size:20px;line-height:1.3;">Титульный лист первого издания, Москва, 1842. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Почему «поэма». Два голоса</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1728px;font-size:76px">Гоголь сам говорит «поэма»</div>
+<div class="abs cgi" style="left:96px;top:230px;width:840px;font-size:36px;line-height:1.15">«может быть, доведется сыграть не вовсе последнюю роль в нашей поэме»</div>
+<div class="abs mrs" style="left:96px;top:330px;font-size:20px">глава IV, о Ноздреве</div>
+<div class="abs cgi" style="left:984px;top:230px;width:840px;font-size:36px;line-height:1.15">«никак не решается внести фразу какого бы ни было чуждого языка в сию русскую свою поэму»</div>
+<div class="abs mrs" style="left:984px;top:330px;font-size:20px">глава IX, сам автор</div>
+<div class="abs col" style="left:96px;top:400px;width:840px;height:400px">
+  <div class="lbl">голос 1</div><div class="pf" style="font-size:56px;margin-top:10px">Рассказчик</div>
+  <div class="cg" style="font-size:36px;line-height:1.18;margin-top:16px">Ведёт сюжет: Чичиков едет, покупает, уезжает. Смеётся над героями.</div>
+  <div class="cgi" style="font-size:36px;line-height:1.15;margin-top:18px">«Герой наш трухнул, однако ж, порядком.» <span class="mrs" style="font-size:20px;font-style:normal">гл. V</span></div>
+</div>
+<div class="abs col red" style="left:984px;top:400px;width:840px;height:400px">
+  <div class="lbl rq">голос 2</div><div class="pf rq" style="font-size:56px;margin-top:10px">Автор-лирик</div>
+  <div class="cg" style="font-size:36px;line-height:1.18;margin-top:16px">Останавливает сюжет и говорит от себя: о юности, о писателе, о Руси.</div>
+  <div class="cgi" style="font-size:36px;line-height:1.15;margin-top:18px">«Боже! как ты хороша подчас, далекая, далекая дорога!» <span class="mrs" style="font-size:20px;font-style:normal">гл. XI</span></div>
+</div>
+<div class="abs inset" style="left:96px;top:830px;width:1728px;padding:20px 34px">
+  <div class="cg" style="font-size:32px;line-height:1.2">Варвара Бабицкая («Полка») объясняет так: роман держится на интриге, а Гоголю нужна была широкая картина всей России. Для этого и понадобилась «поэма».</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Почему «поэма». Замысел</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:700px;font-size:84px">Три тома</div>
+<div class="abs cgi" style="left:800px;top:122px;width:1024px;font-size:38px;line-height:1.15">«две большие части впереди – это не безделица.» <span class="mrs" style="font-size:20px;font-style:normal">гл. XI, автор о себе и герое</span></div>
+<div class="abs card" style="left:96px;top:270px;width:556px;height:440px">
+  <div class="n">I</div><div class="pf" style="font-size:44px;margin-top:12px">Том первый</div>
+  <div class="cg" style="font-size:36px;line-height:1.18;margin-top:14px">Напечатан в 1842 году. Его ты и прочитал: от приезда Чичикова в город NN до птицы-тройки.</div>
+</div>
+<div class="abs card red" style="left:682px;top:270px;width:556px;height:440px">
+  <div class="n">II</div><div class="pf rq" style="font-size:44px;margin-top:12px">Том второй</div>
+  <div class="cg" style="font-size:34px;line-height:1.15;margin-top:12px">Гоголь писал его много лет – и сжёг.</div>
+  <img style="display:block;width:556px;height:200px;margin-top:16px" src="b9794c7c6.jpg" alt="Репин. Самосожжение Гоголя">
+  <div class="mrs" style="font-size:20px;margin-top:6px">И.&nbsp;Е.&nbsp;Репин. Самосожжение Гоголя, 1909. Викисклад</div>
+</div>
+<div class="abs card" style="left:1268px;top:270px;width:556px;height:440px">
+  <div class="n">III</div><div class="pf" style="font-size:44px;margin-top:12px">Том третий</div>
+  <div class="cg" style="font-size:36px;line-height:1.18;margin-top:14px">Не написан. Мы знаем о нём только из замысла.</div>
+</div>
+<img class="abs mult" style="left:96px;top:740px;width:170px;height:250px" src="babf0c884.jpg" alt="Портрет Данте">
+<div class="abs cg" style="left:300px;top:744px;width:1524px;font-size:36px;line-height:1.2">Три части – как в «Божественной комедии» Данте: Ад, Чистилище, Рай. «Полка» замечает, что закончен оказался только «Ад». Подумай: почему том о мёртвых душах похож на ад?</div>
+<div class="abs mrs" style="left:300px;top:960px;width:900px;font-size:20px;line-height:1.3;">По С.&nbsp;Боттичелли. Портрет Данте, около 1495. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs pf" style="left:90px;top:64px;font-size:300px;color:var(--red)">02</div>
+<div class="abs pf" style="left:96px;top:370px;font-size:112px;width:900px">Автор говорит сам</div>
+<div class="abs cg" style="left:100px;top:640px;width:820px;font-size:42px;line-height:1.22">Сюжет вдруг останавливается, и Гоголь говорит от себя. Такие места называют лирическими отступлениями.</div>
+<div class="abs" style="left:100px;top:880px;width:820px;height:3px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:100px;top:904px;width:820px;font-size:38px;line-height:1.2">Сегодня главный герой – не Чичиков, а автор.</div>
+<div class="abs frame" style="left:1000px;top:110px;width:824px;height:560px"><img style="width:100%;height:100%" src="b9a503b25.jpg" alt="Левицкий. Гоголь среди русских художников в Риме"></div>
+<div class="abs mrs" style="left:1000px;top:690px;width:824px;font-size:20px;line-height:1.3;">С.&nbsp;Л.&nbsp;Левицкий. Н.&nbsp;В.&nbsp;Гоголь среди русских художников в&nbsp;Риме, 1845. Викисклад</div>
+<div class="abs cgi" style="left:1000px;top:780px;width:824px;font-size:36px;line-height:1.2">Первый том Гоголь писал за границей. Отсюда, издалека, он и смотрит на Русь.</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Лирические отступления</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1200px;font-size:84px">Где автор говорит сам</div>
+<div class="abs cg" style="left:1200px;top:124px;width:624px;font-size:32px;line-height:1.16">Красные – главы с семью отступлениями нашего занятия. Цифры – их номера.</div>
+<div class="abs" style="left:96px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">I</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:254px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">II</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:412px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">III</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:570px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">IV</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:728px;top:260px;width:150px;height:150px;border-top:8px solid var(--red);background:var(--red);color:var(--paper);padding:14px 12px"><div class="pf" style="font-size:46px">V</div><div class="mrs" style="font-size:22px;margin-top:14px">1</div></div><div class="abs" style="left:886px;top:260px;width:150px;height:150px;border-top:8px solid var(--red);background:var(--red);color:var(--paper);padding:14px 12px"><div class="pf" style="font-size:46px">VI</div><div class="mrs" style="font-size:22px;margin-top:14px">2 3</div></div><div class="abs" style="left:1044px;top:260px;width:150px;height:150px;border-top:8px solid var(--red);background:var(--red);color:var(--paper);padding:14px 12px"><div class="pf" style="font-size:46px">VII</div><div class="mrs" style="font-size:22px;margin-top:14px">4</div></div><div class="abs" style="left:1202px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">VIII</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:1360px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">IX</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:1518px;top:260px;width:150px;height:150px;border-top:8px solid var(--ink);background:rgba(42,32,23,.06);color:var(--ink);padding:14px 12px"><div class="pf" style="font-size:46px">X</div><div class="mrs" style="font-size:22px;margin-top:14px"></div></div><div class="abs" style="left:1676px;top:260px;width:150px;height:150px;border-top:8px solid var(--red);background:var(--red);color:var(--paper);padding:14px 12px"><div class="pf" style="font-size:46px">XI</div><div class="mrs" style="font-size:22px;margin-top:14px">5 6 7</div></div><div class="abs card red" style="left:96px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">1</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">русское слово</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. V</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Выражается сильно российский народ!»</div></div><div class="abs card red" style="left:346px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">2</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">юность</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. VI</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Прежде, давно, в лета моей юности»</div></div><div class="abs card red" style="left:596px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">3</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">Плюшкин и старость</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. VI</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Забирайте же с собою в путь»</div></div><div class="abs card red" style="left:846px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">4</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">два писателя</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. VII</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Счастлив писатель»</div></div><div class="abs card red" style="left:1096px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">5</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">Русь</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. XI</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Русь! Русь! вижу тебя»</div></div><div class="abs card red" style="left:1346px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">6</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">дорога</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. XI</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Какое странное, и манящее, и несущее, и чудесное в слове: дорога!»</div></div><div class="abs card red" style="left:1596px;top:450px;width:232px;height:340px"><div class="n" style="font-size:48px">7</div><div class="pf" style="font-size:30px;line-height:1.05;margin-top:10px">птица-тройка</div><div class="mr" style="font-size:20px;margin-top:8px;color:var(--red)">гл. XI</div><div class="cgi" style="font-size:30px;line-height:1.1;margin-top:10px">«Эх, тройка! птица тройка»</div></div>
+<div class="abs inset" style="left:96px;top:830px;width:1728px;padding:20px 34px">
+  <div class="lbl">лирическое отступление</div>
+  <div class="cg" style="font-size:34px;line-height:1.18;margin-top:8px">Место, где сюжет останавливается, а автор говорит сам: о себе, о Руси, о читателе. Голос поднимается всё выше: от одного слова – до целой Руси.</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:1300px;top:70px;width:524px;height:620px" src="b6243d8aa.jpg" alt="Агин. Плюшкин">
+<div class="abs mrs" style="left:1300px;top:704px;width:524px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Агин. Плюшкин, 1846–1847. Викисклад</div>
+<div class="abs mr" style="left:96px;top:96px;font-size:24px;color:var(--red)">Глава V. Отступление 1</div>
+<div class="abs pfi" style="left:84px;top:146px;font-size:150px">Метко!</div>
+<div class="abs cg" style="left:96px;top:340px;width:1140px;font-size:38px;line-height:1.2">Мужик назвал Плюшкина одним словом: «А, заплатанной, заплатанной!» Было и второе слово, но его автор, по собственным словам, «пропустим».</div>
+<div class="abs lbl" style="left:96px;top:520px;color:var(--red)">разбор строки</div>
+<div class="abs cgi" style="left:96px;top:560px;width:1140px;font-size:44px;line-height:1.12">«Произнесенное метко, все равно что писанное, не вырубливается топором.»</div>
+<div class="abs card" style="left:96px;top:700px;width:360px;height:150px"><div class="pf" style="font-size:34px">сказано метко</div><div class="mrs" style="font-size:22px;margin-top:8px">одно слово – и человек весь виден</div></div>
+<div class="abs pf rq" style="left:466px;top:716px;font-size:60px">=</div>
+<div class="abs card" style="left:520px;top:700px;width:360px;height:150px"><div class="pf" style="font-size:34px">как написано</div><div class="mrs" style="font-size:22px;margin-top:8px">держится, как запись в документе</div></div>
+<svg class="abs" style="left:888px;top:750px" width="62" height="40" viewBox="0 0 62 40"><line x1="0" y1="20" x2="46" y2="20" stroke="#9e2b1e" stroke-width="5"/><polygon points="62,20 40,6 40,34" fill="#9e2b1e"/></svg>
+<div class="abs card red" style="left:960px;top:700px;width:300px;height:150px"><div class="pf rq" style="font-size:34px">не вырубишь</div><div class="mrs" style="font-size:22px;margin-top:8px">не избавишься никогда</div></div>
+<div class="abs cg" style="left:96px;top:890px;width:1728px;font-size:34px;line-height:1.18">Сравни с пословицей «Что написано пером, того не вырубишь топором». А в конце главы автор говорит, что нет слова, «которое было бы так замашисто, бойко так вырвалось бы из-под самого сердца», как метко сказанное русское.</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава VI. Отступление 2</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;font-size:150px">Тогда</div>
+<div class="abs pf rq" style="left:984px;top:120px;font-size:150px">Теперь</div>
+<div class="abs" style="left:960px;top:130px;width:2px;height:640px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:96px;top:310px;width:820px;font-size:42px;line-height:1.14">«мне было весело подъезжать в первый раз к незнакомому месту»</div>
+<div class="abs cgi" style="left:96px;top:470px;width:820px;font-size:42px;line-height:1.14">«ничто не ускользало от свежего тонкого вниманья»</div>
+<div class="abs cg" style="left:96px;top:620px;width:820px;font-size:34px;line-height:1.18">Мальчик в телеге гадает, кто живёт в каждом доме и о чём там говорят за ужином.</div>
+<div class="abs cgi" style="left:984px;top:310px;width:840px;font-size:42px;line-height:1.14">«Теперь равнодушно подъезжаю ко всякой незнакомой деревне»</div>
+<div class="abs cgi" style="left:984px;top:470px;width:840px;font-size:42px;line-height:1.14">«моему охлажденному взору неприютно, мне не смешно»</div>
+<div class="abs cg" style="left:984px;top:620px;width:840px;font-size:34px;line-height:1.18">Взрослый проезжает мимо и молчит. То, что раньше смешило, «скользит теперь мимо».</div>
+<div class="abs redbox" style="left:96px;top:800px;width:1728px;padding:30px 40px">
+  <div class="pfi" style="font-size:64px;line-height:1">«О моя юность! о моя свежесть!»</div>
+  <div class="mr" style="font-size:20px;margin-top:16px">Начало главы VI. Сразу после этого Чичиков въезжает в деревню Плюшкина</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:96px;top:96px;width:620px;height:800px" src="b627a3a30.jpg" alt="Боклевский. Плюшкин">
+<div class="abs mrs" style="left:96px;top:912px;width:620px;font-size:20px;line-height:1.3;">П.&nbsp;М.&nbsp;Боклевский. Плюшкин. Викисклад</div>
+<div class="abs mr" style="left:790px;top:96px;font-size:24px;color:var(--red)">Глава VI. Отступление 3</div>
+<div class="abs pf" style="left:786px;top:140px;font-size:96px">Было – стало</div>
+<div class="abs cgi" style="left:790px;top:256px;width:1034px;font-size:38px;line-height:1.14">«А ведь было время, когда он только был бережливым хозяином!»</div>
+<div class="abs" style="left:790px;top:370px;width:1034px;display:grid;grid-template-columns:70px 1fr;column-gap:20px;row-gap:20px"><div class="pf rq" style="font-size:56px;line-height:.9">1</div><div><div class="pf" style="font-size:34px">умерла жена</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:4px">«Плюшкин стал беспокойнее и, как все вдовцы, подозрительнее и скупее.»</div></div><div class="pf rq" style="font-size:56px;line-height:.9">2</div><div><div class="pf" style="font-size:34px">старшая дочь убежала с офицером</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:4px">«Отец послал ей на дорогу проклятие»</div></div><div class="pf rq" style="font-size:56px;line-height:.9">3</div><div><div class="pf" style="font-size:34px">младшая дочь умерла</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:4px">«старик очутился один сторожем, хранителем и владетелем своих богатств»</div></div><div class="pf rq" style="font-size:56px;line-height:.9">4</div><div><div class="pf" style="font-size:34px">сын ушёл в полк и проигрался в карты</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:4px">«он послал ему от души свое отцовское проклятие»</div></div></div>
+<div class="abs redbox" style="left:790px;top:900px;width:1034px;padding:22px 30px"><div class="cgi" style="font-size:36px;line-height:1.12">Итог: «и сам он обратился наконец в какую-то прореху на человечестве»</div></div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:1000px;height:888px;padding:60px 64px">
+  <div class="mr" style="font-size:24px">Автор – тебе</div>
+  <div class="pfi" style="font-size:66px;margin-top:28px;line-height:1.04">«забирайте с собою все человеческие движения, не оставляйте их на дороге, не подымете потом!»</div>
+  <div class="cg" style="font-size:40px;line-height:1.2;margin-top:36px">Что такое «человеческие движения»? Назови два своими словами.</div>
+  <div class="cgi" style="font-size:40px;line-height:1.2;margin-top:24px">Почему автор говорит это молодым, а не старикам?</div>
+</div>
+<div class="abs" style="left:1170px;top:110px;width:654px">
+  <div class="lbl rq">что растерял Плюшкин</div>
+  <table class="mag" style="margin-top:20px"><tr><th>было</th><th>стало</th></tr><tr><td class="cgi" style="font-size:32px;line-height:1.1;width:50%">«был женат и семьянин»</td><td class="cg" style="font-size:32px;line-height:1.1">один в пустом доме</td></tr><tr><td class="cgi" style="font-size:32px;line-height:1.1;width:50%">«сосед заезжал к нему пообедать»</td><td class="cg" style="font-size:32px;line-height:1.1">покупщики назвали его: «бес, а не человек»</td></tr><tr><td class="cgi" style="font-size:32px;line-height:1.1;width:50%">«в глазах был виден ум»</td><td class="cg" style="font-size:32px;line-height:1.1">помнит только «перышко или сургучик»</td></tr></table>
+</div>
+<div class="abs cgi" style="left:1170px;top:820px;width:654px;font-size:34px;line-height:1.18">Подсказка в таблице: всё, что было и пропало, – это и есть «движения».</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава VII. Отступление 4</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Два писателя</div>
+<div class="abs cg" style="left:1000px;top:124px;width:824px;font-size:32px;line-height:1.16">Начало главы VII ты читал дома. Заполни пустые клетки в листе, слово или цитата.</div>
+<div class="abs" style="left:96px;top:260px;width:1728px"><table class="mag"><tr><th></th><th>счастливый писатель</th><th class="rq">другой писатель</th></tr><tr><td class="lbl" style="font-size:20px;width:250px;padding-top:22px">о ком пишет</td><td class="cgi" style="font-size:36px;line-height:1.12;height:150px">«к характерам, являющим высокое достоинство человека»</td><td class="cgi" style="font-size:36px;line-height:1.12">«всю страшную, потрясающую тину мелочей, опутавших нашу жизнь»</td></tr><tr><td class="lbl" style="font-size:20px;width:250px;padding-top:22px">как встречают</td><td class="cgi" style="font-size:36px;line-height:1.12;height:150px"><span class=pf style=font-size:44px;color:var(--red)>?</span></td><td class="cgi" style="font-size:36px;line-height:1.12"><span class=pf style=font-size:44px;color:var(--red)>?</span></td></tr><tr><td class="lbl" style="font-size:20px;width:250px;padding-top:22px">чем кончается</td><td class="cgi" style="font-size:36px;line-height:1.12;height:150px"><span class=pf style=font-size:44px;color:var(--red)>?</span></td><td class="cgi" style="font-size:36px;line-height:1.12"><span class=pf style=font-size:44px;color:var(--red)>?</span></td></tr></table></div>
+<div class="abs redbox" style="left:96px;top:860px;width:1728px;padding:24px 34px"><div class="cg" style="font-size:36px;line-height:1.15">Какой из двух – Гоголь? Найди строку, где автор прямо говорит о себе «мне».</div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава VII. Смех и слёзы</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:96px;top:120px;width:1180px;font-size:42px;line-height:1.14">«И долго еще определено мне чудной властью идти об руку с моими странными героями, озирать всю громадно несущуюся жизнь, озирать ее сквозь видный миру смех и незримые, неведомые ему слезы!»</div>
+<div class="abs pf" style="left:96px;top:390px;font-size:120px">смех</div>
+<div class="abs cg" style="left:520px;top:400px;width:760px;font-size:36px;line-height:1.16">«видный миру»: Ноздрев, Коробочка, бричка, Петрушка. Это видит каждый читатель.</div>
+<div class="abs" style="left:96px;top:580px;width:1180px;height:4px;background:var(--ink)"></div>
+<div class="abs mr" style="left:96px;top:596px;font-size:20px">граница: что видно и что спрятано</div>
+<div class="abs pf rq" style="left:96px;top:650px;font-size:120px">слёзы</div>
+<div class="abs cg" style="left:520px;top:664px;width:760px;font-size:36px;line-height:1.16">«незримые, неведомые ему»: Плюшкин, учитель Чичикова, бедная Русь. Это чувствует автор.</div>
+<div class="abs redbox" style="left:96px;top:860px;width:1180px;padding:24px 34px"><div class="cgi" style="font-size:36px;line-height:1.15">Где в поэме тебе было смешно, а потом грустно?</div></div>
+<div class="abs frame" style="left:1370px;top:120px;width:454px;height:640px"><img style="width:100%;height:100%" src="bec6d8c9d.jpg" alt="Моллер. Портрет Гоголя"></div>
+<div class="abs mrs" style="left:1370px;top:776px;width:454px;font-size:20px;line-height:1.3;">Ф.&nbsp;А.&nbsp;Моллер. Портрет Н.&nbsp;В.&nbsp;Гоголя, 1841. Викисклад</div>
+<div class="abs cg" style="left:1370px;top:870px;width:454px;font-size:30px;line-height:1.16">Портрет написан за год до выхода первого тома.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs" style="left:0;top:0;width:1920px;height:1080px" src="b6e50105a.jpg" alt="Щедрин. Новый Рим">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:900px;font-size:20px;line-height:1.3">С.&nbsp;Ф.&nbsp;Щедрин. Новый Рим. Замок Святого Ангела, 1823–1825. Викисклад</div>
+<div class="abs inset" style="left:96px;top:80px;width:960px;padding:44px 50px">
+  <div class="mr" style="font-size:24px;color:var(--red)">Глава XI. Отступление 5</div>
+  <div class="pf" style="font-size:84px;margin-top:18px;line-height:.95">Из прекрасного далека</div>
+  <div class="cgi" style="font-size:44px;line-height:1.14;margin-top:30px">«Русь! Русь! вижу тебя, из моего чудного, прекрасного далека тебя вижу»</div>
+  <div class="cg" style="font-size:36px;line-height:1.2;margin-top:28px">Автор смотрит на Русь издалека, из чужой красивой страны, – и сравнивает.</div>
+  <div class="cgi rq" style="font-size:36px;line-height:1.2;margin-top:24px">Это отступление ты читал дома. Какая фраза запомнилась?</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Русь</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Там и здесь</div>
+<div class="abs col" style="left:96px;top:250px;width:840px;height:330px">
+  <div class="lbl">там, в чужих краях</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:16px">«дерзкие дива природы, венчанные дерзкими дивами искусства»</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:16px">«города с многооконными высокими дворцами, вросшими в утесы»</div>
+</div>
+<div class="abs col red" style="left:984px;top:250px;width:840px;height:330px">
+  <div class="lbl rq">здесь, на Руси</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:16px">«бедно, разбросанно и неприютно в тебе»</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:16px">«как точки, как значки, неприметно торчат среди равнин невысокие твои города»</div>
+</div>
+<div class="abs redbox" style="left:96px;top:620px;width:840px;height:364px;padding:36px 40px">
+  <div class="mr" style="font-size:20px">и всё же</div>
+  <div class="pfi" style="font-size:52px;line-height:1.05;margin-top:16px">«Но какая же непостижимая, тайная сила влечет к тебе?»</div>
+</div>
+<img class="abs" style="left:984px;top:620px;width:840px;height:364px" src="bfddae54d.jpg" alt="Васильев. Оттепель">
+<div class="abs mrs" style="left:984px;top:996px;width:840px;font-size:20px;line-height:1.3;">Ф.&nbsp;А.&nbsp;Васильев. Оттепель, 1871. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Обрыв</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Голос поднимается – и…</div>
+<svg class="abs" style="left:96px;top:0" width="1728" height="1080" viewBox="96 0 1728 1080"><line x1="120" y1="940" x2="1800" y2="940" stroke="#2a2017" stroke-width="2" opacity=".35"/><polyline points="150,640 560,520 980,400 1400,280 1700,880" fill="none" stroke="#2a2017" stroke-width="5"/><circle cx="150" cy="640" r="16" fill="#2a2017"/><circle cx="560" cy="520" r="16" fill="#2a2017"/><circle cx="980" cy="400" r="16" fill="#2a2017"/><circle cx="1400" cy="280" r="16" fill="#2a2017"/><circle cx="1700" cy="880" r="16" fill="#9e2b1e"/></svg><div class="abs cgi" style="left:150px;top:680px;width:400px;font-size:34px;line-height:1.1">«Русь! Русь! вижу тебя»</div><div class="abs cgi" style="left:430px;top:560px;width:380px;font-size:34px;line-height:1.1">«Русь! чего же ты хочешь от меня?»</div><div class="abs cgi" style="left:850px;top:440px;width:380px;font-size:34px;line-height:1.1">«Здесь ли не быть богатырю»</div><div class="abs cgi" style="left:1170px;top:140px;width:470px;font-size:34px;line-height:1.1">«какая сверкающая, чудная, незнакомая земле даль! Русь!..»</div><div class="abs cgi rq" style="left:1300px;top:900px;width:380px;font-size:34px;line-height:1.1">«Держи, держи, дурак!»</div>
+<div class="abs cg" style="left:96px;top:960px;width:1150px;font-size:32px;line-height:1.16">Сразу после «Русь!..» – крик Чичикова на Селифана.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:1000px;height:888px;padding:60px 64px">
+  <div class="mr" style="font-size:24px">Вопрос</div>
+  <div class="pfi" style="font-size:92px;margin-top:30px;line-height:1">Зачем «дурак»?</div>
+  <div class="cg" style="font-size:40px;line-height:1.2;margin-top:34px">Автор на самой высокой ноте – и тут бричка чуть не налетела на тройку фельдъегеря, казённого курьера:</div>
+  <div class="cgi" style="font-size:44px;line-height:1.12;margin-top:22px">«Вот я тебя палашом!»</div>
+  <div class="cgi" style="font-size:40px;line-height:1.2;margin-top:30px">Зачем Гоголь обрывает «Русь!..» таким криком? Что бы изменилось, если бы обрыва не было?</div>
+</div>
+<img class="abs" style="left:1170px;top:150px;width:654px;height:504px" src="b66f3d977.jpg" alt="Орловский. Курьер на тройке">
+<div class="abs mrs" style="left:1170px;top:670px;width:654px;font-size:20px;line-height:1.3;">А.&nbsp;О.&nbsp;Орловский. Курьер на тройке. Викисклад</div>
+<div class="abs cg" style="left:1170px;top:760px;width:654px;font-size:34px;line-height:1.18">«И, как призрак, исчезнула с громом и пылью тройка.» Первая тройка последней главы – чужая.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs" style="left:0;top:0;width:900px;height:1080px" src="b3224b0a5.jpg" alt="Левитан. Владимирка">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:900px;font-size:20px;line-height:1.3">И.&nbsp;И.&nbsp;Левитан. Владимирка, 1892. Написана через полвека после поэмы. Викисклад</div>
+<div class="abs mr" style="left:990px;top:96px;font-size:24px;color:var(--red)">Глава XI. Отступление 6</div>
+<div class="abs pfi" style="left:976px;top:146px;font-size:150px">Дорога</div>
+<div class="abs cgi" style="left:990px;top:340px;width:834px;font-size:42px;line-height:1.14">«Какое странное, и манящее, и несущее, и чудесное в слове: дорога!»</div>
+<div class="abs cg" style="left:990px;top:520px;width:834px;font-size:36px;line-height:1.2">Дальше в отступлении – ночь и утро в пути: путник засыпает в телеге, просыпается, снова засыпает.</div>
+<div class="abs redbox" style="left:990px;top:730px;width:834px;padding:30px 36px">
+  <div class="mr" style="font-size:20px">это твоя домашняя</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:12px">Фрагмент целиком – в листе домашней работы. Прочитай и реши сам, чем стала дорога для автора.</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs pf" style="left:90px;top:64px;font-size:300px;color:var(--red)">03</div>
+<div class="abs pf" style="left:96px;top:370px;font-size:112px;width:900px">Птица-тройка</div>
+<div class="abs cg" style="left:100px;top:530px;width:860px;font-size:44px;line-height:1.22">Последняя страница первого тома. Чичиков уезжает из города, а говорить начинает автор.</div>
+<div class="abs" style="left:100px;top:780px;width:860px;height:3px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:100px;top:806px;width:860px;font-size:40px;line-height:1.2">Ты читал её дома. Начнём с твоего третьего задания.</div>
+<div class="abs frame" style="left:1040px;top:110px;width:784px;height:640px"><img style="width:100%;height:100%" src="b3bcc3c22.jpg" alt="Сверчков. Тройка"></div>
+<div class="abs mrs" style="left:1040px;top:770px;width:784px;font-size:20px;line-height:1.3;">Н.&nbsp;Е.&nbsp;Сверчков. Тройка. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Домашняя. Задание 3</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:800px;font-size:84px">Две тройки</div>
+<div class="abs cg" style="left:900px;top:124px;width:924px;font-size:32px;line-height:1.16">Ты выписал фразу, где автор переходит от брички к Руси. Сверь.</div>
+<div class="abs col" style="left:96px;top:250px;width:840px;height:300px">
+  <div class="lbl">тройка Чичикова</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:14px">«Лошадки расшевелились и понесли, как пух, легонькую бричку.»</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:14px">«Селифан только помахивал да покрикивал»</div>
+</div>
+<div class="abs col red" style="left:984px;top:250px;width:840px;height:300px">
+  <div class="lbl rq">Русь-тройка</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:14px">«и мчится вся вдохновенная Богом!..»</div>
+  <div class="cgi" style="font-size:38px;line-height:1.14;margin-top:14px">«постораниваются и дают ей дорогу другие народы и государства»</div>
+</div>
+<div class="abs redbox" style="left:96px;top:590px;width:1728px;padding:30px 40px">
+  <div class="mr" style="font-size:20px">фраза-мост</div>
+  <div class="pfi" style="font-size:58px;line-height:1.05;margin-top:12px">«Не так ли и ты, Русь, что бойкая необгонимая тройка несешься?»</div>
+</div>
+<div class="abs cgi rq" style="left:96px;top:870px;width:1728px;font-size:40px;line-height:1.16">Чем две тройки отличаются? И что у них всё-таки общего?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Финал</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Как растёт картина</div>
+<div class="abs cg" style="left:96px;top:236px;width:1300px;font-size:32px;line-height:1.16">Два последних абзаца – пять ступеней. С каждой картина больше: от брички до всей страны.</div>
+<div class="abs card" style="left:96px;top:700px;width:330px;height:300px;background:rgba(42,32,23,0.03);padding:14px 18px 0"><div class="n" style="font-size:48px">1</div><div class="pf" style="font-size:34px;margin-top:8px">бричка</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:10px">«понесли, как пух, легонькую бричку»</div></div><div class="abs card" style="left:446px;top:610px;width:330px;height:390px;background:rgba(42,32,23,0.055);padding:14px 18px 0"><div class="n" style="font-size:48px">2</div><div class="pf" style="font-size:34px;margin-top:8px">быстрая езда</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:10px">«И какой же русский не любит быстрой езды?»</div></div><div class="abs card" style="left:796px;top:520px;width:330px;height:480px;background:rgba(42,32,23,0.08);padding:14px 18px 0"><div class="n" style="font-size:48px">3</div><div class="pf" style="font-size:34px;margin-top:8px">всё летит</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:10px">«и сам летишь, и все летит»</div></div><div class="abs card" style="left:1146px;top:430px;width:330px;height:570px;background:rgba(42,32,23,0.10500000000000001);padding:14px 18px 0"><div class="n" style="font-size:48px">4</div><div class="pf" style="font-size:34px;margin-top:8px">птица-тройка</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:10px">«Эх, тройка! птица тройка, кто тебя выдумал?»</div></div><div class="abs card red" style="left:1496px;top:340px;width:330px;height:660px;background:rgba(42,32,23,0.13);padding:14px 18px 0"><div class="n" style="font-size:48px">5</div><div class="pf rq" style="font-size:34px;margin-top:8px">Русь</div><div class="cgi" style="font-size:32px;line-height:1.1;margin-top:10px">«Русь, куда ж несешься ты? дай ответ.»</div></div>
+<div class="abs pfi rq" style="left:1180px;top:150px;width:644px;font-size:60px;text-align:right">«Не дает ответа.»</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Последний абзац</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:700px;font-size:84px">Всё летит</div>
+<div class="abs cg" style="left:800px;top:124px;width:1024px;font-size:32px;line-height:1.16">Слова движения выделены красным: 8 на один абзац. Прочитай вслух – и не сбавляй темп.</div>
+<div class="abs cg" style="left:96px;top:250px;width:1728px;font-size:41px;line-height:1.28;text-align:justify">«Не так ли и ты, Русь, что бойкая необгонимая тройка <span class="vv">несешься</span>? Дымом дымится под тобою дорога, гремят мосты, все <span class="vv">отстает</span> и <span class="vv">остается позади</span>. Остановился пораженный Божьим чудом созерцатель: не молния ли это, сброшенная с неба? что значит это наводящее ужас движение? и что за неведомая сила заключена в сих неведомых светом конях? Эх, кони, кони, что за кони! Вихри ли сидят в ваших гривах? Чуткое ли ухо горит во всякой вашей жилке? Заслышали с вышины знакомую песню, дружно и разом напрягли медные груди и, почти не тронув копытами земли, превратились в одни вытянутые линии, <span class="vv">летящие</span> по воздуху, и <span class="vv">мчится</span> вся вдохновенная Богом!.. Русь, куда ж <span class="vv">несешься</span> ты? дай ответ. Не дает ответа. Чудным звоном заливается колокольчик; гремит и становится ветром разорванный в куски воздух; <span class="vv">летит</span> мимо все, что ни есть на земле, и, косясь, <span class="vv">постораниваются</span> и дают ей дорогу другие народы и государства.»</div>
+<div class="abs redbox" style="left:96px;top:860px;width:1728px;padding:24px 34px"><div class="cg" style="font-size:36px;line-height:1.15">Что даёт такое повторение? Где в абзаце ты сам будто несёшься вместе с тройкой?</div></div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:96px;top:96px;width:700px;height:850px" src="bfe873ef6.jpg" alt="Боклевский. Чичиков">
+<div class="abs mrs" style="left:96px;top:960px;width:700px;font-size:20px;line-height:1.3;">П.&nbsp;М.&nbsp;Боклевский. Чичиков. Викисклад</div>
+<div class="abs redbox" style="left:880px;top:96px;width:944px;height:888px;padding:60px 64px">
+  <div class="mr" style="font-size:24px">Вопрос</div>
+  <div class="pfi" style="font-size:92px;margin-top:30px;line-height:1">А кто в тройке?</div>
+  <div class="cg" style="font-size:40px;line-height:1.2;margin-top:34px">Вспомни, с чего начался полёт: в бричке сидят Чичиков, Селифан и Петрушка. «Чичиков только улыбался, слегка подлетывая на своей кожаной подушке, ибо любил быструю езду.»</div>
+  <div class="cgi" style="font-size:40px;line-height:1.2;margin-top:28px">Русь несётся – а в ней едет Чичиков. Что из этого следует? Почему Русь «Не дает ответа»?</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Итог поэмы</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1000px;font-size:84px">Мёртвые и живые</div>
+<div class="abs cg" style="left:1100px;top:124px;width:724px;font-size:32px;line-height:1.16">Три занятия – один вопрос: кто в поэме по-настоящему мёртв?</div>
+<div class="abs" style="left:96px;top:250px;width:1728px"><table class="mag"><tr><th>мёртвое</th><th class="rq">живое</th></tr><tr><td class="cgi" style="font-size:40px;line-height:1.12;width:50%;padding-top:24px;padding-bottom:24px">«и сам он обратился наконец в какую-то прореху на человечестве» <span class="mrs" style="font-size:20px;font-style:normal">Плюшкин, гл. VI</span></td><td class="cg" style="font-size:40px;line-height:1.12;padding-top:24px;padding-bottom:24px">мужик и его слово: «А, заплатанной, заплатанной!» <span class="mrs" style="font-size:20px">гл. V</span></td></tr><tr><td class="cgi" style="font-size:40px;line-height:1.12;width:50%;padding-top:24px;padding-bottom:24px">«Приобретение – вина всего» <span class="mrs" style="font-size:20px;font-style:normal">Чичиков, гл. XI</span></td><td class="cg" style="font-size:40px;line-height:1.12;padding-top:24px;padding-bottom:24px">автор и его память: «О моя юность! о моя свежесть!» <span class="mrs" style="font-size:20px">гл. VI</span></td></tr><tr><td class="cgi" style="font-size:40px;line-height:1.12;width:50%;padding-top:24px;padding-bottom:24px">крестьяне, которых покупает Чичиков: умерли, а по бумагам ещё живы</td><td class="cg" style="font-size:40px;line-height:1.12;padding-top:24px;padding-bottom:24px">«казалось, как будто мужики еще вчера были живы» <span class="mrs" style="font-size:20px">гл. VII</span></td></tr></table></div>
+<div class="abs redbox" style="left:96px;top:870px;width:1728px;padding:24px 34px"><div class="cg" style="font-size:36px;line-height:1.15">Так кто же «мёртвые души» – умершие крестьяне или живые помещики? Ответь и добавь в таблицу свою строку.</div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Итог. Почему «поэма»</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:800px;font-size:84px">Пять ответов</div>
+<div class="abs cg" style="left:1000px;top:124px;width:824px;font-size:32px;line-height:1.16">Вернись к своей догадке со слайда 5. Что из этого ты угадал?</div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><line x1="960" y1="600" x2="780" y2="330" stroke="#2a2017" stroke-width="2" stroke-dasharray="8 8"/><line x1="960" y1="600" x2="1360" y2="330" stroke="#2a2017" stroke-width="2" stroke-dasharray="8 8"/><line x1="960" y1="600" x2="1480" y2="620" stroke="#2a2017" stroke-width="2" stroke-dasharray="8 8"/><line x1="960" y1="600" x2="940" y2="850" stroke="#2a2017" stroke-width="2" stroke-dasharray="8 8"/><line x1="960" y1="600" x2="300" y2="620" stroke="#2a2017" stroke-width="2" stroke-dasharray="8 8"/><circle cx="960" cy="600" r="170" fill="#9e2b1e"/></svg><div class="abs pf" style="left:790px;top:560px;width:340px;text-align:center;font-size:62px;color:var(--paper)">поэма</div><div class="abs inset" style="left:600px;top:270px;width:400px;padding:16px 22px"><div class="pf" style="font-size:36px">голос автора</div><div class="cg" style="font-size:30px;margin-top:6px">семь отступлений</div></div><div class="abs inset" style="left:1180px;top:270px;width:400px;padding:16px 22px"><div class="pf" style="font-size:36px">вся Русь</div><div class="cg" style="font-size:30px;margin-top:6px">а не один герой</div></div><div class="abs inset" style="left:1300px;top:560px;width:400px;padding:16px 22px"><div class="pf" style="font-size:36px">три тома</div><div class="cg" style="font-size:30px;margin-top:6px">замысел, как у Данте</div></div><div class="abs inset" style="left:760px;top:790px;width:400px;padding:16px 22px"><div class="pf" style="font-size:36px">смех и слёзы</div><div class="cg" style="font-size:30px;margin-top:6px">высокое рядом со смешным</div></div><div class="abs inset" style="left:120px;top:560px;width:400px;padding:16px 22px"><div class="pf" style="font-size:36px">финал-вопрос</div><div class="cg" style="font-size:30px;margin-top:6px">«Не дает ответа»</div></div>
+<div class="abs cgi rq" style="left:1300px;top:900px;width:524px;font-size:34px;line-height:1.15">Выбери два довода для короткого ответа.</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Итог. Короткий ответ</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1000px;font-size:84px">Почему «поэма»?</div>
+<div class="abs" style="left:96px;top:250px;width:1000px;height:160px;border-top:6px solid var(--red);padding-top:14px;display:grid;grid-template-columns:110px 1fr;column-gap:20px"><div class="pf rq" style="font-size:96px;line-height:.85">1</div><div><div class="pf" style="font-size:42px">утверждение</div><div class="cgi" style="font-size:36px;margin-top:10px">«Мёртвые души» – поэма, потому что…</div></div></div><div class="abs" style="left:96px;top:430px;width:1000px;height:160px;border-top:3px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:110px 1fr;column-gap:20px"><div class="pf rq" style="font-size:96px;line-height:.85">2</div><div><div class="pf" style="font-size:42px">довод</div><div class="cgi" style="font-size:36px;margin-top:10px">Дело в том, что…</div></div></div><div class="abs" style="left:96px;top:610px;width:1000px;height:160px;border-top:3px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:110px 1fr;column-gap:20px"><div class="pf rq" style="font-size:96px;line-height:.85">3</div><div><div class="pf" style="font-size:42px">пример 1</div><div class="cgi" style="font-size:36px;margin-top:10px">Например, в главе … автор…</div></div></div><div class="abs" style="left:96px;top:790px;width:1000px;height:160px;border-top:3px solid var(--ink);padding-top:14px;display:grid;grid-template-columns:110px 1fr;column-gap:20px"><div class="pf rq" style="font-size:96px;line-height:.85">4</div><div><div class="pf" style="font-size:42px">пример 2</div><div class="cgi" style="font-size:36px;margin-top:10px">А в главе XI…</div></div></div>
+<div class="abs redbox" style="left:1180px;top:250px;width:644px;height:730px;padding:44px 44px">
+  <div class="mr" style="font-size:22px">проверь себя</div>
+  <div class="cg" style="font-size:36px;line-height:1.2;margin-top:24px">Первое предложение – ответ, а не пересказ.</div>
+  <div class="cg" style="font-size:36px;line-height:1.2;margin-top:20px">Примеры из разных глав, лучше в кавычках.</div>
+  <div class="cg" style="font-size:36px;line-height:1.2;margin-top:20px">Всего 3–5 предложений.</div>
+  <div class="cgi" style="font-size:36px;line-height:1.2;margin-top:40px;border-top:2px solid var(--paper);padding-top:22px">Скажи вслух, потом запиши в лист.</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Автор и птица-тройка</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">К </div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1300px;font-size:84px">Последнее слово – твоё</div>
+<div class="abs cg" style="left:96px;top:236px;width:1728px;font-size:34px;line-height:1.18">Нового чтения нет: «Мёртвые души» закрываем. Дома – два письменных задания по всей поэме.</div>
+<div class="abs card" style="left:96px;top:330px;width:400px;height:250px"><div class="lbl">помещики</div><div class="cg" style="font-size:32px;margin-top:10px;line-height:1.15">главы II–VI: Манилов, Коробочка, Ноздрев, Собакевич, Плюшкин</div></div>
+<div class="abs card" style="left:526px;top:330px;width:400px;height:250px"><div class="lbl">Чичиков</div><div class="cg" style="font-size:32px;margin-top:10px;line-height:1.15">глава XI: откуда он и кто он</div></div>
+<div class="abs card red" style="left:956px;top:330px;width:400px;height:250px"><div class="lbl rq">автор</div><div class="cg" style="font-size:32px;margin-top:10px;line-height:1.15">отступления глав V–VII и XI</div></div>
+<svg class="abs" style="left:1376px;top:435px" width="84" height="40" viewBox="0 0 84 40"><line x1="0" y1="20" x2="68" y2="20" stroke="#9e2b1e" stroke-width="5"/><polygon points="84,20 62,6 62,34" fill="#9e2b1e"/></svg>
+<div class="abs redbox" style="left:1474px;top:330px;width:350px;height:250px;padding:24px 26px"><div class="pf" style="font-size:38px;line-height:1.05">твоё рассуждение</div></div>
+<div class="abs" style="left:96px;top:630px;width:1728px;display:grid;grid-template-columns:80px 1fr;column-gap:24px;row-gap:26px">
+  <div class="num" style="font-size:72px;width:80px">1</div><div class="cg" style="font-size:36px;line-height:1.18">Короткий ответ по фрагменту о дороге (глава XI): выбери один из двух вопросов, 3–5 предложений.</div>
+  <div class="num" style="font-size:72px;width:80px">2</div><div class="cg" style="font-size:36px;line-height:1.18">Итоговое рассуждение «Кто в поэме мёртвые души, а кто живые?» – 8–10 предложений, план и опоры в листе домашней работы.</div>
+</div>
+<div class="abs inset" style="left:96px;top:870px;width:1728px;padding:20px 34px"><div class="cg" style="font-size:32px;line-height:1.18">Что читаем дальше, скажем отдельно. А пока перечитай свои листы прошлых занятий: почти все примеры для рассуждения там уже есть.</div></div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

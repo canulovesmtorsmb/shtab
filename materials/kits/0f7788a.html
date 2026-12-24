@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часть третья</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Ruslan Display';font-style:normal;font-weight:400;font-display:block;src:url(bd80e1758.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:block;src:url(b6a8b3159.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:block;src:url(bcb9a03b5.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:block;src:url(be733fbe3.woff2) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:block;src:url(bb5d69c51.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:block;src:url(b1bb2640e.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:900;font-display:block;src:url(b5f496bf1.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:block;src:url(bb4132213.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:block;src:url(bd0545e6c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(b8565c89f.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(b1f4d4440.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:block;src:url(bc24ab324.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:block;src:url(bdcd7a891.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:block;src:url(b931aaf3b.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:block;src:url(b61a1a909.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:400;font-display:block;src:url(b277a6774.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:700;font-display:block;src:url(b468ef309.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:block;src:url(bf18b3c8b.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:block;src:url(b1e2959be.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:italic;font-weight:400;font-display:block;src:url(bc21aa17c.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:700;font-display:block;src:url(bc8501b8b.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+/* ===== X. Документ (Максим) ===== */
+.sX{--paper:#ebe9e4;--ink:#141414;--red:#cc2a1e;--gray:#6f6b64;font-family:'Inter Tight',Arial,sans-serif;color:var(--ink)}
+.sX.bg-paper{background:var(--paper)}
+.sX.bg-ink{background:#0e0e0e;color:#f1efe9}
+.sX .blk{font-weight:900;letter-spacing:-.04em;line-height:.84}
+.sX .sb{font-weight:600;letter-spacing:-.01em}
+.sX .rg{font-weight:400}
+.sX .mono{font-family:'IBM Plex Mono',monospace;font-size:20px;line-height:1.45;white-space:pre}
+.sX .bar{position:absolute;left:0;display:flex;align-items:center;gap:30px;padding:0 34px;height:150px}
+.sX .bar .n{font-family:'IBM Plex Mono',monospace;font-size:22px;width:80px}
+.sX .bar .h{font-weight:600;font-size:46px;width:210px}
+.sX .bar .x{font-size:30px;white-space:nowrap}
+
+
+.sX .lbl{font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1.4;white-space:pre}
+.sX .adr{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.sX .red{color:var(--red)}
+.sX .dk{color:#4a4742}
+.sX .t30{font-size:30px;line-height:1.3}
+.sX .t34{font-size:34px;line-height:1.28}
+.sX .t40{font-size:40px;line-height:1.22}
+.sX .ph{object-fit:cover}
+.sX .frame{border:3px solid var(--ink)}
+.sX .hr{height:2px;background:var(--ink)}
+.sX .hr4{height:4px;background:var(--ink)}
+.sX .stamp{border:3px solid var(--red);color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:24px;padding:10px 18px;letter-spacing:.06em;text-transform:uppercase}
+.sX .card{border:3px solid var(--ink);padding:28px 32px}
+.sX .card.r{border-color:var(--red)}
+.sX .card.fill{background:var(--red);border-color:var(--red);color:#fff}
+.sX .card.ink{background:#141414;border-color:#141414;color:#f1efe9}
+.sX .card .k{font-family:'IBM Plex Mono',monospace;font-size:22px;margin-bottom:12px}
+.sX .tbl{border-collapse:collapse;width:100%}
+.sX .tbl td,.sX .tbl th{border-bottom:2px solid #bdbab3;padding:16px 18px 16px 0;vertical-align:top;text-align:left}
+.sX .tbl th{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:22px;border-bottom:4px solid var(--ink)}
+.sX .tbl td{font-size:30px;line-height:1.28}
+.sX .tbl td.n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red);width:70px}
+.sX .bar2{position:absolute;left:0;display:flex;align-items:center;gap:26px;padding:0 30px;height:90px}
+.sX .bar2 .n{font-family:'IBM Plex Mono',monospace;font-size:22px;width:96px;flex:none}
+.sX .bar2 .h{font-weight:600;font-size:36px;width:250px;flex:none}
+.sX .bar2 .x{font-size:30px;white-space:nowrap}
+.sX .step{position:absolute;display:grid;grid-template-columns:80px 1fr;column-gap:20px;align-items:start;border-top:4px solid var(--ink);padding-top:14px}
+.sX .step .n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red);padding-top:6px}
+.sX .step .w{font-size:30px;line-height:1.28}
+.sX .step .w b{font-weight:600}
+.sX.bg-ink .step{border-top-color:#f1efe9}
+.sX.bg-ink .card{border-color:#f1efe9}
+.sX .seg{position:absolute;border-top:6px solid var(--ink);padding-top:14px}
+.sX .seg.r{border-top-color:var(--red)}
+.sX .who{font-family:'IBM Plex Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.sX .ph-hold{display:flex;align-items:center;justify-content:center;background:#d6d3cc;color:#4a4742;font-family:'IBM Plex Mono',monospace;font-size:22px;text-align:center;padding:20px}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Литература, 8 класс
+Третье занятие по роману</div>
+<div class="abs lbl" style="left:640px;top:80px;">Часть третья, главы I–VI
+Один вечер и один день</div>
+<div class="abs blk" style="left:90px;top:250px;font-size:196px">ЧАСТЬ</div>
+<div class="abs blk red" style="left:90px;top:456px;font-size:196px">ТРЕТЬЯ</div>
+<img class="abs ph" style="left:1350px;top:120px;width:470px;height:640px" src="b674e5e56.jpg" alt="В. Перов. Портрет Ф. М. Достоевского, 1872">
+<div class="abs lbl" style="left:1350px;top:776px;">В. Перов. Портрет
+Ф. М. Достоевского, 1872</div>
+<div class="abs" style="left:100px;top:880px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:910px;font-size:46px">Достоевский. «Преступление и наказание»</div>
+<div class="abs rg" style="left:100px;top:972px;font-size:32px">Статья, следователь и человек под воротами. </div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Протокол
+вопросы </div>
+<div class="abs lbl" style="left:640px;top:80px;">Часть вторая
+номер главы и одна фраза</div>
+<div class="abs blk" style="left:94px;top:180px;font-size:120px">С прошлого раза</div>
+<div class="abs" style="left:100px;top:350px;width:1720px">
+<table class="tbl"><tr><th style="width:70px">№</th><th style="width:820px">вопрос</th><th>что нашёл</th><th style="width:180px">глава</th></tr>
+<tr style="height:150px"><td class="n">01</td><td>Три места, где в тексте что-то жёлтое. Что именно?</td><td></td><td></td></tr>
+<tr style="height:150px"><td class="n">02</td><td>Где он ближе всего к признанию?</td><td></td><td></td></tr>
+<tr style="height:150px"><td class="n">03</td><td>Где стало скучно и что ты перечитал?</td><td></td><td></td></tr></table></div>
+<div class="abs" style="left:100px;top:900px;width:1720px;height:110px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 34px;font-size:34px">Жёлтое продолжится и в третьей части: ищем лицо одного человека и мебель во сне.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:100px;top:300px;width:470px;height:600px" src="b8215c331.jpg" alt="«Русский вестник», 1866, № 1">
+<div class="abs lbl" style="left:100px;top:915px;">«Русский вестник», 1866.
+Так начиналась наша часть
+третья. В журнале над ней
+стоит «Часть вторая»</div>
+<div class="abs lbl" style="left:100px;top:80px;">Где мы остановились
+конец части второй</div>
+<div class="abs blk" style="left:94px;top:170px;font-size:110px">Вечер. Мать и сестра</div>
+<div class="seg" style="left:700px;top:480px;width:330px"><div class="lbl">часть I</div><div class="sb t40">три дня</div><div class="t30">жара, каморка, «проба», две смерти</div></div>
+<div class="seg" style="left:1060px;top:480px;width:360px"><div class="lbl">часть II</div><div class="sb t40">день, бред, день</div><div class="t30">камень, Заметов, Мармеладов</div></div>
+<div class="seg r" style="left:1450px;top:480px;width:370px"><div class="lbl red">часть III</div><div class="sb t40 red">вечер и день</div><div class="t30">мать, следователь, статья, сон</div></div>
+<div class="abs" style="left:700px;top:760px;width:1120px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:700px;top:790px;width:1120px;font-size:46px;line-height:1.15">«Да и руки его не поднимались обнять их: не могли.»</div>
+<div class="abs t30" style="left:700px;top:930px;width:1120px">Мать и Дуня ждали в каморке полтора часа. Он падает в обморок. С этого обморока начинается часть третья. <span class="adr">ч. II, гл. VII</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:640px;height:1080px" src="b93a4e306.jpg" alt="Петербург, 1860-е">
+<div class="abs mono capbar" style="left:0;top:1030px;width:640px;padding-left:30px">У. Каррик. Лавка в Петербурге, около 1868</div>
+<div class="abs lbl" style="left:720px;top:80px;">Как устроен этот час
+минуты</div>
+<div class="abs blk" style="left:714px;top:160px;font-size:104px">Шесть глав,<br>вечер и день</div>
+<div class="abs" style="left:720px;top:420px;width:1150px;height:600px"><div class="bar2" style="top:0px;width:830px;border:3px solid var(--ink)"><div class="n">0–5</div><div class="h">вход</div><div class="x">задание, где остановились</div></div><div class="bar2" style="top:104px;width:900px;background:#b9b5ad"><div class="n">5–15</div><div class="h">гл. I–III</div><div class="x">мать, сестра, Разумихин</div></div><div class="bar2" style="top:208px;width:802px;border:3px solid var(--ink)"><div class="n">15–18</div><div class="h">гл. IV</div><div class="x">Соня приходит сама</div></div><div class="bar2" style="top:312px;width:1068px;background:var(--red);color:#fff"><div class="n">18–40</div><div class="h">гл. V</div><div class="x">Порфирий и статья</div></div><div class="bar2" style="top:416px;width:914px;border:3px solid var(--ink)"><div class="n">40–51</div><div class="h">гл. VI</div><div class="x">«Убивец!» и сон</div></div><div class="bar2" style="top:520px;width:886px;background:#b9b5ad"><div class="n">51–60</div><div class="h">итог</div><div class="x">кто смотрит, задание</div></div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава I
+тот же вечер, каморка</div>
+<div class="abs blk" style="left:90px;top:190px;font-size:150px">ИЛИ Я,</div>
+<div class="abs blk red" style="left:90px;top:340px;font-size:150px">ИЛИ ЛУЖИН</div>
+<img class="abs ph" style="left:1200px;top:130px;width:280px;height:380px" src="bd412ede3.jpg" alt="П. Боклевский. Лужин">
+<div class="abs lbl" style="left:1200px;top:522px;">П. Боклевский.
+Лужин, 1880-е</div>
+<img class="abs ph" style="left:1540px;top:130px;width:280px;height:380px" src="b5189511f.jpg" alt="П. Боклевский. Дуня">
+<div class="abs lbl" style="left:1540px;top:522px;">П. Боклевский.
+Дуня, 1880-е</div>
+<div class="abs" style="left:100px;top:680px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:710px;width:1720px;font-size:56px;line-height:1.12">«Ты выходишь за Лужина для меня. А я жертвы не принимаю.»</div>
+<div class="abs t34" style="left:100px;top:860px;width:1720px">Брат требует, чтобы Дуня завтра же отказала жениху. Мать в ужасе, Разумихин кричит: «Да ты с ума сошел! Деспот!» Дуня отвечает: «Я этого не могу сделать!» <span class="adr">ч. III, гл. I</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:100px;top:160px;width:400px;height:540px" src="b8622cc75.jpg" alt="П. Боклевский. Разумихин">
+<div class="abs lbl" style="left:100px;top:712px;">П. Боклевский.
+Разумихин, 1880-е</div>
+<div class="abs lbl" style="left:600px;top:80px;">Глава II. Утро
+Разумихин рассказывает матери о Роде</div>
+<div class="abs sb" style="left:600px;top:170px;font-size:66px;line-height:1.05">Два человека в одном</div>
+<div class="abs card" style="left:600px;top:290px;width:590px;height:470px"><div class="k">один</div><div class="t34">«угрюм, мрачен, надменен и горд»</div><div class="t34" style="margin-top:22px">«просто холоден и бесчувствен до бесчеловечия»</div></div>
+<div class="abs card r" style="left:1230px;top:290px;width:590px;height:470px"><div class="k red">другой</div><div class="t34">«Великодушен и добр.»</div><div class="t34" style="margin-top:22px">«Чувств своих не любит высказывать и скорей жестокость сделает, чем словами выскажет сердце.»</div></div>
+<div class="abs" style="left:100px;top:800px;width:1720px;height:4px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:830px;width:1720px;font-size:48px;line-height:1.15">«точно в нем два противоположные характера поочередно сменяются»</div>
+<div class="abs lbl" style="left:100px;top:960px">ч. III, гл. II. Вспомни фамилию героя: раскол.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Главы III–IV. Комната
+как её называют</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:130px">Шкаф, сундук, <span class="red">гроб</span></div>
+<div class="step" style="left:100px;top:330px;width:1720px"><div class="n">01</div><div class="w"><span class="adr">ч. I, гл. I, рассказчик</span><br>«походила более на шкаф, чем на квартиру»</div></div><div class="step" style="left:270px;top:495px;width:1550px"><div class="n">02</div><div class="w"><span class="adr">ч. I, гл. III, рассказчик</span><br>«в этой желтой каморке, похожей на шкаф или на сундук»</div></div><div class="step" style="left:440px;top:660px;width:1380px"><div class="n">03</div><div class="w"><span class="adr">ч. III, гл. III, мать</span><br>«Какая у тебя дурная квартира, Родя, точно гроб»</div></div><div class="step" style="left:610px;top:825px;width:1210px"><div class="n">04</div><div class="w"><span class="adr">ч. III, гл. IV, он сам, Соне</span><br>«Вот маменька говорит тоже, что на гроб похожа.»</div></div>
+<div class="abs t30 dk" style="left:100px;top:955px;width:1720px">Раньше мы искали слово для этой комнаты. Теперь его вслух говорит мать, а он отвечает ей: «А если б вы знали, однако, какую вы странную мысль сейчас сказали, маменька».</div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:1920px;height:1080px" src="bb3f84dab.jpg" alt="Петербург, 1860-е">
+<div class="abs" style="left:110px;top:250px;width:10px;height:420px;background:var(--red)"></div>
+<div class="abs mono" style="left:150px;top:200px;color:#f1efe9;font-size:22px">Глава III. Утро, все в сборе</div>
+<div class="abs sb" style="left:136px;top:240px;width:1590px;font-size:84px;line-height:1.08;color:#fff;background:rgba(14,14,14,.6);padding:10px 14px">«Вот и вас… точно из-за тысячи верст на вас смотрю…»</div>
+<div class="abs t34" style="left:150px;top:720px;width:1500px;color:#fff;background:rgba(0,0,0,.55);padding:14px 20px">Он думает: «А ведь точно они боятся меня». И тут же: «Заочно, кажется, так ведь любил их».</div>
+<div class="abs mono capbar" style="left:110px;top:1010px">У. Каррик. Лоток на петербургском рынке</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:90px;">Проба 1. Вопрос тебе
+Глава III</div>
+<div class="abs blk red" style="left:80px;top:190px;font-size:300px">НИКОГДА</div>
+<div class="abs" style="left:100px;top:500px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:540px;width:1720px;font-size:56px;line-height:1.12">«ни об чем больше, никогда и ни с кем, нельзя ему теперь говорить»</div>
+<div class="abs rg" style="left:100px;top:720px;width:1600px;font-size:44px;line-height:1.25">Мать и сестра приехали после трёх лет разлуки. Почему с ними ему тяжелее всего? Свяжи с мостом из части второй: «как будто ножницами отрезал себя сам от всех и всего».</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава IV
+дверь тихо отворилась</div>
+<div class="abs sb" style="left:100px;top:160px;width:1720px;font-size:66px;line-height:1.05">Соня в одной комнате с матерью и сестрой</div>
+<div class="abs card" style="left:100px;top:300px;width:540px;height:440px"><div class="k">мать</div><div class="t34">«Пульхерия Александровна хотела было и Сонечке поклониться, но как-то не удалось»</div></div>
+<div class="abs card fill" style="left:690px;top:300px;width:540px;height:440px"><div class="k">дуня</div><div class="t34">«откланялась ей внимательным, вежливым и полным поклоном»</div></div>
+<div class="abs card" style="left:1280px;top:300px;width:540px;height:440px"><div class="k">он</div><div class="t34">Сажает её рядом с ними и представляет: «это Софья Семеновна Мармеладова, дочь того самого несчастного господина Мармеладова»</div></div>
+<div class="abs" style="left:100px;top:790px;width:1720px;height:4px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:820px;width:1720px">Ей восемнадцать, но «несмотря на свои восемнадцать лет, она казалась почти еще девочкой». А мать потом скажет Дуне: «тут-то вот главное-то и сидит». <span class="adr">ч. III, гл. IV</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+дело о закладах</div>
+<div class="abs stamp" style="left:1560px;top:80px">дело</div>
+<div class="abs blk" style="left:90px;top:160px;font-size:190px">ПОРФИРИЙ</div>
+<div class="abs" style="left:100px;top:380px;width:1720px"><table class="tbl"><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">кто</td><td>следователь, родственник Разумихина: «Еще бы! Родственник.»</td></tr><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">дома</td><td>«Порфирий Петрович был по-домашнему, в халате»</td></tr><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">вид</td><td>«Это был человек лет тридцати пяти, росту пониже среднего, полный и даже с брюшком»</td></tr><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">лицо</td><td>«лицо его было цвета больного, темно-желтого» <span class="stamp" style="font-size:20px;padding:2px 10px">жёлтое</span></td></tr><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">глаза</td><td>«прикрытых почти белыми, моргающими, точно подмигивая кому, ресницами»</td></tr><tr><td style="width:150px;font-family:IBM Plex Mono,monospace;font-size:24px">ему</td><td>«Если бы вы знали, как вы меня интересуете!»</td></tr></table></div>
+<div class="abs t30 dk" style="left:100px;top:960px;width:1720px">Разумихин дразнит его при всех: «Ну, ты! следователь!..» <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+как войти к следователю</div>
+<div class="abs blk red" style="left:84px;top:150px;font-size:250px">СМЕХ</div>
+<div class="abs t40" style="left:1000px;top:190px;width:820px">«Того и надо было Раскольникову: из комнат можно было услышать, что они вошли смеясь». <span class="adr">ч. III, гл. IV</span></div>
+<div class="abs" style="left:100px;top:520px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs lbl" style="left:100px;top:550px">он проверяет себя посреди разговора</div>
+<div class="abs card" style="left:100px;top:610px;width:540px;height:150px"><div class="sb t40">«Хорошо ли?</div></div>
+<div class="abs card" style="left:690px;top:610px;width:540px;height:150px"><div class="sb t40">Натурально ли?</div></div>
+<div class="abs card r" style="left:1280px;top:610px;width:540px;height:150px"><div class="sb t40 red">Не преувеличил ли?»</div></div>
+<div class="abs sb" style="left:100px;top:830px;width:1720px;font-size:52px;line-height:1.15">«„Знает!“ – промелькнуло в нем как молния.»</div>
+<div class="abs lbl" style="left:100px;top:980px">Порфирий как будто подмигнул. ч. III, гл. V</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+что знает Порфирий</div>
+<div class="abs card" style="left:100px;top:180px;width:820px;height:600px;background:#f1efe9">
+ <div class="k">вещественное доказательство</div>
+ <div class="hr4" style="margin:6px 0 26px"></div>
+ <div class="t34"><b class="sb">часы</b> – отцовские, серебряные</div>
+ <div class="t34" style="margin-top:18px"><b class="sb">колечко</b> – сестрино, подарок на память</div>
+ <div class="t34" style="margin-top:18px"><b class="sb">цена</b> – «рублей пять-шесть»</div>
+ <div class="hr" style="margin:30px 0 22px"></div>
+ <div class="t30">«Ваши обе вещи, кольцо и часы, были у ней под одну бумажку завернуты, а на бумажке ваше имя карандашом четко обозначено, ровно как и число месяца»</div>
+ <div class="lbl" style="margin-top:20px">ч. III, гл. V</div>
+</div>
+<div class="abs sb" style="left:1000px;top:200px;width:820px;font-size:64px;line-height:1.08">«Ведь я уже давно вас здесь поджидаю.»</div>
+<div class="abs t34" style="left:1000px;top:400px;width:820px">Почти всех закладчиков следствие уже знает. Порфирий говорит прямо: «так что вы только одни и не изволили пожаловать».</div>
+<div class="abs t34" style="left:1000px;top:580px;width:820px">О вещах он сам сказал Разумихину: «сестрино колечко, которое она мне на память подарила, когда я сюда уезжал, да отцовские серебряные часы». <span class="adr">ч. III, гл. IV</span></div>
+<div class="abs" style="left:100px;top:840px;width:1720px;height:150px;background:#141414;color:#f1efe9;display:flex;align-items:center;padding:0 34px;font-size:32px;line-height:1.3">Порфирий знает и про вчерашний вечер у Мармеладовых: «А сегодня сказывал мне Никодим Фомич»… Значит, о нём уже говорили.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V. Вчера у Разумихина спорили
+есть ли преступление</div>
+<div class="abs sb" style="left:100px;top:170px;width:1720px;font-size:64px;line-height:1.05">Кто виноват: человек или «среда»?</div>
+<div class="abs card" style="left:100px;top:300px;width:540px;height:440px"><div class="k">социалисты, как их пересказывает Разумихин</div><div class="t34">«преступление есть протест против ненормальности социального устройства»</div><div class="t34" style="margin-top:20px">«все у них потому, что „среда заела“»</div></div>
+<div class="abs card r" style="left:690px;top:300px;width:540px;height:440px"><div class="k red">разумихин</div><div class="t34">«живая душа не послушается механики»</div><div class="t34" style="margin-top:20px">«Логика предугадает три случая, а их миллион!»</div></div>
+<div class="abs card" style="left:1280px;top:300px;width:540px;height:440px"><div class="k">порфирий, нарочно наперекор</div><div class="t34">«„среда“ многое в преступлении значит»</div><div class="t34" style="margin-top:20px">И вдруг вспоминает одну статью…</div></div>
+<div class="abs t34" style="left:100px;top:780px;width:1720px">Разумихин спорит с теми, кто считает людей по схеме. Через минуту окажется, что схема есть и у его друга. <span class="adr">ч. III, гл. V</span></div>
+<div class="abs" style="left:100px;top:900px;width:1720px;border-left:10px solid var(--red);padding:12px 26px;font-size:38px;font-weight:600">На полминуты: а ты на чьей стороне?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+статья «О преступлении»</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:150px">Он не знал</div>
+<div class="seg" style="left:100px;top:420px;width:320px"><div class="lbl">полгода назад</div><div class="t30" style="margin-top:8px">написал статью, «когда из университета вышел»</div></div><div class="seg" style="left:450px;top:420px;width:320px"><div class="lbl">тогда же</div><div class="t30" style="margin-top:8px">отнёс в «Еженедельную речь», газета закрылась</div></div><div class="seg" style="left:800px;top:420px;width:320px"><div class="lbl">потом</div><div class="t30" style="margin-top:8px">«Еженедельная речь» слилась с «Периодической»</div></div><div class="seg r" style="left:1150px;top:420px;width:320px"><div class="lbl red">два месяца назад</div><div class="t30" style="margin-top:8px">статья напечатана. «Она буквой подписана.»</div></div><div class="seg r" style="left:1500px;top:420px;width:320px"><div class="lbl red">сегодня</div><div class="t30" style="margin-top:8px">о ней говорит следователь. «Раскольников действительно ничего не знал.»</div></div>
+<div class="abs" style="left:100px;top:780px;width:1720px;height:4px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:810px;width:1720px">О чём статья, Порфирий пересказывает так: «акт исполнения преступления сопровождается всегда болезнью». Помнишь его «теорию» из части первой, что преступник в момент преступления теряет волю и рассудок? Здесь она напечатана.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+главная мысль статьи</div>
+<div class="abs sb" style="left:100px;top:160px;width:1720px;font-size:66px;line-height:1.05">«все люди как-то разделяются на „обыкновенных“ и „необыкновенных“»</div>
+<div class="abs card" style="left:100px;top:330px;width:800px;height:520px">
+ <div class="k">разряд 1. «обыкновенные»</div>
+ <div class="t34">«на низший (обыкновенных), то есть, так сказать, на материал»</div>
+ <div class="t34" style="margin-top:22px">«живут в послушании и любят быть послушными»</div>
+ <div class="sb t40" style="margin-top:34px">господин настоящего</div></div>
+<div class="abs" style="left:900px;top:560px;width:120px;text-align:center" ><div class="lbl red">пере-<br>шагнуть</div><div class="blk red" style="font-size:80px">→</div></div>
+<div class="abs card fill" style="left:1020px;top:330px;width:800px;height:520px">
+ <div class="k">разряд 2. «необыкновенные»</div>
+ <div class="t34">«имеющих дар или талант сказать в среде своей новое слово»</div>
+ <div class="t34" style="margin-top:22px">«все преступают закон, разрушители»</div>
+ <div class="sb t40" style="margin-top:34px">господин будущего</div></div>
+<div class="abs t34" style="left:100px;top:900px;width:1720px">Второму разряду можно «перешагнуть хотя бы и через труп, через кровь», если этого требует идея. <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Разбор строки
+глава V, его собственные слова</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:110px">По словам</div>
+<div class="abs" style="left:100px;top:330px;width:370px"><div class="sb" style="font-size:34px;line-height:1.15;min-height:170px;border-bottom:6px solid var(--ink);padding-bottom:12px">„необыкновенный“ человек</div><div class="t30" style="margin-top:16px">кто решает, что он такой?</div></div><div class="abs" style="left:500px;top:330px;width:260px"><div class="sb" style="font-size:34px;line-height:1.15;min-height:170px;border-bottom:6px solid var(--ink);padding-bottom:12px">имеет право…</div><div class="t30" style="margin-top:16px">какое право, кем дано?</div></div><div class="abs" style="left:790px;top:330px;width:290px"><div class="sb" style="font-size:34px;line-height:1.15;min-height:170px;border-bottom:6px solid var(--ink);padding-bottom:12px">то есть не официальное право,</div><div class="t30" style="margin-top:16px">значит, не закон</div></div><div class="abs" style="left:1110px;top:330px;width:350px"><div class="sb" style="font-size:34px;line-height:1.15;min-height:170px;border-bottom:6px solid var(--red);padding-bottom:12px">а сам имеет право разрешить своей совести</div><div class="t30" style="margin-top:16px">сам себе и разрешает</div></div><div class="abs" style="left:1490px;top:330px;width:330px"><div class="sb" style="font-size:34px;line-height:1.15;min-height:170px;border-bottom:6px solid var(--red);padding-bottom:12px">перешагнуть… через иные препятствия</div><div class="t30" style="margin-top:16px">кто это – «препятствия»?</div></div>
+<div class="abs" style="left:100px;top:760px;width:1720px;height:4px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:800px;width:1720px;font-size:48px">пре-<span class="red">ступ</span>-ление, пере-<span class="red">ступ</span>-ить, пере-шагнуть</div>
+<div class="abs t34" style="left:100px;top:890px;width:1720px">Само название романа спрятано в его формуле: преступить значит перешагнуть. <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:640px;height:1080px" src="b5520b9ba.jpg" alt="Г. Неллер. Портрет Исаака Ньютона, 1689">
+<div class="abs mono capbar" style="left:0;top:1030px;width:640px;padding-left:30px">Г. Неллер. Исаак Ньютон, 1689 (копия)</div>
+<div class="abs lbl" style="left:720px;top:80px;">Глава V
+его примеры</div>
+<div class="abs sb" style="left:720px;top:160px;width:1100px;font-size:46px;line-height:1.12">«Ньютон имел бы право, и даже был бы обязан… устранить этих десять или сто человек»</div>
+<div class="abs seg" style="left:720px;top:420px;width:520px"><div class="lbl">учёные</div><div class="sb t40">Кеплер, Ньютон</div><div class="t30">открытия любой ценой</div></div>
+<div class="abs seg r" style="left:1300px;top:420px;width:520px"><div class="lbl red">законодатели</div><div class="sb t40">Ликург, Солон, Магомет, Наполеон</div><div class="t30">новый закон ломает старый</div></div>
+<div class="abs" style="left:720px;top:720px;width:1100px;height:4px;background:var(--ink)"></div>
+<div class="abs t34" style="left:720px;top:750px;width:1100px">Законодатели, по его мнению, «все до единого были преступники»: давая новый закон, они нарушали древний. Обрати внимание: Ньютон в его примере никого не убивал. Это мысленный опыт. <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава V
+сколько их рождается, по его подсчёту</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:120px">Из тысячи одного</div>
+<div class="abs" style="left:100px;top:330px;width:250px" class="lbl"><div class="lbl">1 из 1 000</div></div><div class="abs" style="left:360px;top:330px;width:276px;height:46px;background:var(--ink)"></div><div class="abs t30" style="left:656px;top:333px;width:1164px">«хоть из тысячи одного, хотя сколько-нибудь самостоятельного человека»</div><div class="abs" style="left:100px;top:450px;width:250px" class="lbl"><div class="lbl">1 из 10 000</div></div><div class="abs" style="left:360px;top:450px;width:368px;height:46px;background:var(--ink)"></div><div class="abs t30" style="left:748px;top:453px;width:1072px">«из десяти тысяч один»</div><div class="abs" style="left:100px;top:570px;width:250px" class="lbl"><div class="lbl">1 из 100 000</div></div><div class="abs" style="left:360px;top:570px;width:460px;height:46px;background:var(--ink)"></div><div class="abs t30" style="left:840px;top:573px;width:980px">«из ста тысяч один»</div><div class="abs" style="left:100px;top:690px;width:250px" class="lbl"><div class="lbl">гении</div></div><div class="abs" style="left:360px;top:690px;width:598px;height:46px;background:var(--ink)"></div><div class="abs t30" style="left:978px;top:693px;width:842px">«Гениальные люди – из миллионов»</div><div class="abs" style="left:100px;top:810px;width:250px" class="lbl"><div class="lbl">великие гении</div></div><div class="abs" style="left:360px;top:810px;width:828px;height:46px;background:var(--red)"></div><div class="abs t30" style="left:1208px;top:813px;width:612px">«может быть, по истечении многих тысячей миллионов людей на земле»</div>
+<div class="abs" style="left:100px;top:940px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t30" style="left:100px;top:965px;width:1720px">Длина полосы – число нулей. Сам он признаётся: «в реторту, в которой все это происходит, я не заглядывал». <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:90px;">Проба 2. Вопрос тебе
+Глава V</div>
+<div class="abs blk red" style="left:80px;top:190px;font-size:300px">ЗНАКИ</div>
+<div class="abs" style="left:100px;top:500px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:540px;width:1720px;font-size:50px;line-height:1.14">«чем же бы отличить этих необыкновенных-то от обыкновенных? При рождении, что ль, знаки такие есть?»</div>
+<div class="abs t34 dk" style="left:100px;top:680px;width:1720px">И дальше Порфирий: «носить что-нибудь, клеймы там, что ли, какие?..»</div>
+<div class="abs rg" style="left:100px;top:770px;width:1680px;font-size:44px;line-height:1.25">Порфирий шутит, но попадает в дыру теории. Кто решает, к какому разряду ты принадлежишь? Что будет, если человек ошибётся?</div>
+<div class="abs t30 dk" style="left:100px;top:950px;width:1720px">Его ответ: ошибаются только «обыкновенные», и бояться нечего, «потому что они никогда далеко не шагают». Убедительно? <span class="adr">ч. III, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:1920px;height:1080px" src="b39e0cea5.jpg" alt="Петербург, 1860-е">
+<div class="abs who" style="left:150px;top:150px;color:#f1efe9">Разумихин</div>
+<div class="abs sb" style="left:136px;top:190px;width:1650px;font-size:58px;line-height:1.1;color:#fff;background:rgba(14,14,14,.6);padding:10px 14px">«Ведь это разрешение крови по совести, это… это, по-моему, страшнее, чем бы официальное разрешение кровь проливать, законное…»</div>
+<div class="abs" style="left:110px;top:560px;width:10px;height:300px;background:var(--red)"></div>
+<div class="abs who" style="left:150px;top:560px;color:#f1efe9">Раскольников</div>
+<div class="abs sb" style="left:136px;top:600px;width:1650px;font-size:58px;line-height:1.1;color:#fff;background:rgba(14,14,14,.6);padding:10px 14px">«У кого есть она, тот страдай, коль сознает ошибку. Это и <span style="background:var(--red);padding:0 10px">наказание</span> ему, – опричь каторги.»</div>
+<div class="abs mono capbar" style="left:110px;top:1010px">ч. III, гл. V. Прошение чиновника Г. Макова, Петербург, 1865</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Проба 3. Уже в передней
+протокол разговора</div>
+<div class="abs blk red" style="left:1020px;top:120px;font-size:150px">ЛОВУШКА</div>
+<div class="abs" style="left:100px;top:300px;width:1720px"><table class="tbl">
+<tr><td class="n" style="width:200px">ПОРФИРИЙ</td><td>«ведь вы в восьмом часу были-с?»</td></tr>
+<tr><td class="n" style="width:200px;color:var(--ink)">ОН</td><td>«В восьмом»</td></tr>
+<tr><td class="n" style="width:200px">ПОРФИРИЙ</td><td>«не видали ль хоть вы, во втором-то этаже, в квартире-то отворенной – помните? – двух работников или хоть одного из них?»</td></tr></table></div>
+<div class="abs rg" style="left:100px;top:760px;width:1720px;font-size:44px;line-height:1.25">Где здесь ловушка? Что было бы, если бы он ответил «видел»? Подсказка: Разумихину он сказал, что был у старухи «да дня за три до ее смерти я был у ней, кажется».</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Разбор ловушки
+главы IV–VI</div>
+<div class="step" style="left:100px;top:210px;width:1150px"><div class="n">01</div><div class="w">Он всем говорит, что был у старухи за три дня до убийства</div></div><div class="step" style="left:210px;top:360px;width:1040px"><div class="n">02</div><div class="w">Порфирий уточняет: «в восьмом часу». Он соглашается и тут же жалеет</div></div><div class="step" style="left:320px;top:510px;width:930px"><div class="n">03</div><div class="w">Красильщики работали только в день убийства. Разумихин: «да ведь красильщики мазали в самый день убийства, а ведь он за три дня там был?»</div></div><div class="step" style="left:430px;top:660px;width:820px"><div class="n">04</div><div class="w">Ответ «видел» значит: он был на лестнице в день убийства, в восьмом часу</div></div><div class="step" style="left:540px;top:810px;width:710px"><div class="n">05</div><div class="w">Он отвечает «не видал» и добавляет то, что правда видел на «пробе» (ч. I, гл. I): «солдаты диван какой-то выносили и меня к стене прижали»</div></div>
+<div class="abs card r" style="left:1360px;top:210px;width:460px;height:720px">
+ <div class="k red">потом</div>
+ <div class="t30">Рассказчик: «он уже вполне овладел ловушкой и торжествовал»</div>
+ <div class="t30" style="margin-top:22px">Порфирий: «Фу! перемешал!»</div>
+ <div class="t30" style="margin-top:22px">Он сам, уже на улице: «Хитрейшего человека именно на простейшем надо сбивать.»</div>
+ <div class="lbl" style="margin-top:28px">ч. III, гл. VI</div></div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;color:#f1efe9">Глава V. Последние минуты визита</div>
+<div class="abs blk" style="left:90px;top:150px;font-size:210px;color:var(--red)">НАПОЛЕОН?</div>
+<div class="abs" style="left:100px;top:430px;width:1720px;height:2px;background:#f1efe9"></div>
+<div class="abs who" style="left:100px;top:470px;color:#f1efe9">Порфирий</div>
+<div class="abs sb" style="left:420px;top:460px;width:1400px;font-size:44px;line-height:1.15">«Ну, полноте, кто ж у нас на Руси себя Наполеоном теперь не считает?»</div>
+<div class="abs who" style="left:100px;top:640px;color:#f1efe9">Заметов</div>
+<div class="abs sb" style="left:420px;top:630px;width:1400px;font-size:44px;line-height:1.15">«Уж не Наполеон ли какой будущий и нашу Алену Ивановну на прошлой неделе топором укокошил?»</div>
+<div class="abs who" style="left:100px;top:820px;color:#f1efe9">Он</div>
+<div class="abs sb" style="left:420px;top:810px;width:1400px;font-size:44px;line-height:1.15">«Если б я и перешагнул, то уж, конечно, бы вам не сказал»</div>
+<div class="abs t30" style="left:420px;top:950px;width:1400px;color:#f1efe9">А Разумихин молчит: «Ему уж и прежде стало как будто что-то казаться.»</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:100px;top:170px;width:560px;height:720px" src="b7553a9f4.jpg" alt="В. Порфирьев. Раскольников и мещанин, 1881">
+<div class="abs lbl" style="left:100px;top:905px;">В. Порфирьев. Раскольников
+и мещанин, 1881</div>
+<div class="abs lbl" style="left:760px;top:80px;">Глава VI
+под воротами его дома</div>
+<div class="abs blk red" style="left:750px;top:160px;font-size:220px">УБИВЕЦ</div>
+<div class="abs t34" style="left:760px;top:420px;width:1060px">Дворник показывает на него человеку «с виду похожему на мещанина, одетому в чем-то вроде халата». Тот молча уходит. Раскольников догоняет, идёт рядом.</div>
+<div class="abs" style="left:760px;top:600px;width:1060px;height:4px;background:var(--ink)"></div>
+<div class="abs sb" style="left:760px;top:630px;width:1060px;font-size:52px;line-height:1.12">«Убивец! – проговорил он вдруг тихим, но ясным и отчетливым голосом...»</div>
+<div class="abs t30 dk" style="left:760px;top:860px;width:1060px">«Убивец» – просторечное «убийца». Раскольников переспрашивает почти шёпотом: «Да что вы... что... кто убийца?» <span class="adr">ч. III, гл. VI</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава VI. Дома, на диване
+как растёт страх</div>
+<div class="abs sb" style="left:100px;top:160px;width:1720px;font-size:58px;line-height:1.08">«Кто этот вышедший из-под земли человек?»</div>
+<div class="abs" style="left:550px;top:300px;width:260px;height:96px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px" class="sb">черточка</div><div class="abs" style="left:420px;top:416px;width:520px;height:96px;background:#b9b5ad;display:flex;align-items:center;justify-content:center;font-size:34px" class="sb">мелочь, которую просмотрел</div><div class="abs" style="left:260px;top:532px;width:840px;height:96px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px" class="sb">улика</div><div class="abs" style="left:100px;top:648px;width:1160px;height:96px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px" class="sb">пирамида египетская</div>
+<div class="abs card r" style="left:1360px;top:300px;width:460px;height:450px"><div class="k red">его слова</div><div class="t34">«Стотысячную черточку просмотришь – вот и улика в пирамиду египетскую!»</div><div class="sb t40" style="margin-top:26px">«Муха летала, она видела!»</div></div>
+<div class="abs t34" style="left:100px;top:820px;width:1720px">Мещанин ничего не доказал, а всё уже выросло до пирамиды. Улик у следствия нет, страх растёт внутри. <span class="adr">ч. III, гл. VI</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава VI
+черта</div>
+<div class="abs sb" style="left:100px;top:150px;width:1720px;font-size:54px;line-height:1.12">«я не человека убил, я принцип убил! Принцип-то я и убил, а переступить-то не переступил, на этой стороне остался...»</div>
+<div class="abs" style="left:100px;top:440px;width:820px;height:440px;border:3px solid var(--ink);padding:28px"><div class="lbl">эта сторона</div><div class="t34" style="margin-top:12px">где «обыкновенные»: живут в послушании, страдают, жалеют</div><div class="sb t40" style="margin-top:30px">он остался здесь</div></div>
+<div class="abs" style="left:950px;top:410px;width:12px;height:500px;background:var(--red)"></div>
+<div class="abs lbl red" style="left:975px;top:405px">черта</div>
+<div class="abs" style="left:990px;top:440px;width:830px;height:440px;border:3px dashed #6f6b64;padding:28px"><div class="lbl">та сторона</div><div class="t34" style="margin-top:12px">где «необыкновенные»: перешагнул и не оглянулся</div><div class="sb t40" style="margin-top:30px">туда не вышло</div></div>
+<div class="abs t30 dk" style="left:100px;top:950px;width:1720px">Убить он сумел. Переступить не смог: внутри всё осталось по эту сторону. <span class="adr">ч. III, гл. VI</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:1240px;top:0px;width:680px;height:1080px" src="b37f2af32.jpg" alt="Ж.-Л. Давид. Наполеон в кабинете, 1812">
+<div class="abs mono capbar" style="left:1240px;top:0;width:680px;padding-left:30px">Ж.-Л. Давид. Наполеон в кабинете, 1812</div>
+<div class="abs lbl" style="left:100px;top:80px;">Глава VI
+два материала</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:170px">БРОНЗА</div>
+<div class="abs t34" style="left:100px;top:320px;width:1060px">«Нет, на этаких людях, видно, не тело, а бронза!»</div>
+<div class="abs blk red" style="left:94px;top:470px;font-size:170px">ВОШЬ</div>
+<div class="abs t34" style="left:100px;top:640px;width:1060px">«Эх, эстетическая я вошь, и больше ничего». И рядом: «полезет ли, дескать, Наполеон под кровать к „старушонке“!»</div>
+<div class="abs" style="left:100px;top:830px;width:1060px;height:4px;background:var(--ink)"></div>
+<div class="abs t30" style="left:100px;top:860px;width:1060px">Здесь впервые мелькает «Повинуйся, дрожащая тварь, и – не желай, потому – не твое это дело!..» Это слово ещё вернётся. <span class="adr">ч. III, гл. VI</span></div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;color:#f1efe9">Глава VI. Сон в конце части</div>
+<div class="abs sb" style="left:100px;top:140px;font-size:64px;color:#fff">Шесть шагов сна</div>
+<div class="step" style="left:100px;top:260px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">01</div><div class="w">мещанин зовёт его рукой и уводит</div></div><div class="step" style="left:970px;top:260px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">02</div><div class="w">«Странно, лестница была как будто знакомая!»</div></div><div class="step" style="left:100px;top:510px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">03</div><div class="w">«Огромный, круглый, медно-красный месяц глядел прямо в окна.»</div></div><div class="step" style="left:970px;top:510px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">04</div><div class="w">«тут стоит стул, а на стуле в уголку сидит старушонка»</div></div><div class="step" style="left:100px;top:760px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">05</div><div class="w">удары топора, а «старушонка сидела и смеялась, – так и заливалась тихим, неслышным смехом»</div></div><div class="step" style="left:970px;top:760px;width:820px;color:#f1efe9"><div class="n" style="color:#f1efe9">06</div><div class="w">«всё люди, голова с головой, все смотрят, – но все притаились и ждут, молчат...»</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Проба 4. Два сна
+часть I, гл. V и часть III, гл. VI</div>
+<div class="abs" style="left:100px;top:170px;width:1720px"><table class="tbl">
+<tr><th style="width:200px"></th><th>сон о лошади</th><th>сон о старухе</th></tr>
+<tr style="height:140px"><td class="n" style="width:200px">кто бьёт</td><td>Миколка: «Мое добро!»</td><td>он сам</td></tr>
+<tr style="height:150px"><td class="n" style="width:200px">кто смеётся</td><td>толпа: «Вдруг хохот раздается залпом и покрывает все»</td><td>старуха: «старушонка сидела и смеялась, – так и заливалась тихим, неслышным смехом»</td></tr>
+<tr style="height:150px"><td class="n" style="width:200px">кто смотрит</td><td>отец уводит: «пойдем, не смотри!»</td><td>«всё люди, голова с головой, все смотрят, – но все притаились и ждут, молчат...»</td></tr>
+<tr style="height:150px"><td class="n" style="width:200px">он</td><td>мальчик, «вырывается из его рук и, не помня себя, бежит к лошадке»</td><td>не может уйти, ноги «приросли»</td></tr></table></div>
+<div class="abs" style="left:100px;top:910px;width:1720px;height:110px;background:var(--red);color:#fff;display:flex;align-items:center;padding:0 34px;font-size:38px">Почему во втором сне смеётся жертва? Кем он стал по сравнению с первым сном?</div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:1920px;height:1080px" src="b5d23470a.jpg" alt="Петербург, 1860-е">
+<div class="abs" style="left:110px;top:300px;width:10px;height:470px;background:var(--red)"></div>
+<div class="abs mono" style="left:150px;top:250px;color:#f1efe9;font-size:22px">Последняя строка части третьей</div>
+<div class="abs sb" style="left:136px;top:290px;width:1590px;font-size:56px;line-height:1.1;color:#fff;background:rgba(14,14,14,.6);padding:10px 14px">Он просыпается, а «сон как будто всё еще продолжался»: «на пороге стоял совсем незнакомый ему человек и пристально его разглядывал».</div>
+<div class="abs sb" style="left:136px;top:610px;width:1590px;font-size:64px;line-height:1.1;color:#fff;background:rgba(14,14,14,.6);padding:10px 14px">«Аркадий Иванович Свидригайлов, позвольте отрекомендоваться...»</div>
+
+<div class="abs mono capbar" style="left:110px;top:1010px">Фамилию он уже слышал от матери в главе III. У. Каррик. Лавка в Петербурге, около 1868</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><line x1="960" y1="560" x2="1090" y2="215" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="1590" y2="340" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="1630" y2="660" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="1310" y2="900" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="650" y2="900" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="290" y2="660" stroke="#141414" stroke-width="3"/><line x1="960" y1="560" x2="330" y2="340" stroke="#141414" stroke-width="3"/><circle cx="960" cy="560" r="125" fill="#cc2a1e"/></svg>
+<div class="abs lbl" style="left:100px;top:80px;">Итог части третьей
+кто на него смотрит</div>
+<div class="abs sb" style="left:835px;top:525px;width:250px;text-align:center;font-size:30px;color:#fff">Раскольников</div>
+<div class="abs" style="left:960px;top:175px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">Порфирий</div><div style="font-size:27px;line-height:1.22">«„Знает!“ – промелькнуло в нем как молния.»</div></div><div class="abs" style="left:1460px;top:300px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">Заметов</div><div style="font-size:27px;line-height:1.22">«Наполеон ли какой будущий…»</div></div><div class="abs" style="left:1500px;top:620px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">Разумихин</div><div style="font-size:27px;line-height:1.22">«Ему уж и прежде стало как будто что-то казаться.»</div></div><div class="abs" style="left:1180px;top:860px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">мещанин</div><div style="font-size:27px;line-height:1.22">«Убивец!»</div></div><div class="abs" style="left:520px;top:860px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">незнакомец</div><div style="font-size:27px;line-height:1.22">«пристально его разглядывал»</div></div><div class="abs" style="left:160px;top:620px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">Соня</div><div style="font-size:27px;line-height:1.22">«Соня, Соня! Тихая Соня!..»</div></div><div class="abs" style="left:200px;top:300px;width:300px;background:#ebe9e4;border-top:4px solid var(--ink);padding-top:8px"><div class="who">мать и Дуня</div><div style="font-size:27px;line-height:1.22">«А ведь точно они боятся меня»</div></div>
+<div class="abs t30" style="left:1460px;top:80px;width:360px">А во сне смотрят все. Улик нет, а взглядов всё больше.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Строка года
+заполняешь ты</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:110px">Строка Достоевского</div>
+<div class="abs" style="left:100px;top:300px;width:1720px"><table class="tbl">
+<tr><th style="width:300px">вопрос строки</th><th style="width:620px">часть вторая, </th><th class="red">часть третья, сегодня</th></tr><tr style="height:118px"><td class="n" style="width:300px;color:var(--ink)">кто смотрит</td><td class="dk">на него смотрят другие: Заметов, Зосимов, Разумихин</td><td style="border-left:4px solid var(--red);padding-left:18px"></td></tr><tr style="height:118px"><td class="n" style="width:300px;color:var(--ink)">что он знает</td><td class="dk">что его почти не подозревают, и легче не стало</td><td style="border-left:4px solid var(--red);padding-left:18px"></td></tr><tr style="height:118px"><td class="n" style="width:300px;color:var(--ink)">сколько людей в кадре</td><td class="dk">всё больше людей, и всё сильнее он один</td><td style="border-left:4px solid var(--red);padding-left:18px"></td></tr><tr style="height:118px"><td class="n" style="width:300px;color:var(--ink)">куда бьёт текст</td><td class="dk">в мысль, что наказание – это только суд</td><td style="border-left:4px solid var(--red);padding-left:18px"></td></tr><tr style="height:118px"><td class="n" style="width:300px;color:var(--ink)">чем кончается</td><td class="dk">«Есть жизнь!» и обморок</td><td style="border-left:4px solid var(--red);padding-left:18px"></td></tr></table></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">К следующему занятию
+часть четвёртая, главы I–VI</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:110px">Что искать</div>
+<div class="abs card" style="left:100px;top:310px;width:840px;height:250px"><div class="k">01. гл. IV</div><div class="t30">Порфирий спросил: «И-и в воскресение Лазаря веруете?» Где эта история вернётся? Кто её читает и кому?</div></div>
+<div class="abs card r" style="left:980px;top:310px;width:840px;height:250px"><div class="k red">02. гл. VI</div><div class="t30">Кто ещё скажет слово «убивец», и о ком? Вернётся ли человек из-под ворот?</div></div>
+<div class="abs card" style="left:100px;top:590px;width:840px;height:250px"><div class="k">03. гл. I–II</div><div class="t30">Свидригайлов. Что о нём говорят другие и что он говорит о себе сам?</div></div>
+<div class="abs card" style="left:980px;top:590px;width:840px;height:250px"><div class="k">04. гл. V</div><div class="t30">Порфирий второй раз. Что за «сюрпризик» он приготовил?</div></div>
+<div class="abs" style="left:100px;top:880px;width:1720px;border-left:10px solid var(--red);padding:10px 24px;font-size:30px;line-height:1.3">Предупреждение: в главах I–II о Свидригайлове пересказывают тёмные слухи, в том числе о смертях людей рядом с ним. Это чужие сплетни, подробностей мало. Читай спокойно, обсудим вместе.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:90px;">Напоследок
+одна фраза</div>
+<div class="abs blk red" style="left:80px;top:190px;font-size:230px">КТО ОПАСНЕЕ</div>
+<div class="abs" style="left:100px;top:460px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs rg" style="left:100px;top:500px;width:1720px;font-size:46px;line-height:1.25">Кто для него опаснее всех в части третьей? Выбери одного и назови место в тексте.</div>
+<div class="abs card" style="left:100px;top:720px;width:540px;height:230px"><div class="sb t40">Порфирий</div><div class="t30">он «знает»?</div></div>
+<div class="abs card" style="left:690px;top:720px;width:540px;height:230px"><div class="sb t40">мещанин</div><div class="t30">он «видел всё»?</div></div>
+<div class="abs card" style="left:1280px;top:720px;width:540px;height:230px"><div class="sb t40">он сам</div><div class="t30">«я это должен был знать»</div></div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

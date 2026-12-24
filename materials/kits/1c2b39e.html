@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личность Чичикова</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:block;src:url(b1bb2640e.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:900;font-display:block;src:url(b5f496bf1.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:block;src:url(bb4132213.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:block;src:url(bd0545e6c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(b8565c89f.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(b1f4d4440.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+
+/* B. Журнальная обложка */
+
+.sB{--cream:#f1e9dd;--ink:#2a2017;--red:#9e2b1e;--paper:#f7f1e7;font-family:'Cormorant Garamond',Georgia,serif;color:var(--ink);background:var(--cream)}
+.sB .pf{font-family:'Playfair Display',Georgia,serif;font-weight:900;line-height:.86;letter-spacing:-.005em}
+.sB .pfi{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-style:italic;line-height:.9}
+.sB .cg{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500}
+.sB .cgi{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-style:italic}
+.sB .mr{font-family:'Manrope',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.14em}
+.sB .mrs{font-family:'Manrope',sans-serif;font-weight:500}
+.sB .vline{width:2px;background:var(--ink)}
+.sB .mult{mix-blend-mode:multiply}
+.sB .num{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:var(--red);font-size:84px;line-height:.8;width:90px}
+.sB .rules{display:grid;grid-template-columns:90px 1fr;column-gap:26px;row-gap:30px;align-items:start}
+.sB .rules .r{font-size:50px;line-height:1.08}
+
+
+
+.sB .redbox{background:var(--red);color:var(--paper)}
+.sB .inset{background:var(--paper);border-top:8px solid var(--red)}
+.sB .cg{line-height:1.2}
+.sB .tile{border-top:4px solid var(--ink);padding:16px 0 0}
+.sB .tile .h{font-family:'Playfair Display',Georgia,serif;font-weight:900;font-size:40px;line-height:1}
+.sB .tile .x{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:40px;line-height:1.12;margin-top:14px}
+.sB .tile.red{border-top-color:var(--red)}
+.sB .tile.red .h{color:var(--red)}
+.sB .tile.ink{background:var(--ink);color:var(--paper);border-top:none;padding:22px 24px}
+.sB table.mag{border-collapse:collapse;width:100%}
+.sB table.mag td{border-bottom:2px solid rgba(42,32,23,.28);padding:14px 18px 14px 0;vertical-align:baseline}
+.sB table.mag th{font-family:'Manrope',sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;text-align:left;border-bottom:3px solid var(--ink);padding:0 0 10px}
+.sB .step{display:grid;grid-template-columns:80px 1fr;column-gap:22px;align-items:start}
+.sB .step .n{font-family:'Playfair Display',Georgia,serif;font-weight:900;color:var(--red);font-size:64px;line-height:.85}
+.sB .step .t{font-size:36px;line-height:1.14}
+.sB .col{border-top:6px solid var(--ink);padding-top:18px}
+.sB .col.red{border-top-color:var(--red)}
+.sB .lbl{font-family:'Manrope',sans-serif;font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+.sB .rq{color:var(--red)}
+.sB svg text{font-family:'Manrope',sans-serif}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sB on"><div class="fit">
+<div class="abs pf" style="left:86px;top:76px;font-size:214px">ЧИЧИКОВ</div>
+<div class="abs cgi" style="left:96px;top:290px;font-size:54px;width:1180px">Павел Иванович. Кто он такой?</div>
+<div class="abs vline" style="left:1370px;top:90px;height:300px"></div>
+<div class="abs cgi" style="left:1410px;top:84px;font-size:48px;line-height:1.06;width:470px">Личность героя «Мёртвых душ»</div>
+<div class="abs mr" style="left:1412px;top:240px;font-size:24px;color:var(--red)">Главы I–III, VIII–XI</div>
+<div class="abs mrs" style="left:1412px;top:290px;font-size:24px">9 класс. </div>
+<img class="abs" style="left:0;top:420px;width:1920px;height:660px" src="bacb821fb.jpg" alt="Федотов. Свежий кавалер">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:1920px;font-size:20px;line-height:1.3">П.&nbsp;А.&nbsp;Федотов. Свежий кавалер, 1846. Чиновник того же десятилетия, что и&nbsp;поэма. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:1040px;height:888px;padding:66px 70px 60px">
+  <div class="mr" style="font-size:24px">Вход. Решаешь ты</div>
+  <div class="pfi" style="font-size:100px;margin-top:36px;line-height:1">Чьи похождения?</div>
+  <div class="cg" style="font-size:44px;line-height:1.2;margin-top:44px">На титуле первого издания поэма названа «Похождения Чичикова, или Мертвые души».</div>
+  <div class="cg" style="font-size:44px;line-height:1.2;margin-top:30px">Назови одним словом, каким ты запомнил Чичикова. И вспомни место в&nbsp;поэме, откуда это слово.</div>
+  <div style="display:grid;grid-template-columns:230px 1fr;row-gap:26px;margin-top:56px;align-items:end">
+   <div class="mr" style="font-size:20px">одно слово</div><div style="border-bottom:3px solid var(--paper);height:46px"></div>
+   <div class="mr" style="font-size:20px">где в поэме</div><div style="border-bottom:3px solid var(--paper);height:46px"></div>
+  </div>
+</div>
+<img class="abs mult" style="left:1270px;top:110px;width:540px;height:830px" src="bb88efe20.jpg" alt="Титул 1842">
+<div class="abs mrs" style="left:1270px;top:956px;width:560px;font-size:20px;line-height:1.3;">Титульный лист первого издания, Москва, 1842. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs pf" style="left:90px;top:70px;font-size:300px;color:var(--red)">01</div>
+<div class="abs pf" style="left:96px;top:380px;font-size:120px">Приезжий</div>
+<div class="abs cg" style="left:100px;top:540px;width:860px;font-size:44px;line-height:1.22">Главы I–III и VIII–X. Каким Чичикова видят город NN и помещики, пока автор молчит о его прошлом.</div>
+<div class="abs" style="left:100px;top:780px;width:860px;height:3px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:100px;top:810px;width:860px;font-size:40px;line-height:1.2">Смотрим сначала глазами чиновников, потом – глазами автора.</div>
+<img class="abs" style="left:1060px;top:0;width:860px;height:1080px" src="bcd5a9faa.jpg" alt="План Владимира">
+<div class="abs mrs capbar" style="left:1060px;top:0;width:860px;font-size:20px;line-height:1.3">Масалов. План губернского города Владимира, 1849. Город NN мог выглядеть так же. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава I. Портрет</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1700px;font-size:84px">Ни то ни сё</div>
+<div class="abs cg" style="left:96px;top:236px;width:1728px;font-size:40px;line-height:1.22">«В бричке сидел господин, не красавец, но и не дурной наружности, ни слишком толст, ни слишком тонок; нельзя сказать, чтобы стар, однако ж и не так чтобы слишком молод.»</div>
+<div class="abs cgi" style="left:96px;top:430px;width:420px;font-size:40px;text-align:right">красавец</div><div class="abs" style="left:560px;top:458px;width:800px;height:3px;background:var(--ink)"></div><div class="abs" style="left:550px;top:446px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:1357px;top:446px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:940px;top:440px;width:40px;height:40px;border-radius:50%;background:var(--red)"></div><div class="abs cgi" style="left:1404px;top:430px;width:440px;font-size:40px">дурной наружности</div>
+<div class="abs cgi" style="left:96px;top:540px;width:420px;font-size:40px;text-align:right">толст</div><div class="abs" style="left:560px;top:568px;width:800px;height:3px;background:var(--ink)"></div><div class="abs" style="left:550px;top:556px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:1357px;top:556px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:940px;top:550px;width:40px;height:40px;border-radius:50%;background:var(--red)"></div><div class="abs cgi" style="left:1404px;top:540px;width:440px;font-size:40px">тонок</div>
+<div class="abs cgi" style="left:96px;top:650px;width:420px;font-size:40px;text-align:right">стар</div><div class="abs" style="left:560px;top:678px;width:800px;height:3px;background:var(--ink)"></div><div class="abs" style="left:550px;top:666px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:1357px;top:666px;width:3px;height:28px;background:var(--ink)"></div><div class="abs" style="left:940px;top:660px;width:40px;height:40px;border-radius:50%;background:var(--red)"></div><div class="abs cgi" style="left:1404px;top:650px;width:440px;font-size:40px">молод</div>
+<div class="abs mrs" style="left:920px;top:740px;font-size:22px;color:var(--red)">Чичиков</div>
+<div class="abs" style="left:96px;top:810px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs cgi rq" style="left:96px;top:836px;width:1728px;font-size:44px;line-height:1.18">Что ты запомнишь о таком человеке? Зачем Гоголь вводит героя через «ни… ни…»?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава I. Визиты</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1700px;font-size:84px">Всех по порядку</div>
+<div class="abs cgi rq" style="left:1000px;top:126px;width:824px;font-size:38px;line-height:1.12">«он очень искусно умел польстить каждому»</div>
+<div class="abs" style="left:96px;top:250px;width:206px;height:370px;border-top:6px solid var(--red);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.03)"></div><div class="abs pf rq" style="left:108px;top:264px;font-size:34px">1</div><div class="abs mrs" style="left:108px;top:310px;width:188px;font-size:22px;line-height:1.2">губернатор</div><div class="abs" style="left:314px;top:284px;width:206px;height:336px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.041999999999999996)"></div><div class="abs pf rq" style="left:326px;top:298px;font-size:34px">2</div><div class="abs mrs" style="left:326px;top:344px;width:188px;font-size:22px;line-height:1.2">вице-губернатор</div><div class="abs" style="left:532px;top:318px;width:206px;height:302px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.054)"></div><div class="abs pf rq" style="left:544px;top:332px;font-size:34px">3</div><div class="abs mrs" style="left:544px;top:378px;width:188px;font-size:22px;line-height:1.2">прокурор</div><div class="abs" style="left:750px;top:352px;width:206px;height:268px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.066)"></div><div class="abs pf rq" style="left:762px;top:366px;font-size:34px">4</div><div class="abs mrs" style="left:762px;top:412px;width:188px;font-size:22px;line-height:1.2">председатель палаты</div><div class="abs" style="left:968px;top:386px;width:206px;height:234px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.078)"></div><div class="abs pf rq" style="left:980px;top:400px;font-size:34px">5</div><div class="abs mrs" style="left:980px;top:446px;width:188px;font-size:22px;line-height:1.2">полицеймейстер</div><div class="abs" style="left:1186px;top:420px;width:206px;height:200px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.09)"></div><div class="abs pf rq" style="left:1198px;top:434px;font-size:34px">6</div><div class="abs mrs" style="left:1198px;top:480px;width:188px;font-size:22px;line-height:1.2">откупщик</div><div class="abs" style="left:1404px;top:454px;width:206px;height:166px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.10200000000000001)"></div><div class="abs pf rq" style="left:1416px;top:468px;font-size:34px">7</div><div class="abs mrs" style="left:1416px;top:514px;width:188px;font-size:22px;line-height:1.2">начальник над казёнными фабриками</div><div class="abs" style="left:1622px;top:488px;width:206px;height:132px;border-top:6px solid var(--ink);border-left:2px solid rgba(42,32,23,.3);background:rgba(42,32,23,0.114)"></div><div class="abs pf rq" style="left:1634px;top:502px;font-size:34px">8</div><div class="abs mrs" style="left:1634px;top:548px;width:188px;font-size:22px;line-height:1.2">инспектор и архитектор</div>
+<div class="abs inset" style="left:96px;top:660px;width:560px;height:320px;padding:22px 26px"><div class="lbl">губернатору</div><div class="cgi" style="font-size:40px;line-height:1.12;margin-top:14px">«в его губернию въезжаешь, как в рай, дороги везде бархатные»</div></div>
+<div class="abs inset" style="left:680px;top:660px;width:560px;height:320px;padding:22px 26px"><div class="lbl">полицеймейстеру</div><div class="cgi" style="font-size:40px;line-height:1.12;margin-top:14px">«что-то очень лестное насчет городских будочников»</div></div>
+<div class="abs inset" style="left:1264px;top:660px;width:560px;height:320px;padding:22px 26px"><div class="lbl">вице-губернатору и председателю</div><div class="cgi" style="font-size:40px;line-height:1.12;margin-top:14px">«ваше превосходительство», «ошибкою два раза»</div></div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:1040px;top:0;width:880px;height:1080px" src="b37b00048.jpg" alt="Боклевский. Чичиков">
+<div class="abs mrs" style="left:1060px;top:1030px;font-size:20px;line-height:1.3;background:var(--paper);padding:6px 12px">П.&nbsp;М.&nbsp;Боклевский. Чичиков. Викисклад</div>
+<div class="abs mr" style="left:96px;top:96px;font-size:24px;color:var(--red)">Глава I. О себе</div>
+<div class="abs pfi" style="left:84px;top:150px;font-size:150px">Скромник</div>
+<div class="abs cg" style="left:96px;top:360px;width:900px;font-size:40px;line-height:1.2">Говорил о себе «какими-то общими местами, с заметною скромностию»:</div>
+<div class="abs cgi" style="left:96px;top:500px;width:900px;font-size:44px;line-height:1.14">«что он незначащий червь мира сего и не достоин того, чтобы много о нем заботились»</div>
+<div class="abs cgi" style="left:96px;top:690px;width:900px;font-size:44px;line-height:1.14">«претерпел на службе за правду, имел много неприятелей, покушавшихся даже на жизнь его»</div>
+<div class="abs redbox" style="left:96px;top:880px;width:900px;padding:24px 34px"><div class="cg" style="font-size:38px;line-height:1.15">Запомни эти слова. В главе XI узнаем, что за ними стоит.</div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава I. Разговор</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">О чём угодно</div>
+<div class="abs cg" style="left:1000px;top:128px;width:824px;font-size:34px;line-height:1.15">«О чем бы разговор ни был, он всегда умел поддержать его»</div>
+<div class="abs tile " style="left:96px;top:250px;width:410px;height:290px"><div class="h">лошадиный завод</div><div class="x">«он говорил и о лошадином заводе»</div></div><div class="abs tile " style="left:538px;top:250px;width:410px;height:290px"><div class="h">собаки</div><div class="x">«сообщал очень дельные замечания»</div></div><div class="abs tile red" style="left:980px;top:250px;width:410px;height:290px"><div class="h">следствие палаты</div><div class="x">«ему небезызвестны и судейские проделки»</div></div><div class="abs tile " style="left:1422px;top:250px;width:410px;height:290px"><div class="h">бильярд</div><div class="x">«не давал он промаха»</div></div><div class="abs tile " style="left:96px;top:580px;width:410px;height:290px"><div class="h">добродетель</div><div class="x">«даже со слезами на глазах»</div></div><div class="abs tile " style="left:538px;top:580px;width:410px;height:290px"><div class="h">горячее вино</div><div class="x">«в горячем вине знал он прок»</div></div><div class="abs tile red" style="left:980px;top:580px;width:410px;height:290px"><div class="h">таможня</div><div class="x">«как будто бы сам был и чиновником и надсмотрщиком»</div></div><div class="abs tile ink" style="left:1422px;top:580px;width:410px;height:290px"><div class="h">итог</div><div class="x">«Говорил ни громко, ни тихо, а совершенно так, как следует.»</div></div>
+<div class="abs cgi rq" style="left:96px;top:930px;width:1728px;font-size:42px;line-height:1.15">Две красные плитки в главе XI окажутся правдой о нём самом. Догадаешься почему?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава I. Отзывы</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Что о нём сказали</div>
+<div class="abs" style="left:96px;top:250px;width:1130px"><table class="mag"><tr><th>кто</th><th>что сказал о Чичикове</th></tr><tr><td class="mrs" style="font-size:26px;width:380px">губернатор</td><td class="cgi" style="font-size:40px">«благонамеренный человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">прокурор</td><td class="cgi" style="font-size:40px">«дельный человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">жандармский полковник</td><td class="cgi" style="font-size:40px">«ученый человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">председатель палаты</td><td class="cgi" style="font-size:40px">«знающий и почтенный человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">полицеймейстер</td><td class="cgi" style="font-size:40px">«почтенный и любезный человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">жена полицеймейстера</td><td class="cgi" style="font-size:40px">«любезнейший и обходительнейший человек»</td></tr><tr><td class="mrs" style="font-size:26px;width:380px">Собакевич</td><td class="cgi" style="font-size:40px">«преприятный человек!»</td></tr></table></div>
+<div class="abs redbox" style="left:1300px;top:250px;width:524px;height:700px;padding:40px 40px">
+ <div class="mr" style="font-size:22px">Вопрос</div>
+ <div class="cg" style="font-size:40px;line-height:1.2;margin-top:26px">У всех одно слово – «человек». Но кто он, не говорит ни один отзыв.</div>
+ <div class="cgi" style="font-size:40px;line-height:1.2;margin-top:30px">Что эти слова говорят о самих чиновниках?</div>
+ <div class="mrs" style="font-size:22px;line-height:1.3;margin-top:60px;border-top:2px solid var(--paper);padding-top:16px">Подсказка: вспомни, как он польстил каждому. Слайд 5.</div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:96px;top:110px;width:600px;height:840px" src="bf53e306a.jpg" alt="Агин. Чичиков у зеркала">
+<div class="abs mrs" style="left:96px;top:966px;width:600px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Агин. Чичиков у&nbsp;зеркала, 1846–1847. Викисклад</div>
+<div class="abs mr" style="left:800px;top:110px;font-size:24px;color:var(--red)">Глава VIII. Перед балом</div>
+<div class="abs pf" style="left:796px;top:160px;font-size:104px">Час у зеркала</div>
+<div class="abs cg" style="left:800px;top:300px;width:1024px;font-size:40px;line-height:1.18">«Пробовалось сообщить ему множество разных выражений:»</div>
+<div class="abs rules" style="left:800px;top:420px;width:1024px">
+  <div class="num">1</div><div class="r cgi">«то важное и степенное»</div>
+  <div class="num">2</div><div class="r cgi">«то почтительное, но с некоторою улыбкою»</div>
+  <div class="num">3</div><div class="r cgi">«то просто почтительное без улыбки»</div>
+</div>
+<div class="abs" style="left:800px;top:820px;width:1024px;height:2px;background:var(--ink)"></div>
+<div class="abs cg" style="left:800px;top:846px;width:1024px;font-size:40px;line-height:1.18">А потом себе самому: <span class="cgi rq">«Ах ты мордашка эдакой!»</span> Для кого он репетирует?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Главы II–III. Обращение</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Двести душ, триста душ</div>
+<div class="abs cg" style="left:96px;top:236px;width:1000px;font-size:36px;line-height:1.16">«у нас есть такие мудрецы, которые с помещиком, имеющим двести душ, будут говорить совсем иначе, нежели с тем, у которого их триста»</div>
+<div class="abs" style="left:96px;top:620px;width:236px;height:340px;border-top:6px solid var(--ink);background:rgba(42,32,23,0.05)"></div><div class="abs pf" style="left:110px;top:640px;font-size:64px;color:var(--red)">200</div><div class="abs mrs" style="left:112px;top:712px;font-size:24px">душ: другой тон</div><div class="abs" style="left:346px;top:540px;width:236px;height:420px;border-top:6px solid var(--ink);background:rgba(42,32,23,0.08)"></div><div class="abs pf" style="left:360px;top:560px;font-size:64px;color:var(--red)">300</div><div class="abs mrs" style="left:362px;top:632px;font-size:24px">душ: другой тон</div><div class="abs" style="left:596px;top:460px;width:236px;height:500px;border-top:6px solid var(--ink);background:rgba(42,32,23,0.11)"></div><div class="abs pf" style="left:610px;top:480px;font-size:64px;color:var(--red)">500</div><div class="abs mrs" style="left:612px;top:552px;font-size:24px">душ: другой тон</div><div class="abs" style="left:846px;top:380px;width:236px;height:580px;border-top:6px solid var(--ink);background:rgba(42,32,23,0.14)"></div><div class="abs pf" style="left:860px;top:400px;font-size:64px;color:var(--red)">800</div><div class="abs mrs" style="left:862px;top:472px;font-size:24px">душ: другой тон</div>
+
+<div class="abs col" style="left:1180px;top:250px;width:644px;height:300px"><div class="lbl">с Маниловым, гл. II</div><div class="cgi" style="font-size:42px;line-height:1.12;margin-top:14px">«Сделайте милость, не беспокойтесь так для меня, я пройду после»</div></div>
+<div class="abs col red" style="left:1180px;top:580px;width:644px;height:250px"><div class="lbl rq">с Коробочкой, гл. III</div><div class="cgi" style="font-size:42px;line-height:1.12;margin-top:14px">Он «хватил в сердцах стулом об пол и посулил ей черта»</div></div>
+<div class="abs cgi rq" style="left:1180px;top:860px;width:644px;font-size:40px;line-height:1.12">Какой из них настоящий Чичиков?</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:900px;height:888px;padding:66px 64px">
+  <div class="mr" style="font-size:24px">Вопрос</div>
+  <div class="pfi" style="font-size:110px;margin-top:40px;line-height:1">Где маска?</div>
+  <div class="cg" style="font-size:50px;line-height:1.2;margin-top:50px">Город видит приятного, порядочного человека. Найди в главах I–VIII одну деталь, которая уже настораживает.</div>
+  <div class="cgi" style="font-size:50px;line-height:1.2;margin-top:40px">Объясни, почему именно она.</div>
+</div>
+<div class="abs mr" style="left:1080px;top:110px;font-size:24px;color:var(--red)">Улики с прошлых слайдов</div>
+<div class="abs rules" style="left:1080px;top:180px;width:744px;row-gap:40px"><div class="num">1</div><div class="r"><span class="cgi">«ни слишком толст, ни слишком тонок»</span> <span class="mrs" style="font-size:22px">сл. 4</span></div><div class="num">2</div><div class="r"><span class="cgi">«ваше превосходительство»</span> <span class="mrs" style="font-size:22px">сл. 5</span></div><div class="num">3</div><div class="r"><span class="cgi">«претерпел на службе за правду»</span> <span class="mrs" style="font-size:22px">сл. 6</span></div><div class="num">4</div><div class="r"><span class="cgi">«даже со слезами на глазах»</span> <span class="mrs" style="font-size:22px">сл. 7</span></div><div class="num">5</div><div class="r"><span class="cgi">«Ах ты мордашка эдакой!»</span> <span class="mrs" style="font-size:22px">сл. 9</span></div></div>
+<div class="abs" style="left:1080px;top:900px;width:744px;height:2px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:1080px;top:920px;width:744px;font-size:34px">Можно найти и свою.</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Главы VIII–X. Слухи</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1300px;font-size:84px">Кто же он такой?</div>
+<svg class="abs" style="left:0;top:0" width="1400" height="1080" viewBox="0 0 1400 1080"><line x1="560" y1="640" x2="240" y2="330" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><line x1="560" y1="640" x2="790" y2="300" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><line x1="560" y1="640" x2="1160" y2="500" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><line x1="560" y1="640" x2="1130" y2="790" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><line x1="560" y1="640" x2="710" y2="930" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><line x1="560" y1="640" x2="240" y2="850" stroke="#2a2017" stroke-width="2" stroke-dasharray="6 6"/><circle cx="560" cy="640" r="120" fill="#9e2b1e"/></svg>
+<div class="abs pf" style="left:450px;top:612px;width:220px;text-align:center;font-size:44px;color:var(--paper)">Чичиков</div>
+<div class="abs inset" style="left:90px;top:300px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«миллионщик»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. VIII</div></div><div class="abs inset" style="left:640px;top:270px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«хочет увезти губернаторскую дочку»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. IX</div></div><div class="abs inset" style="left:1010px;top:470px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«делатель государственных ассигнаций»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. X</div></div><div class="abs inset" style="left:980px;top:760px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«чиновник генерал-губернаторской канцелярии»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. X</div></div><div class="abs inset" style="left:560px;top:900px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«капитан Копейкин»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. X</div></div><div class="abs inset" style="left:90px;top:820px;width:360px;padding:14px 18px"><div class="cgi" style="font-size:32px;line-height:1.08">«переодетый Наполеон»</div><div class="mrs" style="font-size:20px;margin-top:6px">гл. X</div></div>
+<img class="abs mult" style="left:1440px;top:120px;width:384px;height:520px" src="b84acfd28.jpg" alt="Агин. Дамы">
+<div class="abs mrs" style="left:1440px;top:650px;width:384px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Агин. Дамы, 1846–1847. Викисклад</div>
+<div class="abs cgi rq" style="left:1440px;top:730px;width:384px;font-size:38px;line-height:1.12">«страх прилипчивее чумы и сообщается вмиг»</div>
+<div class="abs cg" style="left:1440px;top:900px;width:384px;font-size:30px;line-height:1.15">Про пустое место каждый думает своё.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs" style="left:0;top:0;width:820px;height:1080px" src="b271e5170.jpg" alt="Моллер. Гоголь">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:820px;font-size:20px;line-height:1.3">Ф.&nbsp;А.&nbsp;Моллер. Портрет Н.&nbsp;В.&nbsp;Гоголя, 1841. Викисклад</div>
+<div class="abs pf" style="left:920px;top:70px;font-size:300px;color:var(--red)">02</div>
+<div class="abs pf" style="left:926px;top:380px;font-size:120px">Откуда он</div>
+<div class="abs cg" style="left:930px;top:540px;width:900px;font-size:44px;line-height:1.22">Глава XI. Только в конце тома автор рассказывает, откуда взялся его герой.</div>
+<div class="abs" style="left:930px;top:720px;width:900px;height:3px;background:var(--ink)"></div>
+<div class="abs cgi" style="left:930px;top:750px;width:900px;font-size:40px;line-height:1.16">«Не загляни автор поглубже ему в душу, не шевельни на дне ее того, что ускользает и прячется от света»…</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Жизнь героя</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Вверх и вниз</div>
+<div class="abs cg" style="left:1000px;top:126px;width:824px;font-size:34px;line-height:1.16">Дважды он теряет всё и дважды начинает сначала. Пунктир – замысел с мёртвыми душами.</div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"><polyline points="180,760 376,690 572,620 768,530 964,420 1160,760 1356,330 1552,790 1748,730" fill="none" stroke="#2a2017" stroke-width="5"/><line x1="1748" y1="730" x2="1898" y2="400" stroke="#9e2b1e" stroke-width="5" stroke-dasharray="14 10"/><polygon points="1898,380 1876,420 1914,424" fill="#9e2b1e"/><circle cx="180" cy="760" r="16" fill="#2a2017"/><circle cx="376" cy="690" r="16" fill="#2a2017"/><circle cx="572" cy="620" r="16" fill="#2a2017"/><circle cx="768" cy="530" r="16" fill="#2a2017"/><circle cx="964" cy="420" r="16" fill="#2a2017"/><circle cx="1160" cy="760" r="16" fill="#9e2b1e"/><circle cx="1356" cy="330" r="16" fill="#2a2017"/><circle cx="1552" cy="790" r="16" fill="#9e2b1e"/><circle cx="1748" cy="730" r="16" fill="#2a2017"/></svg><div class="abs pf rq" style="left:140px;top:680px;width:80px;text-align:center;font-size:42px">1</div><div class="abs" style="left:84px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">1</span><div class="mrs" style="font-size:22px;line-height:1.15">детство</div></div><div class="abs pf rq" style="left:336px;top:610px;width:80px;text-align:center;font-size:42px">2</div><div class="abs" style="left:280px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">2</span><div class="mrs" style="font-size:22px;line-height:1.15">училище</div></div><div class="abs pf rq" style="left:532px;top:540px;width:80px;text-align:center;font-size:42px">3</div><div class="abs" style="left:476px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">3</span><div class="mrs" style="font-size:22px;line-height:1.15">казённая палата</div></div><div class="abs pf rq" style="left:728px;top:450px;width:80px;text-align:center;font-size:42px">4</div><div class="abs" style="left:672px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">4</span><div class="mrs" style="font-size:22px;line-height:1.15">хлебное местечко</div></div><div class="abs pf rq" style="left:924px;top:340px;width:80px;text-align:center;font-size:42px">5</div><div class="abs" style="left:868px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">5</span><div class="mrs" style="font-size:22px;line-height:1.15">комиссия строения</div></div><div class="abs pf rq" style="left:1120px;top:680px;width:80px;text-align:center;font-size:42px">6</div><div class="abs" style="left:1064px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">6</span><div class="mrs" style="font-size:22px;line-height:1.15">новый начальник</div></div><div class="abs pf rq" style="left:1316px;top:250px;width:80px;text-align:center;font-size:42px">7</div><div class="abs" style="left:1260px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">7</span><div class="mrs" style="font-size:22px;line-height:1.15">таможня</div></div><div class="abs pf rq" style="left:1512px;top:710px;width:80px;text-align:center;font-size:42px">8</div><div class="abs" style="left:1456px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">8</span><div class="mrs" style="font-size:22px;line-height:1.15">суд</div></div><div class="abs pf rq" style="left:1708px;top:650px;width:80px;text-align:center;font-size:42px">9</div><div class="abs" style="left:1652px;top:880px;width:192px;text-align:center;border-top:3px solid var(--ink);padding-top:8px"><span class="pf rq" style="font-size:30px">9</span><div class="mrs" style="font-size:22px;line-height:1.15">поверенный</div></div>
+<div class="abs mr" style="left:1708px;top:330px;font-size:22px;color:var(--red)">замысел</div>
+<div class="abs cgi" style="left:96px;top:1000px;width:1728px;font-size:36px">Проведи пальцем по линии: где ему было лучше всего и почему он там не удержался?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Детство</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Окошко в снегу</div>
+<div class="abs cgi" style="left:96px;top:236px;width:1728px;font-size:46px;line-height:1.16">«Жизнь при начале взглянула на него как-то кисло-неприютно, сквозь какое-то мутное, занесенное снегом окошко: ни друга, ни товарища в детстве!»</div>
+<div class="abs col" style="left:96px;top:470px;width:820px"><div class="lbl">на прописи</div><div class="cgi" style="font-size:44px;line-height:1.14;margin-top:16px">«не лги, послушествуй старшим и носи добродетель в сердце»</div>
+<div class="cg" style="font-size:40px;line-height:1.18;margin-top:34px">Отец: «больной человек, в длинном сюртуке на мерлушках и в вязаных хлопанцах».</div></div>
+<div class="abs vline" style="left:958px;top:470px;height:450px"></div>
+<div class="abs col red" style="left:1004px;top:470px;width:820px"><div class="lbl rq">на деле</div><div class="cg" style="font-size:40px;line-height:1.16;margin-top:16px">Мальчик приделал к букве «кавыку или хвост» – и сразу:</div>
+<div class="cgi" style="font-size:42px;line-height:1.14;margin-top:16px">«краюшка уха его скручивалась очень больно ногтями длинных протянувшихся сзади пальцев»</div></div>
+<div class="abs cgi rq" style="left:96px;top:960px;width:1728px;font-size:38px">Чему его на самом деле научили: словам с прописи или страху?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Наказ отца</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1000px;font-size:96px">Четыре правила</div>
+<div class="abs rules" style="left:96px;top:290px;width:1000px;row-gap:44px">
+  <div class="num">1</div><div class="r cg">«угождай учителям и начальникам»</div>
+  <div class="num">2</div><div class="r cg">«С товарищами не водись»</div>
+  <div class="num">3</div><div class="r cg">«Не угощай и не потчевай никого»</div>
+  <div class="num">4</div><div class="r cg">«береги и копи копейку»</div>
+</div>
+<div class="abs redbox" style="left:1180px;top:200px;width:644px;height:600px;padding:46px 46px">
+  <div class="mr" style="font-size:22px">Отец о копейке</div>
+  <div class="cgi" style="font-size:46px;line-height:1.12;margin-top:28px">«Товарищ или приятель тебя надует и в беде первый тебя выдаст, а копейка не выдаст, в какой бы беде ты ни был.»</div>
+</div>
+<div class="abs" style="left:96px;top:880px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs cg" style="left:96px;top:904px;width:1728px;font-size:40px;line-height:1.16">Отец уехал и больше сына не видел, «но слова и наставления заронились глубоко ему в душу».</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:900px;height:888px;padding:66px 64px">
+  <div class="mr" style="font-size:24px">Вопрос</div>
+  <div class="pfi" style="font-size:100px;margin-top:40px;line-height:1">Умное – для чего?</div>
+  <div class="cg" style="font-size:44px;line-height:1.2;margin-top:50px">Автор называет наказ отца «умное наставление».</div>
+  <div class="cgi" style="font-size:44px;line-height:1.2;margin-top:34px">Умное – для чего? И каких слов в нём нет совсем?</div>
+  <div class="mrs" style="font-size:22px;line-height:1.3;margin-top:70px;border-top:2px solid var(--paper);padding-top:16px">Весь наказ – на слайде 16. Отметь в таблице справа.</div>
+</div>
+<div class="abs mr" style="left:1080px;top:110px;font-size:24px;color:var(--red)">Проверь по наказу</div>
+<div class="abs" style="left:1080px;top:170px;width:744px"><table class="mag"><tr><th>слово</th><th>есть</th><th>нет</th></tr><tr><td class="cg" style="font-size:40px">угождать</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr><tr><td class="cg" style="font-size:40px">копить</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr><tr><td class="cg" style="font-size:40px">учиться</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr><tr><td class="cg" style="font-size:40px">дружить</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr><tr><td class="cg" style="font-size:40px">помогать</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr><tr><td class="cg" style="font-size:40px">не лгать</td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td><td style="width:150px"><div style="width:44px;height:44px;border:3px solid var(--ink)"></div></td></tr></table></div>
+<div class="abs cgi" style="left:1080px;top:900px;width:744px;font-size:34px;line-height:1.15">Сравни с тем, что было на прописи (слайд 15).</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Училище</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Первые сделки</div>
+<div class="abs cg" style="left:1000px;top:126px;width:824px;font-size:34px;line-height:1.16">«Особенных способностей к какой-нибудь науке в нем не оказалось» – зато был ум «со стороны практической».</div>
+<div class="abs tile" style="left:96px;top:300px;width:410px;height:420px"><div class="pf rq" style="font-size:30px">1</div><div class="h" style="margin-top:8px">Снегирь</div><div class="x">«слепил из воску снегиря, выкрасил его и продал очень выгодно»</div></div><div class="abs tile" style="left:538px;top:300px;width:410px;height:420px"><div class="pf rq" style="font-size:30px">2</div><div class="h" style="margin-top:8px">Мышь</div><div class="x">«мышь становилась на задние лапки, ложилась и вставала по приказу»</div></div><div class="abs tile" style="left:980px;top:300px;width:410px;height:420px"><div class="pf rq" style="font-size:30px">3</div><div class="h" style="margin-top:8px">Пряник</div><div class="x">«высовывал ему из-под скамьи будто невзначай угол пряника или булки»</div></div><div class="abs tile" style="left:1422px;top:300px;width:410px;height:420px"><div class="pf rq" style="font-size:30px">4</div><div class="h" style="margin-top:8px">Мешочки</div><div class="x">«Когда набралось денег до пяти рублей, он мешочек зашил и стал копить в другой.»</div></div>
+<div class="abs inset" style="left:96px;top:760px;width:1728px;height:230px;padding:24px 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:50px">
+ <div><div class="lbl">с учителем</div><div class="cgi" style="font-size:38px;line-height:1.12;margin-top:10px">«Не шевельнул он ни глазом, ни бровью во все время класса»</div></div>
+ <div><div class="lbl rq">итог</div><div class="cg" style="font-size:36px;line-height:1.12;margin-top:10px">аттестат и книга «за примерное прилежание и благонадежное поведение»</div></div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:1100px;top:0;width:820px;height:1080px" src="bc3fdec47.jpg" alt="Боклевский. Учитель Чичикова">
+<div class="abs mrs" style="left:1120px;top:24px;font-size:20px;line-height:1.3;background:var(--paper);padding:6px 12px">П.&nbsp;М.&nbsp;Боклевский. Учитель Чичикова. Викисклад</div>
+<div class="abs mr" style="left:96px;top:96px;font-size:24px;color:var(--red)">Глава XI. Учитель</div>
+<div class="abs pfi" style="left:84px;top:150px;font-size:150px">Поведенье</div>
+<div class="abs cg" style="left:96px;top:360px;width:960px;font-size:42px;line-height:1.18">Учитель «терпеть не мог умных и острых мальчиков»: ему казалось, что они над ним смеются.</div>
+<div class="abs redbox" style="left:96px;top:560px;width:960px;padding:44px 50px 40px">
+  <div class="cgi" style="font-size:46px;line-height:1.14">«Я поставлю полные баллы во всех науках тому, кто ни аза не знает, да ведет себя похвально»</div>
+  <div class="mr" style="font-size:20px;margin-top:26px">Глава XI. Слова учителя</div>
+</div>
+<div class="abs cgi" style="left:96px;top:900px;width:960px;font-size:38px;line-height:1.15">Павлуша понял это раньше всех. Какое правило отца он тут применил?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Учитель в беде</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1400px;font-size:84px">Один класс, два поступка</div>
+<div class="abs col" style="left:96px;top:270px;width:820px"><div class="lbl">бывшие ученики, «умники и остряки»</div><div class="cgi" style="font-size:46px;line-height:1.14;margin-top:16px">«собрали тут же для него деньги, продав даже многое нужное»</div></div>
+<div class="abs vline" style="left:958px;top:270px;height:330px"></div>
+<div class="abs col red" style="left:1004px;top:270px;width:820px"><div class="lbl rq">Павлуша Чичиков</div><div class="cgi" style="font-size:46px;line-height:1.14;margin-top:16px">«отговорился неимением и дал какой-то пятак серебра»</div>
+<div class="cg" style="font-size:38px;margin-top:16px">Товарищи бросили пятак: «Эх, ты, жила!»</div></div>
+<div class="abs inset" style="left:96px;top:640px;width:1728px;padding:26px 34px"><div class="lbl">учитель</div><div class="cgi" style="font-size:40px;line-height:1.14;margin-top:10px">«Эх, Павлуша! вот как переменяется человек! ведь какой был благонравный, ничего буйного, шелк! Надул, сильно надул…»</div></div>
+<div class="abs cgi rq" style="left:96px;top:930px;width:1728px;font-size:40px">«Его так воспитали – значит, он не виноват». Согласен? Посмотри на левую колонку.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:96px;top:110px;width:600px;height:830px" src="b17693230.jpg" alt="Агин. Казённая палата">
+<div class="abs mrs" style="left:96px;top:954px;width:600px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Агин. Палата из главы VII: «Одолжите, Федосей Федосеевич, дельцо за №&nbsp;368!», 1846–1847. Викисклад</div>
+<div class="abs mr" style="left:790px;top:110px;font-size:24px;color:var(--red)">Глава XI. Казённая палата</div>
+<div class="abs pf" style="left:786px;top:160px;font-size:84px">Путь к месту</div>
+<div class="abs" style="left:790px;top:290px;width:1034px;display:grid;row-gap:26px"><div class="step"><div class="n" style="font-size:56px">1</div><div class="t cg" style="font-size:40px">угождает мелочами: перья, песок, шапка</div></div><div class="step"><div class="n" style="font-size:56px">2</div><div class="t cg" style="font-size:40px">узнаёт, что у повытчика «зрелая дочь»</div></div><div class="step"><div class="n" style="font-size:56px">3</div><div class="t cg" style="font-size:40px">в церкви встаёт напротив неё</div></div><div class="step"><div class="n" style="font-size:56px">4</div><div class="t cg" style="font-size:40px">зван на чай, переезжает в дом</div></div><div class="step"><div class="n" style="font-size:56px">5</div><div class="t cgi" style="font-size:40px">«повытчика звал папенькой и целовал его в руку»</div></div><div class="step"><div class="n" style="font-size:56px">6</div><div class="t cg" style="font-size:40px">сам садится повытчиком</div></div><div class="step"><div class="n" style="font-size:56px">7</div><div class="t cgi" style="font-size:40px">«о свадьбе так дело и замялось, как будто вовсе ничего не происходило»</div></div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Два «надул»</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1500px;font-size:84px">Одно слово – два человека</div>
+<div class="abs col" style="left:96px;top:270px;width:820px;height:300px"><div class="lbl">учитель, после пятака</div><div class="pfi" style="font-size:64px;line-height:1.05;margin-top:20px">«Надул, сильно надул…»</div></div>
+<div class="abs col red" style="left:1004px;top:270px;width:820px;height:300px"><div class="lbl rq">старый повытчик, после свадьбы, которой не было</div><div class="pfi rq" style="font-size:64px;line-height:1.05;margin-top:20px">«Надул, надул, чертов сын!»</div></div>
+<div class="abs mr" style="left:96px;top:600px;font-size:24px">Схема одна и та же</div>
+<div class="abs inset" style="left:96px;top:650px;width:480px;height:150px;padding:30px 30px"><div class="pf" style="font-size:52px">угодить</div></div>
+<svg class="abs" style="left:600px;top:690px" width="80" height="70" viewBox="0 0 80 70"><line x1="4" y1="35" x2="60" y2="35" stroke="#9e2b1e" stroke-width="8"/><polygon points="58,14 78,35 58,56" fill="#9e2b1e"/></svg>
+<div class="abs inset" style="left:700px;top:650px;width:480px;height:150px;padding:30px 30px"><div class="pf" style="font-size:52px">получить</div></div>
+<svg class="abs" style="left:1206px;top:690px" width="80" height="70" viewBox="0 0 80 70"><line x1="4" y1="35" x2="60" y2="35" stroke="#9e2b1e" stroke-width="8"/><polygon points="58,14 78,35 58,56" fill="#9e2b1e"/></svg>
+<div class="abs inset" style="left:1304px;top:650px;width:520px;height:150px;padding:30px 30px"><div class="pf" style="font-size:52px">исчезнуть</div></div>
+<div class="abs cgi rq" style="left:96px;top:870px;width:1728px;font-size:44px;line-height:1.15">Прямо он никому не врал. В чём же обман?</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs mult" style="left:0;top:0;width:660px;height:1080px" src="b92352270.jpg" alt="Боклевский. Чиновник">
+<div class="abs mrs" style="left:40px;top:1036px;width:600px;font-size:20px;line-height:1.3;">П.&nbsp;М.&nbsp;Боклевский. Чиновник. Викисклад</div>
+<div class="abs mr" style="left:780px;top:96px;font-size:24px;color:var(--red)">Глава XI. Хлебное местечко</div>
+<div class="abs pf" style="left:776px;top:146px;font-size:120px">Завтра</div>
+<div class="abs inset" style="left:780px;top:310px;width:1044px;padding:30px 36px"><div class="cgi" style="font-size:50px;line-height:1.1">«завтра же все будет сделано, завтра непременно, право, мне даже совестно!»</div><div class="mrs" style="font-size:22px;margin-top:14px">Чичиков – просителю. Взяток будто бы не берёт</div></div>
+<div class="abs" style="left:780px;top:600px;width:330px;height:170px;border:3px solid var(--ink);padding:16px 20px"><div class="mr" style="font-size:20px">день 1</div><div class="pf" style="font-size:44px;margin-top:20px;color:var(--red)">дела нет</div></div><div class="abs" style="left:1132px;top:600px;width:330px;height:170px;border:3px solid var(--ink);padding:16px 20px"><div class="mr" style="font-size:20px">день 2</div><div class="pf" style="font-size:44px;margin-top:20px;color:var(--red)">дела нет</div></div><div class="abs" style="left:1484px;top:600px;width:330px;height:170px;border:3px solid var(--ink);padding:16px 20px"><div class="mr" style="font-size:20px">день 3</div><div class="pf" style="font-size:44px;margin-top:20px;color:var(--red)">дела нет</div></div>
+<div class="abs cg" style="left:780px;top:810px;width:1044px;font-size:40px;line-height:1.16">Наконец просителю объясняют: «Нет, не четвертак, а по беленькой». Писарям – по четвертаку, «а остальное пойдет к начальству».</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Комиссия строения</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1700px;font-size:84px">Шесть лет – один фундамент</div>
+<svg class="abs" style="left:96px;top:330px" width="760" height="190" viewBox="0 0 760 190"><rect x="0" y="130" width="760" height="56" fill="none" stroke="#2a2017" stroke-width="5"/><line x1="0" y1="186" x2="760" y2="186" stroke="#2a2017" stroke-width="5"/>
+<rect x="20" y="10" width="720" height="118" fill="none" stroke="#2a2017" stroke-width="2" stroke-dasharray="10 10"/></svg>
+<div class="abs cgi" style="left:96px;top:540px;width:760px;font-size:36px;line-height:1.12">казённое здание: «никак не шло казенное здание выше фундамента»</div>
+<svg class="abs" style="left:1000px;top:330px" width="150" height="190" viewBox="0 0 150 190"><polygon points="75,8 144,62 6,62" fill="#9e2b1e"/><rect x="16" y="62" width="118" height="120" fill="none" stroke="#2a2017" stroke-width="5"/><rect x="34" y="84" width="28" height="34" fill="#2a2017"/><rect x="88" y="84" width="28" height="34" fill="#2a2017"/><rect x="60" y="132" width="30" height="50" fill="#2a2017"/></svg><svg class="abs" style="left:1200px;top:330px" width="150" height="190" viewBox="0 0 150 190"><polygon points="75,8 144,62 6,62" fill="#9e2b1e"/><rect x="16" y="62" width="118" height="120" fill="none" stroke="#2a2017" stroke-width="5"/><rect x="34" y="84" width="28" height="34" fill="#2a2017"/><rect x="88" y="84" width="28" height="34" fill="#2a2017"/><rect x="60" y="132" width="30" height="50" fill="#2a2017"/></svg><svg class="abs" style="left:1400px;top:330px" width="150" height="190" viewBox="0 0 150 190"><polygon points="75,8 144,62 6,62" fill="#9e2b1e"/><rect x="16" y="62" width="118" height="120" fill="none" stroke="#2a2017" stroke-width="5"/><rect x="34" y="84" width="28" height="34" fill="#2a2017"/><rect x="88" y="84" width="28" height="34" fill="#2a2017"/><rect x="60" y="132" width="30" height="50" fill="#2a2017"/></svg>
+<div class="abs cgi" style="left:1000px;top:540px;width:824px;font-size:36px;line-height:1.12">а в городе «у каждого из членов по красивому дому гражданской архитектуры»</div>
+<div class="abs mr" style="left:96px;top:690px;font-size:22px">что завёл себе Чичиков</div>
+<div class="abs cg" style="left:96px;top:730px;width:1728px;font-size:36px;line-height:1.15">повара; «тонкие голландские рубашки»; сукно «коричневых и красноватых цветов с искрою»; «какое-то мыло для сообщения гладкости коже»</div>
+<div class="abs redbox" style="left:96px;top:870px;width:1728px;padding:22px 34px"><div class="cg" style="font-size:36px;line-height:1.15">Приходит «новый начальник, человек военный, строгий, враг взяточников» – и всё отнято. Чичиков: «зацепил – поволок, сорвалось – не спрашивай».</div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Таможня</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Взлёт и крах</div>
+<svg class="abs" style="left:96px;top:240px" width="1100" height="590" viewBox="0 0 1100 590"><line x1="0" y1="580" x2="1100" y2="580" stroke="#2a2017" stroke-width="3"/><polyline points="40,520 290,400 560,300 820,60 920,540 1090,540" fill="none" stroke="#2a2017" stroke-width="6"/><circle cx="40" cy="520" r="16" fill="#2a2017"/><circle cx="290" cy="400" r="16" fill="#2a2017"/><circle cx="560" cy="300" r="16" fill="#2a2017"/><circle cx="820" cy="60" r="16" fill="#9e2b1e"/><circle cx="920" cy="540" r="16" fill="#9e2b1e"/></svg><div class="abs pf rq" style="left:116px;top:682px;font-size:44px">1</div><div class="abs pf rq" style="left:366px;top:562px;font-size:44px">2</div><div class="abs pf rq" style="left:636px;top:462px;font-size:44px">3</div><div class="abs pf rq" style="left:896px;top:222px;font-size:44px">4</div><div class="abs pf rq" style="left:1002px;top:832px;font-size:44px">5</div>
+<div class="abs" style="left:1260px;top:130px;width:564px;display:grid;row-gap:16px"><div class="step" style="grid-template-columns:44px 1fr;column-gap:12px"><div class="n" style="font-size:40px">1</div><div><span class="lbl" style="font-size:20px">гроза контрабандистов</span><div class="cgi" style="font-size:34px;line-height:1.08">«у него просто было собачье чутье»</div></div></div><div class="step" style="grid-template-columns:44px 1fr;column-gap:12px"><div class="n" style="font-size:40px">2</div><div><span class="lbl" style="font-size:20px">подкупить его?</span><div class="cgi" style="font-size:34px;line-height:1.08">«Еще не время»</div></div></div><div class="step" style="grid-template-columns:44px 1fr;column-gap:12px"><div class="n" style="font-size:40px">3</div><div><span class="lbl" style="font-size:20px">команда в руках</span><div class="cgi" style="font-size:34px;line-height:1.08">«Теперь пора»</div></div></div><div class="step" style="grid-template-columns:44px 1fr;column-gap:12px"><div class="n" style="font-size:40px">4</div><div><span class="lbl" style="font-size:20px">вершина</span><div class="cgi" style="font-size:34px;line-height:1.08">у Чичикова «даже перевалило и за пятьсот» тысяч</div></div></div><div class="step" style="grid-template-columns:44px 1fr;column-gap:12px"><div class="n" style="font-size:40px">5</div><div><span class="lbl" style="font-size:20px">ссора, донос, суд</span><div class="cgi" style="font-size:34px;line-height:1.08">осталось «тысячонок десяток»</div></div></div></div>
+<div class="abs redbox" style="left:1260px;top:640px;width:564px;padding:28px 34px">
+  <div class="cgi" style="font-size:42px;line-height:1.1">«Это называл он: потерпеть по службе за правду.»</div>
+  <div class="mrs" style="font-size:22px;margin-top:16px">А в главе I: «претерпел на службе за правду» (слайд 6)</div>
+</div>
+<div class="abs" style="left:96px;top:880px;width:1100px;height:2px;background:var(--ink)"></div>
+<div class="abs cg" style="left:96px;top:900px;width:1100px;font-size:34px;line-height:1.15">После краха таможенные чиновники «оставили ему пять или шесть кусков мыла для сбережения свежести щек». Где мы уже видели это мыло?</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:900px;height:888px;padding:60px 60px">
+  <div class="mr" style="font-size:24px">Вопрос. Чичиков о себе</div>
+  <div class="cgi" style="font-size:56px;line-height:1.12;margin-top:40px">«Несчастным я не сделал никого: я не ограбил вдову, я не пустил никого по миру, пользовался я от избытков, брал там, где всякий брал бы»</div>
+  <div class="pfi" style="font-size:110px;margin-top:60px">Правда?</div>
+</div>
+<div class="abs mr" style="left:1080px;top:110px;font-size:24px;color:var(--red)">Проверь по ленте</div>
+<div class="abs" style="left:1080px;top:170px;width:744px"><table class="mag"><tr><th>кто</th><th>что потерял</th><th>где</th></tr><tr style="height:150px"><td class="pf" style="font-size:36px;width:280px">учитель</td><td class="cg" style="font-size:40px">пятак вместо помощи</td><td class="mrs" style="font-size:22px;width:80px">сл. 20</td></tr><tr style="height:150px"><td class="pf" style="font-size:36px;width:280px">старый повытчик</td><td class="cg" style="font-size:40px">свадьба, которой не было</td><td class="mrs" style="font-size:22px;width:80px">сл. 21</td></tr><tr style="height:150px"><td class="pf" style="font-size:36px;width:280px">проситель</td><td class="cg" style="font-size:40px">«по беленькой»</td><td class="mrs" style="font-size:22px;width:80px">сл. 23</td></tr><tr style="height:150px"><td class="pf" style="font-size:36px;width:280px">казна</td><td class="cg" style="font-size:40px">дома из денег на фундамент</td><td class="mrs" style="font-size:22px;width:80px">сл. 24</td></tr></table></div>
+<div class="abs cgi rq" style="left:1080px;top:880px;width:744px;font-size:40px;line-height:1.15">Где он прав, а где себя обманывает?</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Замысел</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:1100px;font-size:84px">Мысль из канцелярии</div>
+<div class="abs cg" style="left:96px;top:240px;width:1100px;font-size:38px;line-height:1.16">Секретарь успокаивает Чичикова-поверенного: умершие крестьяне ведь «по ревизской сказке числятся».</div>
+<div class="abs cgi rq" style="left:96px;top:350px;width:1100px;font-size:50px;line-height:1.1">«один умер, другой родится, а все в дело годится»</div>
+<div class="abs" style="left:96px;top:500px;width:1150px;display:grid;grid-template-columns:auto 50px auto 50px auto;align-items:end;column-gap:12px;white-space:nowrap">
+ <div><div class="pf" style="font-size:96px">1000</div><div class="mrs" style="font-size:22px;margin-top:10px;white-space:normal;width:260px">«приобрети их, положим, тысячу»</div></div>
+ <div class="pf rq" style="font-size:72px;padding-bottom:70px">×</div>
+ <div><div class="pf" style="font-size:96px">200</div><div class="mrs" style="font-size:22px;margin-top:10px;white-space:normal;width:220px">«по двести рублей на душу»</div></div>
+ <div class="pf rq" style="font-size:72px;padding-bottom:70px">=</div>
+ <div><div class="pf rq" style="font-size:96px">200&nbsp;000</div><div class="mrs" style="font-size:22px;margin-top:10px;white-space:normal;width:300px">«вот уж двести тысяч капиталу!»</div></div>
+</div>
+<div class="abs cg" style="left:96px;top:820px;width:1100px;font-size:36px;line-height:1.16">Без земли душ не заложить – значит, купить «на вывод»: «в Херсонскую их!» Там земли «отдаются даром, только заселяй».</div>
+<img class="abs mult" style="left:1300px;top:150px;width:524px;height:760px" src="b7eb5de6d.jpg" alt="Карта Европейской России">
+<div class="abs mrs" style="left:1300px;top:924px;width:524px;font-size:20px;line-height:1.3;">С.&nbsp;Митчелл. Карта Европейской России, 1846. Херсонская губерния – на юге, у Чёрного моря. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs" style="left:0;top:0;width:900px;height:1080px" src="ba012245c.jpg" alt="Соколов. Бал у губернатора">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:900px;font-size:20px;line-height:1.3">П.&nbsp;Соколов. Бал у губернатора, иллюстрация к «Мёртвым душам». Викисклад</div>
+<div class="abs mr" style="left:1000px;top:96px;font-size:24px;color:var(--red)">Глава XI. Мечта</div>
+<div class="abs pfi" style="left:990px;top:146px;font-size:130px">Скупец?</div>
+<div class="abs cg" style="left:1000px;top:330px;width:824px;font-size:38px;line-height:1.16">«Но в нем не было привязанности собственно к деньгам для денег; им не владели скряжничество и скупость.»</div>
+<div class="abs redbox" style="left:1000px;top:540px;width:824px;padding:30px 36px"><div class="mr" style="font-size:20px">что носилось в голове</div><div class="cgi" style="font-size:46px;line-height:1.1;margin-top:14px">«экипажи, дом, отлично устроенный, вкусные обеды»</div></div>
+<div class="abs cg" style="left:1000px;top:770px;width:824px;font-size:36px;line-height:1.16">Увидев богача на рысаках, он говорил: <span class="cgi rq">«А ведь был конторщик, волосы носил в кружок!»</span></div>
+<div class="abs cgi rq" style="left:1000px;top:940px;width:824px;font-size:34px">Плюшкин копит, чтобы не тратить. А Чичиков? Ответ – в домашней.</div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs pf" style="left:90px;top:70px;font-size:300px;color:var(--red)">03</div>
+<div class="abs pf" style="left:96px;top:380px;font-size:120px">Кто же он?</div>
+<div class="abs cgi" style="left:100px;top:550px;width:1000px;font-size:48px;line-height:1.14">«Кто же он? стало быть, подлец? Почему ж подлец, зачем же быть так строгу к другим?»</div>
+<div class="abs" style="left:100px;top:800px;width:1000px;height:3px;background:var(--ink)"></div>
+<div class="abs cg" style="left:100px;top:830px;width:1000px;font-size:40px;line-height:1.18">Глава XI. Автор сам задаёт вопрос – и сам на него отвечает не до конца.</div>
+<img class="abs" style="left:1180px;top:110px;width:644px;height:760px" src="b6d4d5c7e.jpg" alt="Иванов. Гоголь">
+<div class="abs mrs" style="left:1180px;top:886px;width:644px;font-size:20px;line-height:1.3;">А.&nbsp;А.&nbsp;Иванов. Портрет Н.&nbsp;В.&nbsp;Гоголя. Викисклад</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Глава XI. Слово автора</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs mr" style="left:96px;top:130px;font-size:22px">начало отступления о герое</div>
+<div class="abs pf" style="left:90px;top:180px;font-size:140px">ПОДЛЕЦ</div>
+<div class="abs cgi" style="left:96px;top:380px;width:800px;font-size:46px;line-height:1.14">«Нет, пора наконец припрячь и подлеца. Итак, припряжем подлеца!»</div>
+<div class="abs cg" style="left:96px;top:560px;width:800px;font-size:38px;line-height:1.16">А перед этим: «Очень сомнительно, чтобы избранный нами герой понравился читателям.»</div>
+<div class="abs vline" style="left:948px;top:130px;height:640px"></div>
+<div class="abs mr rq" style="left:1000px;top:130px;font-size:22px">конец рассказа о герое</div>
+<div class="abs pf rq" style="left:996px;top:200px;font-size:84px">ПРИОБРЕТАТЕЛЬ</div>
+<div class="abs cgi" style="left:1000px;top:380px;width:824px;font-size:46px;line-height:1.14">«Справедливее всего назвать его: хозяин, приобретатель. Приобретение – вина всего»</div>
+<div class="abs cg" style="left:1000px;top:560px;width:824px;font-size:38px;line-height:1.16">И тут же: «Правда, в таком характере есть уже что-то отталкивающее».</div>
+<div class="abs inset" style="left:96px;top:820px;width:1728px;padding:24px 34px"><div class="cg" style="font-size:40px;line-height:1.16">Два слова автора об одном герое. Между ними – вся история Чичикова. Какое слово точнее? Решать тебе.</div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Главы I и XI. Одно слово</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Три «червя»</div>
+<div class="abs cg" style="left:1000px;top:126px;width:824px;font-size:34px;line-height:1.16">Одно и то же слово звучит три раза. Подумай вслух, письменно – дома.</div>
+<div class="abs" style="left:96px;top:250px;width:550px;height:740px;border-top:6px solid var(--ink);padding-top:18px"><div class="pf rq" style="font-size:90px">1</div><div class="lbl" style="margin-top:14px">Глава I. Чичиков о себе</div><div class="cgi" style="font-size:48px;line-height:1.1;margin-top:16px;height:330px">«незначащий червь мира сего»</div><div class="mr" style="font-size:20px;color:var(--red)">что значит слово здесь?</div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div></div><div class="abs" style="left:686px;top:250px;width:550px;height:740px;border-top:6px solid var(--ink);padding-top:18px"><div class="pf rq" style="font-size:90px">2</div><div class="lbl" style="margin-top:14px">Глава XI. Чичиков после краха</div><div class="cgi" style="font-size:48px;line-height:1.1;margin-top:16px;height:330px">«почему должен я пропасть червем?»</div><div class="mr" style="font-size:20px;color:var(--red)">что значит слово здесь?</div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div></div><div class="abs" style="left:1276px;top:250px;width:550px;height:740px;border-top:6px solid var(--red);padding-top:18px"><div class="pf rq" style="font-size:90px">3</div><div class="lbl" style="margin-top:14px">Глава XI. Автор о страсти</div><div class="cgi" style="font-size:48px;line-height:1.1;margin-top:16px;height:330px">«вырос внутри страшный червь, самовластно обративший к себе все жизненные соки»</div><div class="mr" style="font-size:20px;color:var(--red)">что значит слово здесь?</div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div><div style="border-bottom:2px solid rgba(42,32,23,.45);height:56px"></div></div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Решаешь ты</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Взвесь сам</div>
+<div class="abs cg" style="left:1000px;top:126px;width:824px;font-size:34px;line-height:1.16">В каждую чашу – три довода, у каждого пример из главы XI. Задание 7 рабочего листа.</div>
+<svg class="abs" style="left:96px;top:230px" width="1728" height="360" viewBox="0 0 1728 330"><polygon points="864,60 824,300 904,300" fill="#2a2017"/><line x1="300" y1="60" x2="1428" y2="60" stroke="#2a2017" stroke-width="8"/><line x1="300" y1="60" x2="200" y2="200" stroke="#2a2017" stroke-width="3"/><line x1="300" y1="60" x2="400" y2="200" stroke="#2a2017" stroke-width="3"/><line x1="1428" y1="60" x2="1328" y2="200" stroke="#2a2017" stroke-width="3"/><line x1="1428" y1="60" x2="1528" y2="200" stroke="#2a2017" stroke-width="3"/><path d="M170,200 Q300,280 430,200 Z" fill="#9e2b1e"/><path d="M1298,200 Q1428,280 1558,200 Z" fill="#2a2017"/><circle cx="864" cy="60" r="16" fill="#9e2b1e"/></svg>
+<div class="abs" style="left:96px;top:610px;width:780px"><div class="pf rq" style="font-size:66px">подлец</div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 1</span><span></span></div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 2</span><span></span></div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 3</span><span></span></div></div><div class="abs" style="left:1044px;top:610px;width:780px"><div class="pf " style="font-size:66px">приобретатель</div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 1</span><span></span></div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 2</span><span></span></div><div style="display:grid;grid-template-columns:170px 1fr;align-items:end;height:106px;border-bottom:2px solid rgba(42,32,23,.45)"><span class="mrs" style="font-size:28px">довод 3</span><span></span></div></div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<div class="abs redbox" style="left:96px;top:96px;width:1728px;height:888px;padding:70px 80px">
+  <div class="mr" style="font-size:24px">Вопрос автора – читателю</div>
+  <div class="pfi" style="font-size:104px;line-height:1.02;margin-top:36px;width:1560px">«А нет ли и во мне какой-нибудь части Чичикова?»</div>
+  <div class="cg" style="font-size:44px;line-height:1.2;margin-top:40px;width:1400px">Автор просит задать этот вопрос себе – «в тишине, один». Вслух можно не отвечать.</div>
+  <div class="cgi" style="font-size:44px;line-height:1.2;margin-top:30px;width:1400px">Какое из четырёх правил отца ты встречал в жизни?</div>
+  <div style="margin-top:44px;border-top:2px solid var(--paper);padding-top:22px;width:1560px"><span class="mr" style="font-size:20px">а читатель, по словам автора, вместо этого толкнёт соседа и скажет о знакомом:</span>
+  <div class="pfi" style="font-size:54px;margin-top:12px">«Смотри, смотри, вон Чичиков, Чичиков пошел!»</div></div>
+</div>
+</div></div>
+<div class="slide sB"><div class="fit"><div class="abs mr" style="left:96px;top:44px;font-size:20px">Мёртвые души. Личность Чичикова</div><div class="abs mr" style="right:96px;top:44px;font-size:20px;color:var(--red)">Итог</div><div class="abs" style="left:96px;top:82px;width:1728px;height:2px;background:var(--ink)"></div>
+<div class="abs pf" style="left:96px;top:120px;width:900px;font-size:84px">Короткий ответ</div>
+<div class="abs cg" style="left:1000px;top:126px;width:824px;font-size:34px;line-height:1.16">Подлец или приобретатель? Скажи вслух по своим весам. Задание 8 рабочего листа.</div>
+<div class="abs" style="left:96px;top:250px;width:410px;height:460px;border-top:8px solid var(--red);padding-top:20px"><div class="pf rq" style="font-size:110px">1</div><div class="pf" style="font-size:46px;margin-top:14px">утверждение</div><div class="cg" style="font-size:40px;line-height:1.15;margin-top:18px">прямой ответ на вопрос</div><div class="cgi rq" style="font-size:40px;line-height:1.15;margin-top:26px;border-top:2px solid rgba(42,32,23,.3);padding-top:14px">Я считаю, что Чичиков…</div></div><div class="abs" style="left:538px;top:250px;width:410px;height:460px;border-top:8px solid var(--ink);padding-top:20px"><div class="pf rq" style="font-size:110px">2</div><div class="pf" style="font-size:46px;margin-top:14px">довод</div><div class="cg" style="font-size:40px;line-height:1.15;margin-top:18px">почему ты так думаешь</div><div class="cgi rq" style="font-size:40px;line-height:1.15;margin-top:26px;border-top:2px solid rgba(42,32,23,.3);padding-top:14px">потому что…</div></div><div class="abs" style="left:980px;top:250px;width:410px;height:460px;border-top:8px solid var(--ink);padding-top:20px"><div class="pf rq" style="font-size:110px">3</div><div class="pf" style="font-size:46px;margin-top:14px">пример 1</div><div class="cg" style="font-size:40px;line-height:1.15;margin-top:18px">деталь из главы XI, можно в кавычках</div><div class="cgi rq" style="font-size:40px;line-height:1.15;margin-top:26px;border-top:2px solid rgba(42,32,23,.3);padding-top:14px">Например, в училище он…</div></div><div class="abs" style="left:1422px;top:250px;width:410px;height:460px;border-top:8px solid var(--ink);padding-top:20px"><div class="pf rq" style="font-size:110px">4</div><div class="pf" style="font-size:46px;margin-top:14px">пример 2</div><div class="cg" style="font-size:40px;line-height:1.15;margin-top:18px">другая деталь, из другого эпизода</div><div class="cgi rq" style="font-size:40px;line-height:1.15;margin-top:26px;border-top:2px solid rgba(42,32,23,.3);padding-top:14px">А на службе…</div></div>
+<div class="abs redbox" style="left:96px;top:740px;width:1728px;padding:24px 34px"><div class="cg" style="font-size:40px">Всего 3–5 предложений. Без пересказа: каждый пример работает на утверждение.</div></div>
+<div class="abs inset" style="left:96px;top:870px;width:1728px;padding:20px 34px"><div class="lbl">проверь себя</div><div class="cg" style="font-size:36px;line-height:1.15;margin-top:8px">Первое предложение – ответ, а не пересказ. У каждого примера есть кавычки или точное место в главе.</div></div>
+</div></div>
+<div class="slide sB"><div class="fit">
+<img class="abs" style="left:0;top:0;width:1920px;height:1080px" src="b0cf4c68f.jpg" alt="Сверчков. Тройка">
+<div class="abs mrs capbar" style="left:0px;bottom:0;width:760px;font-size:20px;line-height:1.3">Н.&nbsp;Е.&nbsp;Сверчков. Тройка. Викисклад</div>
+<div class="abs inset" style="left:860px;top:80px;width:980px;padding:44px 50px">
+  <div class="mr" style="font-size:24px;color:var(--red)">К следующему занятию. Занятие 3 из 3</div>
+  <div class="pf" style="font-size:92px;margin-top:20px">Птица-тройка</div>
+  <div class="cg" style="font-size:36px;line-height:1.18;margin-top:30px">Чичиков уезжает из города, а говорить начинает автор.</div>
+  <div class="rules" style="margin-top:34px;row-gap:24px;grid-template-columns:60px 1fr;column-gap:18px">
+   <div class="num" style="font-size:60px;width:60px">1</div><div class="cg" style="font-size:34px;line-height:1.15">Перечитай в главе XI отступление «Русь! Русь! вижу тебя» и конец главы – от «И какой же русский не любит быстрой езды?»</div>
+   <div class="num" style="font-size:60px;width:60px">2</div><div class="cg" style="font-size:34px;line-height:1.15">Прочитай начало главы VII: «Счастлив путник»…</div>
+   <div class="num" style="font-size:60px;width:60px">3</div><div class="cg" style="font-size:34px;line-height:1.15">Письменно – задания из листа домашней работы.</div>
+  </div>
+  <div style="margin-top:34px;border-top:3px solid var(--ink);padding-top:18px"><div class="mr" style="font-size:20px;color:var(--red)">на что смотреть при чтении</div>
+  <div class="cgi" style="font-size:34px;line-height:1.18;margin-top:10px">Где автор говорит «я»? К кому он обращается? Чем тройка Чичикова отличается от Руси-тройки?</div></div>
+</div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

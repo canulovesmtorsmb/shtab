@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Роды, жанры, направления, тропы</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Ruslan Display';font-style:normal;font-weight:400;font-display:block;src:url(b255fb047.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:block;src:url(bb276d420.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:block;src:url(b546ed2eb.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:block;src:url(b0120c97b.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:block;src:url(b674f888b.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:500 700;font-display:block;src:url(bca153555.woff2) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:block;src:url(b905a7c5c.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+/* ===== D'. Древнерусский модерн (Сергей) ===== */
+.sD{--red:#d2452a;--parch:#f1e6d0;--ink:#1b1410;--gold:#d9b15c;--dark:#17110d;font-family:'Alegreya',Georgia,serif;color:var(--ink)}
+.sD.bg-red{background:var(--red)}
+.sD.bg-parch{background:var(--parch)}
+.sD.bg-dark{background:var(--dark);color:var(--parch)}
+.sD .ru{font-family:'Ruslan Display',serif;font-weight:400;line-height:.92;letter-spacing:.01em}
+.sD .osw{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.015em;line-height:1.05}
+.sD .it{font-style:italic}
+.sD .sc{font-family:'Alegreya SC',serif;font-weight:500;letter-spacing:.04em}
+.sD .frame{border:3px solid var(--ink)}
+.sD .rule{height:3px;background:var(--ink)}
+.sD .terms{display:grid;grid-template-columns:270px 1fr;column-gap:40px;row-gap:34px;align-items:baseline}
+.sD .terms .t{font-style:italic;font-size:66px;line-height:1}
+.sD .terms .d{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;text-transform:uppercase;letter-spacing:.03em;line-height:1.25}
+
+
+
+.sD .lab{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:34px;line-height:1}
+.sD .red{color:var(--red)}
+.sD .gold{color:var(--gold)}
+.sD .ink{color:var(--ink)}
+.sD .parchc{color:var(--parch)}
+.sD .p{font-size:36px;line-height:1.34}
+.sD .pl{font-size:42px;line-height:1.3}
+.sD .q{font-style:italic;font-size:40px;line-height:1.3}
+.sD .cap{font-family:'Alegreya SC',serif;font-weight:500;letter-spacing:.04em;font-size:24px;line-height:1.25}
+.sD .plate{background:var(--parch);color:var(--ink);padding:22px 26px}
+.sD .dplate{background:var(--dark);color:var(--parch);padding:22px 26px}
+.sD .redline{border-top:4px solid var(--red)}
+.sD .inkline{border-top:4px solid var(--ink)}
+.sD .parline{border-top:4px solid var(--parch)}
+.sD .nums{font-family:'Ruslan Display',serif;line-height:.9}
+.sD .card{border:3px solid var(--ink);padding:20px 24px;background:var(--parch);color:var(--ink)}
+.sD .card.dk{background:var(--dark);color:var(--parch);border-color:var(--parch)}
+.sD .card .h{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:40px;line-height:1.05}
+.sD .card .x{font-size:32px;line-height:1.3;margin-top:8px}
+.sD .card .xi{font-style:italic;font-size:33px;line-height:1.28;margin-top:10px}
+.sD table.tb{border-collapse:collapse;width:100%}
+.sD table.tb th{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:30px;letter-spacing:.04em;text-align:left;padding:12px 16px;border-bottom:4px solid currentColor}
+.sD table.tb td{font-size:31px;line-height:1.26;padding:14px 16px;border-bottom:2px solid currentColor;vertical-align:top}
+.sD table.tb td.k{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:31px;letter-spacing:.02em;white-space:nowrap}
+.sD table.tb td i{font-style:italic}
+/* наборная касса */
+.sD .kassa{display:grid;border:5px solid currentColor}
+.sD .kassa .c{border:2px solid currentColor;padding:16px 18px;position:relative;display:flex;flex-direction:column;justify-content:flex-end}
+.sD .kassa .c .t{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:36px;line-height:1.05;letter-spacing:.02em}
+.sD .kassa .c .s{font-size:30px;line-height:1.22;margin-top:6px}
+.sD .kassa .c .n{position:absolute;left:16px;top:12px;font-family:'Ruslan Display',serif;font-size:40px;line-height:1}
+.sD .kassa .c.on{background:var(--ink);color:var(--parch)}
+.sD .kassa .c.rd{background:var(--red);color:var(--ink)}
+.sD .kassa .c.on .n{color:var(--gold)}
+.sD .kassa .c.pa{background:var(--parch);color:var(--ink)}
+/* литеры-блоки слогов */
+.sD .vst{display:flex;gap:10px;align-items:flex-end}
+.sD .vst .sy{min-width:92px;height:118px;border:3px solid var(--ink);background:var(--parch);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:40px;line-height:1}
+.sD .vst .sy b{font-family:'Alegreya SC',serif;font-weight:500;font-size:24px;margin-bottom:8px}
+.sD .vst .sy.st{background:var(--ink);color:var(--parch);border-color:var(--ink)}
+.sD .vst .sy.st b{color:var(--gold)}
+.sD .vst .sy.miss{border-style:dashed}
+.sD .bar{height:58px;background:var(--ink);color:var(--parch);display:flex;align-items:center;padding:0 18px;font-family:'Oswald',sans-serif;font-weight:600;font-size:32px;letter-spacing:.03em}
+.sD .chip{display:inline-block;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:30px;line-height:1;padding:9px 14px 10px;border:3px solid currentColor;margin:0 10px 12px 0}
+.sD .chip.f{background:var(--ink);color:var(--parch);border-color:var(--ink)}
+.sD .mark{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:28px;letter-spacing:.04em;line-height:1.1}
+.sD .play .sp{font-family:'Alegreya SC',serif;font-weight:500;font-size:32px;letter-spacing:.06em;margin-top:14px}
+.sD .play .rm{font-style:italic;font-size:31px;line-height:1.3}
+.sD .play .ln{font-size:36px;line-height:1.32}
+.sD .ptr{position:absolute;height:3px;background:var(--red)}
+.sD .step{display:grid;grid-template-columns:96px 1fr;column-gap:22px;align-items:start;border-top:3px solid currentColor;padding:14px 0 12px}
+.sD .step .n{font-family:'Ruslan Display',serif;font-size:56px;line-height:.9}
+.sD .step .h{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:34px;line-height:1.1}
+.sD .step .x{font-size:30px;line-height:1.28;margin-top:4px}
+.sD .tb23 table.tb td{padding:22px 16px}
+.sD table.tb30 td{padding:9px 16px}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs ru " style="left:96px;top:100px;font-size:230px;">Теория</div>
+<div class="abs osw" style="left:100px;top:360px;font-size:74px;width:1050px">литературы и стиха</div>
+<div class="abs it" style="left:100px;top:480px;font-size:42px;line-height:1.3;width:1040px">ЕГЭ по литературе.</div>
+<div class="abs rule" style="left:100px;top:640px;width:1040px"></div>
+<div class="abs osw" style="left:100px;top:672px;font-size:40px;line-height:1.2;width:1040px">Наборная касса перед XIX веком: роды и жанры, направления, стих, тропы</div>
+<div class="abs dplate" style="left:100px;top:860px;width:1040px;padding:18px 26px"><span class="p" style="font-size:32px">Дальше: XVIII век, дальше – «Горе от ума»</span></div>
+<img class="abs frame" style="left:1200px;top:70px;width:640px;height:830px" src="b62c2d1c5.jpg" alt="Наборщики у кассы. Гравюра Р. Бенара по рисунку Гуссье для «Энциклопедии» Дидро и д’Аламбера, XVIII век"><div class="abs dplate cap" style="left:1200px;top:900px;width:640px;padding:10px 16px;font-size:22px">Наборщики у кассы. Гравюра Р. Бенара по рисунку Гуссье для «Энциклопедии» Дидро и д’Аламбера, XVIII век</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs ru red" style="left:96px;top:90px;font-size:160px;">Касса</div>
+<div class="abs pl" style="left:760px;top:92px;width:1060px">Наборщик брал литеры из ячеек кассы и собирал строку. Сегодня собираем свою кассу: слова, которыми на экзамене называют любой текст.</div>
+<div class="abs kassa ink" style="left:100px;top:380px;width:1720px;height:470px;grid-template-columns:1fr 1fr 1fr 1fr">
+ <div class="c on"><div class="n">1</div><div class="t">Роды и жанры</div><div class="s">драма: ремарка, реплика, монолог. Слайды 7–18</div></div>
+ <div class="c pa"><div class="n red">2</div><div class="t">Направления</div><div class="s">карта курса. Слайды 19–21</div></div>
+ <div class="c on"><div class="n">3</div><div class="t">Стих</div><div class="s">стопа, размер, вольный ямб, рифма. Слайды 22–28</div></div>
+ <div class="c pa"><div class="n red">4</div><div class="t">Тропы и фигуры</div><div class="s">что спрашивают в 8-м. Слайды 29–33</div></div>
+</div>
+<div class="abs dplate" style="left:100px;top:900px;width:1720px;padding:18px 28px"><span class="p" style="font-size:33px">Сначала – домашняя (слайды 3–6). Рабочий лист под рукой: задания 1–7 идут вместе со слайдами.</span></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 1</div>
+<div class="abs ru " style="left:96px;top:130px;font-size:130px;">Плакася</div>
+<div class="abs p" style="left:960px;top:150px;width:860px;font-size:34px">Сверьте со своими ответами: Борис в летописи и в житии.</div>
+<div class="abs" style="left:100px;top:310px;width:1720px"><table class="tb"><tr><th style="width:330px"></th><th>летопись, 1015</th><th style="font-size:33px;color:var(--red)">житие</th></tr><tr><td class="k">горе по отцу</td><td>одно слово: «И плакася по отци велми»</td><td>целый плач: «Увы мне, свет очей моих…»</td></tr><tr><td class="k">ответ дружине</td><td>не поднять руки на старшего брата</td><td>«Не подниму руки на брата своего, да еще на старшего меня, которого мне следует считать за отца.»</td></tr><tr><td class="k">чего нет у летописца</td><td colspan="2">слёзы и молитва в шатре, мученики, вечерня и сон, суббота и воскресенье, утреня – время замедлено</td></tr><tr><td class="k">зачем это житию</td><td colspan="2">прославить святого и научить: читатель сострадает и должен подражать</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:900px;width:1720px;padding:20px 28px"><span class="pl" style="font-size:36px">Летописцу важно событие, автору жития – душа. Он замедляет время, чтобы смерть стала подвигом.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 2</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:130px;">В лето 6523</div>
+<div class="abs card" style="left:100px;top:330px;width:830px;height:520px">
+ <div class="h">Как записал бы летописец</div>
+ <div class="x" style="font-size:31px">кто, где, кто приказал и одна оценка – без молитв и плачей</div>
+ <div class="xi" style="font-size:34px">В лето 6523. Святополк послал убийц к Глебу. Они встретили его в ладье на Смядыни и по приказу Горясера убили. Окаянный же Святополк стал княжить в Киеве.</div>
+ <div class="cap" style="margin-top:22px">Образец ответа, не цитата</div></div>
+<div class="abs card dk" style="left:990px;top:330px;width:830px;height:520px">
+ <div class="h gold">Что пропало</div>
+ <div class="x" style="font-size:34px">мольба Глеба;<br>прощание с отцом и братьями;<br>колос и лоза;<br>слёзы.</div>
+ <div class="x" style="font-size:32px;margin-top:22px">То, ради чего пишется житие.</div></div>
+<div class="abs osw red" style="left:100px;top:900px;width:1720px;font-size:44px">Летопись – общий план, житие – крупный. Это уже язык режиссёра.</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 3</div>
+<div class="abs ru " style="left:96px;top:130px;font-size:130px;">Два выбора</div>
+<div class="abs p" style="left:1080px;top:130px;width:740px;font-size:33px">Развёрнутый ответ: проверим, есть ли у вас все четыре детали.</div>
+<div class="abs" style="left:100px;top:310px;width:1720px;height:620px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;column-gap:30px;row-gap:26px">
+ <div class="card"><div class="h">Утверждение</div><div class="x">Оба князя выбирают между славой и долгом, но решают противоположно.</div></div>
+ <div class="card"><div class="h">Аргумент</div><div class="x">Летопись и житие меряют выбор верой: Игорь потом кается, Борис становится святым.</div></div>
+ <div class="card dk"><div class="h gold">Пример 1, летопись</div><div class="xi">«Если нам возвратиться не бившись, то срам нам будет хуже смерти; поедем на волю божию»</div></div>
+ <div class="card dk"><div class="h gold">Пример 2, житие</div><div class="xi">«Не подниму руки на брата своего, да еще на старшего меня, которого мне следует считать за отца.»</div></div>
+</div>
+<div class="abs mark" style="left:100px;top:985px;width:1720px;font-size:30px">Нет утверждения или пересказ вместо него – по первому критерию 0. Один пример – не выше 2 баллов.</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Вопрос-мостик</div>
+<div class="abs ru " style="left:96px;top:140px;font-size:150px;">Праведник?</div>
+<div class="abs pl" style="left:100px;top:400px;width:1100px">Чацкий говорит правду – и его объявляют безумным. Похож ли он на героя жития? Чем нет? Одна фраза.</div>
+<div class="abs dplate" style="left:100px;top:640px;width:1100px;padding:26px 30px"><div class="p" style="font-size:34px">Сегодня не о смысле Чацкого, а о том, как сделан текст, в котором он говорит. Ваш вопрос к Грибоедову сохраните: с него начнём в следующий раз.</div></div>
+<img class="abs frame" style="left:1300px;top:300px;width:520px;height:526px" src="b285e2faf.jpg" alt="Д. Н. Кардовский. Чацкий. Иллюстрация к «Горю от ума», журнал «Нива», 1912"><div class="abs dplate cap" style="left:1300px;top:826px;width:520px;padding:10px 16px;font-size:22px">Д. Н. Кардовский. Чацкий. Иллюстрация к «Горю от ума», журнал «Нива», 1912</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Касса I</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:200px;">Роды</div>
+<div class="abs pl parchc" style="left:760px;top:120px;width:1060px">Род отвечает на один вопрос: кто говорит? Его задают первым к любому отрывку, даже незнакомому.</div>
+<div class="abs kassa" style="left:100px;top:400px;width:1720px;height:480px;grid-template-columns:1fr 1fr 1fr 1fr;color:var(--parch)">
+ <div class="c pa"><div class="n red">1</div><div class="t">эпос</div><div class="s">рассказчик: события уже случились</div></div>
+ <div class="c pa"><div class="n red">2</div><div class="t">лирика</div><div class="s">«я» и чувство одной минуты</div></div>
+ <div class="c rd"><div class="n">3</div><div class="t" style="font-size:44px">драма</div><div class="s" style="font-size:32px">сами персонажи: реплики и ремарки</div></div>
+ <div class="c pa"><div class="n red">4</div><div class="t">лироэпос</div><div class="s">сюжет плюс голос автора: поэма, баллада</div></div>
+</div>
+<div class="abs cap gold" style="left:100px;top:930px;width:1720px;font-size:28px">Сегодня главная ячейка – драма: «Горе от ума» вы перечитали к этому занятию</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Кто говорит</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Три голоса</div>
+<div class="abs" style="left:100px;top:300px;width:1720px;height:640px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:28px">
+ <div class="card" style="display:flex;flex-direction:column"><div class="h">Эпос</div>
+  <div class="xi" style="font-size:31px">«Отец мой Андрей Петрович Гринев в молодости своей служил при графе Минихе и вышел в отставку премьер-майором в 17.. году.»</div>
+  <div class="mark" style="margin-top:auto;border-top:3px solid var(--red);padding-top:8px">рассказчик-«я» о прошлом</div>
+  <div class="cap" style="margin-top:10px">А. С. Пушкин, «Капитанская дочка», гл. I</div></div>
+ <div class="card" style="display:flex;flex-direction:column"><div class="h">Лирика</div>
+  <div class="xi">«Я вас любил: любовь ещё, быть может,<br>В душе моей угасла не совсем;»</div>
+  <div class="mark" style="margin-top:auto;border-top:3px solid var(--red);padding-top:8px">лирический герой о чувстве</div>
+  <div class="cap" style="margin-top:10px">А. С. Пушкин, «Я вас любил…», 1829</div></div>
+ <div class="card dk" style="display:flex;flex-direction:column"><div class="h gold">Драма</div>
+  <div class="x" style="font-family:'Alegreya SC',serif;font-size:30px;letter-spacing:.05em">Лизанька</div>
+  <div class="xi" style="font-size:30px">(вдруг просыпается, встает с кресел, оглядывается)</div>
+  <div class="xi">«Светает!.. Ах! как скоро ночь минула!»</div>
+  <div class="mark gold" style="margin-top:auto">реплика персонажа и ремарка автора</div>
+  <div class="cap gold" style="margin-top:10px">А. С. Грибоедов, «Горе от ума», д. I, явл. 1</div></div>
+</div>
+<div class="abs mark" style="left:100px;top:985px;width:1720px;font-size:30px">Ловушка: «я» бывает и в эпосе. Гринёв рассказывает о прошлом, а не переживает минуту</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса I. Жанры</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Ячейки</div>
+<div class="abs p" style="left:820px;top:110px;width:1000px;font-size:34px">Жанр – отделение внутри рода. Сначала род, потом жанр: «драма, комедия», «лироэпос, баллада».</div>
+<div class="abs" style="left:100px;top:290px;width:1720px;height:640px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px"><div style="display:flex;flex-direction:column">
+ <div class="bar" style="">ЭПОС</div>
+ <div class="kassa ink" style="flex:1;grid-template-rows:repeat(5,1fr);border-top:none"><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">рассказ</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">повесть</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">роман</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">роман-эпопея</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">басня</div></div></div></div><div style="display:flex;flex-direction:column">
+ <div class="bar" style="">ЛИРИКА</div>
+ <div class="kassa ink" style="flex:1;grid-template-rows:repeat(5,1fr);border-top:none"><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">ода</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">элегия</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">послание</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">эпиграмма</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">сонет</div></div></div></div><div style="display:flex;flex-direction:column">
+ <div class="bar" style="background:var(--red);color:var(--ink)">ДРАМА</div>
+ <div class="kassa ink" style="flex:1;grid-template-rows:repeat(3,1fr);border-top:none"><div class="c on" style="justify-content:center"><div class="t" style="font-size:34px">комедия</div></div><div class="c on" style="justify-content:center"><div class="t" style="font-size:34px">трагедия</div></div><div class="c on" style="justify-content:center"><div class="t" style="font-size:34px">драма</div></div></div></div><div style="display:flex;flex-direction:column">
+ <div class="bar" style="">ЛИРОЭПОС</div>
+ <div class="kassa ink" style="flex:1;grid-template-rows:repeat(3,1fr);border-top:none"><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">поэма</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">баллада</div></div><div class="c" style="justify-content:center"><div class="t" style="font-size:34px">роман в стихах</div></div></div></div></div>
+<div class="abs mark" style="left:100px;top:975px;width:1720px;font-size:30px">«Драма» – слово с двумя этажами: и род, и жанр. «Горе от ума» – драма по роду, комедия по жанру</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Касса I. Драма</div>
+<div class="abs ru " style="left:96px;top:130px;font-size:150px;">Комедия</div>
+<div class="abs osw" style="left:1000px;top:120px;width:820px;font-size:44px">«Горе от ума» – «комедия в&nbsp;четырёх действиях в&nbsp;стихах»</div>
+<div class="abs" style="left:100px;top:310px;width:1180px;height:500px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:20px">
+ <div class="card" style="display:flex;flex-direction:column"><div class="h">Комедия</div><div class="x">порок и нелепость высмеяны; финал без гибели героя</div><div class="x it" style="margin-top:auto">«Недоросль», «Ревизор», «Горе от ума»</div></div>
+ <div class="card dk" style="display:flex;flex-direction:column"><div class="h gold">Трагедия</div><div class="x">конфликт неразрешим; герой гибнет или терпит крушение</div><div class="x it" style="margin-top:auto">«Гамлет» Шекспира</div></div>
+ <div class="card" style="display:flex;flex-direction:column"><div class="h">Драма-жанр</div><div class="x">серьёзный конфликт обычной жизни, без установки на смех</div><div class="x it" style="margin-top:auto">«Гроза» Островского</div></div>
+</div>
+<div class="abs dplate" style="left:100px;top:850px;width:1180px;padding:22px 28px"><div class="p" style="font-size:34px">Мерило – не «весело или грустно», а чем разрешается конфликт и над чем смеётся автор.</div></div>
+<img class="abs frame" style="left:1340px;top:290px;width:480px;height:640px" src="b1c0eb906.jpg" alt="Титульный лист издания 1833 года"><div class="abs dplate cap" style="left:1340px;top:930px;width:480px;padding:10px 16px;font-size:22px">Титульный лист издания 1833 года</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru red" style="left:96px;top:150px;font-size:210px;">Комедия?</div>
+<div class="abs pl parchc" style="left:100px;top:420px;width:1720px">Чацкий никого не смешит, а в финале уезжает: «Карету мне, карету!» Почему Грибоедов всё-таки назвал пьесу комедией?</div>
+<div class="abs parline" style="left:100px;top:660px;width:1720px"></div>
+<div class="abs osw red" style="left:100px;top:700px;width:1720px;font-size:48px">Кто в пьесе смешон? Над чем смеётся автор – над Чацким или над теми, кто объявил его безумным?</div>
+<div class="abs cap gold" style="left:100px;top:960px;width:1720px;font-size:28px">Отвечаем с примером из сцен, которые вы перечитали</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Гранка: как устроен текст драмы</div>
+<div class="abs" style="left:100px;top:150px;border-left:6px solid var(--red);padding-left:34px"><div class="play" style="width:1000px">
+<div class="mark">Действие первое. Явление 1</div>
+<div class="rm" style="margin-top:10px">Гостиная; в ней большие часы; справа дверь в спальню Софии, откудова слышно фортепияно с флейтою, которые потом умолкают. Лизанька середи комнаты спит, свесившись с кресел.</div>
+<div class="rm" style="margin-top:8px">(Утро, чуть день брежжится)</div>
+<div class="sp">Лизанька <span class="rm" style="font-family:'Alegreya',serif;letter-spacing:0">(вдруг просыпается, встает с кресел, оглядывается)</span></div>
+<div class="ln">Светает!.. Ах! как скоро ночь минула!<br>Вчера просилась спать: – отказ.</div>
+<div class="rm" style="margin-top:8px">&lt;…&gt;</div>
+<div class="sp">Голос Софии</div>
+<div class="ln">Который час?</div>
+<div class="sp">Лизанька</div>
+<div class="ln" style="padding-left:200px">Всё в доме поднялось.</div></div></div>
+<div class="abs ptr" style="left:1150px;top:172px;width:60px"></div><div class="abs" style="left:1230px;top:150px;width:600px"><div class="mark red" style="font-size:32px">действие и явление</div><div class="p" style="font-size:30px;line-height:1.25">новое явление – кто-то вошёл или вышел</div></div><div class="abs ptr" style="left:1150px;top:272px;width:60px"></div><div class="abs" style="left:1230px;top:250px;width:600px"><div class="mark red" style="font-size:32px">ремарка</div><div class="p" style="font-size:30px;line-height:1.25">голос автора: место, время, звук, поза</div></div><div class="abs ptr" style="left:1150px;top:397px;width:60px"></div><div class="abs" style="left:1230px;top:375px;width:600px"><div class="mark red" style="font-size:32px">имя и ремарка к реплике</div><div class="p" style="font-size:30px;line-height:1.25">кто говорит и как</div></div><div class="abs ptr" style="left:1150px;top:492px;width:60px"></div><div class="abs" style="left:1230px;top:470px;width:600px"><div class="mark red" style="font-size:32px">реплика</div><div class="p" style="font-size:30px;line-height:1.25">слова персонажа</div></div><div class="abs ptr" style="left:1150px;top:662px;width:60px"></div><div class="abs" style="left:1230px;top:640px;width:600px"><div class="mark red" style="font-size:32px">строка на двоих</div><div class="p" style="font-size:30px;line-height:1.25">одна стихотворная строка разделена между репликами</div></div>
+<div class="abs dplate" style="left:100px;top:880px;width:1720px;padding:18px 26px"><span class="p" style="font-size:31px">Явление меняется, когда меняется состав лиц на сцене: в действии III «Горя от ума» – 22 явления. «Голос Софии» – персонаж, которого слышно из-за двери</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Ремарка – это сцена</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:170px;">План</div>
+<div class="abs p parchc" style="left:100px;top:330px;width:860px">Режиссёр читает первую ремарку как задание художнику и звукорежиссёру. Из одной фразы получается декорация, свет, звук и поза.</div>
+<div class="abs" style="left:100px;top:570px;width:860px">
+ <div class="step" style="border-color:var(--parch)"><div class="n red">1</div><div><div class="h">Звук раньше света</div><div class="x">музыка из-за двери: там кто-то не спит</div></div></div>
+ <div class="step" style="border-color:var(--parch)"><div class="n red">2</div><div><div class="h">Поза</div><div class="x">служанка «спит, свесившись с кресел»</div></div></div>
+ <div class="step" style="border-color:var(--parch)"><div class="n red">3</div><div><div class="h">Часы</div><div class="x">время – главный предмет: «Который час?»</div></div></div>
+</div>
+<svg class="abs" style="left:1010px;top:120px" width="810" height="760" viewBox="0 0 810 760">
+<rect x="20" y="20" width="770" height="600" fill="none" stroke="#f1e6d0" stroke-width="5"/>
+<line x1="20" y1="620" x2="790" y2="620" stroke="#d2452a" stroke-width="10"/>
+<rect x="320" y="40" width="170" height="90" fill="#f1e6d0"/>
+<text x="405" y="96" fill="#17110d" font-family="Oswald" font-weight="600" font-size="30" text-anchor="middle">ЧАСЫ</text>
+<rect x="760" y="230" width="30" height="190" fill="#d2452a"/>
+<text x="740" y="210" fill="#f1e6d0" font-family="Oswald" font-weight="600" font-size="28" text-anchor="end">ДВЕРЬ В СПАЛЬНЮ</text>
+<text x="740" y="290" fill="#d9b15c" font-family="Alegreya" font-style="italic" font-size="30" text-anchor="end">фортепиано и флейта</text>
+<text x="740" y="328" fill="#d9b15c" font-family="Alegreya" font-style="italic" font-size="30" text-anchor="end">потом умолкают</text>
+<rect x="250" y="300" width="150" height="130" fill="none" stroke="#f1e6d0" stroke-width="5"/>
+<circle cx="325" cy="365" r="34" fill="#d2452a"/>
+<text x="325" y="470" fill="#f1e6d0" font-family="Oswald" font-weight="600" font-size="28" text-anchor="middle">ЛИЗА СПИТ В КРЕСЛАХ</text>
+<text x="405" y="680" fill="#f1e6d0" font-family="Oswald" font-weight="600" font-size="30" text-anchor="middle">ЗРИТЕЛЬНЫЙ ЗАЛ</text>
+<text x="405" y="725" fill="#d9b15c" font-family="Alegreya" font-style="italic" font-size="30" text-anchor="middle">свет: утро, чуть брезжит</text>
+</svg>
+<div class="abs cap gold" style="left:1010px;top:900px;width:810px;font-size:24px">Наш план сцены по ремарке д. I, явл. 1. Задание 3 листа – такой же план для действия IV</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Диалог и реплика</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:130px;">Чуть свет</div>
+<div class="abs p" style="left:900px;top:130px;width:920px;font-size:34px">Д. I, явл. 7. Сравните длину реплик: кто говорит много, кто отвечает коротко – уже характер и конфликт.</div>
+<div class="abs" style="left:100px;top:300px;width:1040px">
+ <div class="sp" style="font-family:'Alegreya SC',serif;font-size:32px;letter-spacing:.06em">Чацкий</div>
+ <div class="q" style="font-size:36px">«Чуть свет уж на ногах! и я у ваших ног.»</div>
+ <div class="q" style="font-size:31px;margin-top:4px">(С жаром целует руку)</div>
+ <div class="q" style="font-size:36px">«Ну, поцелуйте же, не ждали? Говорите! <…>»</div>
+ <div class="mark red" style="margin-top:6px;font-size:33px">ещё 11 строк без остановки</div>
+ <div class="sp" style="font-family:'Alegreya SC',serif;font-size:32px;letter-spacing:.06em;margin-top:18px">София</div>
+ <div class="q" style="font-size:36px">«Ах! Чацкий, я вам очень рада.»</div>
+ <div class="sp" style="font-family:'Alegreya SC',serif;font-size:32px;letter-spacing:.06em;margin-top:18px">Чацкий</div>
+ <div class="q" style="font-size:36px">«Вы ради? В добрый час.»</div>
+</div>
+<div class="abs card dk" style="left:1200px;top:330px;width:620px;height:600px">
+ <div class="h gold">Реплика в сторону</div>
+ <div class="x">София о Чацком: <i>(в сторону)</i> «Не человек, змея!»</div>
+ <div class="x">и сразу <i>громко и принуждённо</i> – вопрос ему.</div>
+ <div class="x" style="margin-top:18px">Слышит зритель, не слышит партнёр. Мы знаем, что Софья думает, а Чацкий – нет.</div></div>
+<div class="abs plate" style="left:100px;top:800px;width:1040px;padding:18px 24px;border:3px solid var(--ink)"><span class="p" style="font-size:31px"><b>Реплика</b> – слова одного персонажа. <b>Диалог</b> – обмен репликами. Ремарка при реплике подсказывает актёру, как её сказать.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Монолог</div>
+<div class="abs ru red" style="left:96px;top:128px;font-size:130px;">А судьи кто?</div>
+<div class="abs p parchc" style="left:100px;top:300px;width:1120px">Монолог – развёрнутая речь одного персонажа. Главный вопрос режиссёра: кому он говорит и слушает ли его кто-нибудь.</div>
+<div class="abs plate" style="left:100px;top:470px;width:1120px">
+ <div class="q" style="font-size:36px">«А судьи кто? – За древностию лет<br>К свободной жизни их вражда непримирима…»</div>
+ <div class="cap" style="margin-top:12px">Д. II, явл. 5. На сцене Фамусов и Скалозуб</div></div>
+<div class="abs" style="left:100px;top:720px;width:1120px">
+ <div class="step" style="border-color:var(--parch)"><div class="n gold">!</div><div><div class="h">Мизансцена в ремарке</div><div class="x">«Садятся все трое; Чацкий поодаль»: Грибоедов сам ставит Чацкого отдельно</div></div></div>
+</div>
+<img class="abs " style="left:1280px;top:0px;width:640px;height:975px" src="b3b7a5749.jpg" alt="Н. П. Рощин-Инсаров в роли Чацкого, 1890-е"><div class="abs dplate cap" style="left:1280px;top:975px;width:640px;padding:10px 16px;font-size:22px">Н. П. Рощин-Инсаров в роли Чацкого, 1890-е</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса I. Драма</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:130px;">За сценой</div>
+<div class="abs p" style="left:960px;top:120px;width:860px;font-size:34px">Внесценический персонаж: о нём говорят, но на сцену он не выходит.</div>
+<div class="abs" style="left:100px;top:300px;width:300px;height:640px;background:var(--ink);color:var(--parch);padding:24px">
+ <div class="mark gold" style="font-size:32px">На сцене</div>
+ <div class="p" style="font-size:31px;margin-top:14px;line-height:1.5">Фамусов<br>Софья<br>Лиза<br>Молчалин<br>Чацкий<br>Скалозуб<br>гости бала</div></div>
+<div class="abs" style="left:440px;top:300px;width:1380px;height:640px;display:grid;grid-template-rows:repeat(3,1fr);row-gap:20px"><div class="card"><div class="h" style="font-size:36px">Максим Петрович</div><div class="xi" style="font-size:31px">«Максим Петрович! Шутка!»</div><div class="cap" style="margin-top:10px">д. II, явл. 2: дядя Фамусова, образец карьеры</div></div><div class="card"><div class="h" style="font-size:36px">княгиня Марья Алексевна</div><div class="xi" style="font-size:31px">«что станет говорить / Княгиня Марья Алексевна!»</div><div class="cap" style="margin-top:10px">д. IV, последние слова пьесы</div></div><div class="card"><div class="h" style="font-size:36px">«наше солнышко», тётушка, Гильоме</div><div class="xi" style="font-size:31px">«А Гильоме, француз, подбитый ветерком?»</div><div class="cap" style="margin-top:10px">д. I, явл. 7: галерея Москвы в одном монологе</div></div></div>
+<div class="abs mark red" style="left:100px;top:975px;width:1720px;font-size:32px">Показать их нельзя – только через речь. Так Москва Фамусова становится больше сцены</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Домашняя, задание 4: сверка таблицы</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:170px;">Слух</div>
+<div class="abs p parchc" style="left:640px;top:160px;width:1180px">Д. III, явл. 14–21. Красные цифры – номера явлений. Сверьте: кто кому говорит и что прибавляет.</div>
+<div class="abs" style="left:100px;top:330px;width:1720px;height:510px;display:grid;grid-template-columns:repeat(6,1fr);column-gap:22px"><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">14</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">Софья →<br>г. N</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«Он не в своём уме.»</div>
+ <div style="margin-top:auto;height:40px;background:var(--red)"></div></div><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">15</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">г. N →<br>г. D</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«С ума сошёл!»</div>
+ <div style="margin-top:auto;height:74px;background:var(--red)"></div></div><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">16</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">г. D →<br>Загорецкий</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«в жёлтый дом, и на цепь»</div>
+ <div style="margin-top:auto;height:108px;background:var(--red)"></div></div><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">17</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">Загорецкий →<br>графиня-внучка</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«Представьте, я заметила сама»</div>
+ <div style="margin-top:auto;height:142px;background:var(--red)"></div></div><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">19</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">Загорецкий →<br>бабушка</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«изранен в лоб»</div>
+ <div style="margin-top:auto;height:176px;background:var(--red)"></div></div><div style="display:flex;flex-direction:column">
+ <div class="nums red" style="font-size:64px">21</div>
+ <div style="height:6px;background:var(--parch);margin:10px 0 14px"></div>
+ <div class="mark gold" style="font-size:30px">все →<br>все</div>
+ <div class="q parchc" style="font-size:31px;margin-top:10px">«Шампанское стаканами тянул.»</div>
+ <div style="margin-top:auto;height:210px;background:var(--red)"></div></div></div>
+<div class="abs plate" style="left:100px;top:870px;width:1720px;padding:20px 28px"><span class="p" style="font-size:33px">Итог в явл. 21 – Фамусов: «Ученье – вот чума, учёность – вот причина». Слух – диалог без Чацкого: о нём говорят, пока его нет на сцене.</span></div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Вопрос режиссёру</div>
+<div class="abs ru " style="left:96px;top:130px;font-size:140px;">Как ставить</div><div class="abs ru " style="left:96px;top:290px;font-size:140px;">слух?</div>
+<img class="abs frame" style="left:1400px;top:80px;width:420px;height:354px" src="bf6335e06.jpg" alt="«Горе от ума» на сцене, 1911: Чацкий – П. Садовский, графиня-внучка – Е. Лешковская"><div class="abs dplate cap" style="left:1400px;top:434px;width:420px;padding:10px 16px;font-size:22px">«Горе от ума» на сцене, 1911: Чацкий – П. Садовский, графиня-внучка – Е. Лешковская</div>
+<div class="abs dplate" style="left:100px;top:600px;width:1720px;padding:28px 34px">
+ <div class="pl" style="font-size:40px">Слух идёт через восемь явлений. Как показать на сцене, что он растёт: кто где стоит, куда движется толпа, что со светом и музыкой бала?</div>
+ <div class="osw red" style="font-size:44px;margin-top:26px">А где в это время Чацкий – и что увидит зритель, когда он войдёт?</div></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса II</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Направления</div>
+<div class="abs p" style="left:1100px;top:100px;width:720px;font-size:32px">Карта всего курса. Границы условны: у одного писателя бывают черты двух направлений.</div>
+<div class="abs" style="left:100px;top:322px;width:1720px;height:6px;background:var(--ink)"></div>
+<div class="abs" style="left:100px;top:302px;width:1720px;height:620px;display:grid;grid-template-columns:repeat(4,1fr);column-gap:30px"><div style="display:flex;flex-direction:column">
+ <div style="width:44px;height:44px;border-radius:50%;background:var(--red);margin-bottom:22px"></div>
+ <div class="osw" style="font-size:44px">классицизм</div>
+ <div class="cap" style="font-size:26px;margin-top:6px">XVIII век</div>
+ <div class="p" style="font-size:31px;margin-top:12px">разум, правило, долг</div>
+ <div class="p it" style="font-size:30px;margin-top:10px">Ломоносов, Державин, Фонвизин</div>
+ <div class="p" style="font-size:30px;margin-top:14px;border-top:2px solid var(--ink);padding-top:10px">герой: добродетель или порок, без середины</div>
+ <div class="mark red" style="margin-top:auto;font-size:34px"></div></div><div style="display:flex;flex-direction:column">
+ <div style="width:44px;height:44px;border-radius:50%;background:var(--red);margin-bottom:22px"></div>
+ <div class="osw" style="font-size:44px">сентиментализм</div>
+ <div class="cap" style="font-size:26px;margin-top:6px">конец XVIII века</div>
+ <div class="p" style="font-size:31px;margin-top:12px">чувство, простой человек</div>
+ <div class="p it" style="font-size:30px;margin-top:10px">Карамзин</div>
+ <div class="p" style="font-size:30px;margin-top:14px;border-top:2px solid var(--ink);padding-top:10px">герой: чувствительная душа, крестьянка тоже</div>
+ <div class="mark red" style="margin-top:auto;font-size:34px"></div></div><div style="display:flex;flex-direction:column">
+ <div style="width:44px;height:44px;border-radius:50%;background:var(--ink);margin-bottom:22px"></div>
+ <div class="osw" style="font-size:44px">романтизм</div>
+ <div class="cap" style="font-size:26px;margin-top:6px">начало XIX века</div>
+ <div class="p" style="font-size:31px;margin-top:12px">исключительный герой, мечта, бунт</div>
+ <div class="p it" style="font-size:30px;margin-top:10px">Жуковский, Лермонтов</div>
+ <div class="p" style="font-size:30px;margin-top:14px;border-top:2px solid var(--ink);padding-top:10px">герой: одиночка против мира</div>
+ <div class="mark red" style="margin-top:auto;font-size:34px">после «Горя от ума»</div></div><div style="display:flex;flex-direction:column">
+ <div style="width:44px;height:44px;border-radius:50%;background:var(--ink);margin-bottom:22px"></div>
+ <div class="osw" style="font-size:44px">реализм</div>
+ <div class="cap" style="font-size:26px;margin-top:6px">XIX век</div>
+ <div class="p" style="font-size:31px;margin-top:12px">характер и среда</div>
+ <div class="p it" style="font-size:30px;margin-top:10px">Пушкин, Гоголь, Островский, Тургенев, Толстой, Достоевский, Чехов</div>
+ <div class="p" style="font-size:30px;margin-top:14px;border-top:2px solid var(--ink);padding-top:10px">герой: тип своей среды и времени</div>
+ <div class="mark red" style="margin-top:auto;font-size:34px">весь курс</div></div></div>
+<div class="abs dplate" style="left:100px;top:950px;width:1720px;padding:14px 26px"><span class="p" style="font-size:31px">«Горе от ума» (1824) – на стыке: форма классицизма, люди и финал уже реалистические</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Касса II</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:150px;">На стыке</div>
+<div class="abs p parchc" style="left:1000px;top:120px;width:820px;font-size:33px">Почему «Горе от ума» нельзя положить в одну ячейку.</div>
+<div class="abs" style="left:100px;top:300px;width:1290px;height:450px;display:grid;grid-template-columns:1fr 1fr;column-gap:26px">
+ <div class="card"><div class="h">От классицизма</div><div class="x">одно место – дом Фамусова;<br>одни сутки – от утра до ночи после бала;<br>говорящие фамилии: Молчалин, Скалозуб, Тугоуховский;<br>комедия высмеивает пороки: угодничество, чинопочитание</div></div>
+ <div class="card dk"><div class="h gold">К реализму</div><div class="x">два конфликта – любовный и общественный;<br>герои – типы московского общества, а не схемы добродетели и порока;<br>живая разговорная речь, у каждого свой язык;<br>открытый финал</div></div>
+</div>
+<div class="abs plate" style="left:100px;top:780px;width:1290px;padding:16px 24px"><span class="p" style="font-size:31px">Классицизм требует развязки: порок наказан. Здесь развязка – отъезд героя и страх Фамусова перед молвой.</span></div>
+<div class="abs cap gold" style="left:100px;top:960px;width:1290px;font-size:26px">Задание 4 листа: шесть произведений курса – по ячейкам</div>
+<img class="abs frame" style="left:1440px;top:320px;width:380px;height:500px" src="b0b36cd9b.jpg" alt="И. Н. Крамской. Портрет А. С. Грибоедова, 1873"><div class="abs dplate cap" style="left:1440px;top:820px;width:380px;padding:10px 16px;font-size:22px">И. Н. Крамской. Портрет А. С. Грибоедова, 1873</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Вопрос режиссёру</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Две постановки</div>
+<img class="abs frame" style="left:1420px;top:290px;width:400px;height:474px" src="b3d26128a.jpg" alt="Д. Н. Кардовский. Фамусов. «Нива», 1912"><div class="abs dplate cap" style="left:1420px;top:764px;width:400px;padding:10px 16px;font-size:22px">Д. Н. Кардовский. Фамусов. «Нива», 1912</div>
+<div class="abs" style="left:100px;top:300px;width:1280px;display:grid;grid-template-columns:1fr 1fr;column-gap:30px">
+ <div class="card" style="height:430px;display:flex;flex-direction:column"><div class="h">Как классицистская комедия</div><div class="x">порок наказан, добродетель торжествует, все роли ясны с первого выхода</div><div class="x it" style="margin-top:auto">финал: обличитель прав, глупцы осмеяны</div></div>
+ <div class="card dk" style="height:430px;display:flex;flex-direction:column"><div class="h gold">Как реалистическая пьеса</div><div class="x">у каждого своя правда; Фамусов не злодей, а отец и хозяин дома</div><div class="x it" style="margin-top:auto">финал: никто не победил, Фамусов боится только молвы</div></div>
+</div>
+<div class="abs osw red" style="left:100px;top:800px;width:1280px;font-size:44px">Чем будут отличаться Фамусов и финал в двух спектаклях? Какой спектакль поставили бы вы?</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Касса III</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:200px;">Стих</div>
+<div class="abs p parchc" style="left:100px;top:330px;width:1290px">Силлабо-тоника: считаем слоги и ударения. Ударный слог повторяется через равное число безударных. Повторяющийся кусок – стопа.</div>
+<div class="abs" style="left:100px;top:510px;width:1290px;display:grid;grid-template-columns:repeat(3,1fr);row-gap:44px;column-gap:24px"><div><div class="osw gold" style="font-size:36px;margin-bottom:14px">ямб</div><div class="vst"><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div><div class="sy st" style="min-width:100px;height:100px;font-size:36px">ТА</div></div></div><div><div class="osw gold" style="font-size:36px;margin-bottom:14px">хорей</div><div class="vst"><div class="sy st" style="min-width:100px;height:100px;font-size:36px">ТА</div><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div></div></div><div><div class="osw gold" style="font-size:36px;margin-bottom:14px">дактиль</div><div class="vst"><div class="sy st" style="min-width:100px;height:100px;font-size:36px">ТА</div><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div></div></div><div><div class="osw gold" style="font-size:36px;margin-bottom:14px">амфибрахий</div><div class="vst"><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div><div class="sy st" style="min-width:100px;height:100px;font-size:36px">ТА</div><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div></div></div><div><div class="osw gold" style="font-size:36px;margin-bottom:14px">анапест</div><div class="vst"><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div><div class="sy" style="min-width:100px;height:100px;font-size:36px">та</div><div class="sy st" style="min-width:100px;height:100px;font-size:36px">ТА</div></div></div></div>
+<div class="abs plate" style="left:100px;top:930px;width:1720px;padding:16px 26px"><span class="p" style="font-size:31px">Систему ввели в XVIII веке Тредиаковский (1735) и Ломоносов (1739). Подробно – </span></div>
+<img class="abs frame" style="left:1440px;top:120px;width:380px;height:500px" src="bf9bc3e35.jpg" alt="А. Колпашников. Портрет В. К. Тредиаковского, вторая половина XVIII века"><div class="abs dplate cap" style="left:1440px;top:620px;width:380px;padding:10px 16px;font-size:22px">А. Колпашников. Портрет В. К. Тредиаковского, вторая половина XVIII века</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса III</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Пять размеров</div>
+<div class="abs tb23" style="left:100px;top:290px;width:1720px"><table class="tb"><tr><th>размер</th><th>стопа</th><th>строка-образец</th><th>ударные</th><th>чья</th></tr><tr><td class="k">хорей</td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">ТА-та</td><td><i>«Три девицы под окном»</i></td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">1, 3, 7</td><td style="font-size:27px">Пушкин, «Сказка о царе Салтане»</td></tr><tr><td class="k">ямб</td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">та-ТА</td><td><i>«Я вас любил: любовь ещё, быть может»</i></td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">2, 4, 6, 8, 10</td><td style="font-size:27px">Пушкин, 1829</td></tr><tr><td class="k">дактиль</td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">ТА-та-та</td><td><i>«В море царевич купает коня»</i></td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">1, 4, 7, 10</td><td style="font-size:27px">Лермонтов, «Морская царевна»</td></tr><tr><td class="k">амфибрахий</td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">та-ТА-та</td><td><i>«Не ветер бушует над бором»</i></td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">2, 5, 8</td><td style="font-size:27px">Некрасов, «Мороз, Красный нос»</td></tr><tr><td class="k">анапест</td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">та-та-ТА</td><td><i>«На заре ты её не буди»</i></td><td style="font-family:Oswald,sans-serif;font-weight:600;white-space:nowrap">3, 6, 9</td><td style="font-size:27px">Фет</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:930px;width:1720px;padding:16px 26px"><span class="p" style="font-size:32px">Размер называют двумя словами: число стоп + стопа. «Пятистопный ямб», «трёхстопный анапест»</span></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса III. Набор строки</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:150px;">Ямб</div>
+<div class="abs p" style="left:640px;top:110px;width:1180px;font-size:33px">Каждый слог – литера. Ударные – тёмные. Цифры – номера слогов.</div>
+<div class="abs q" style="left:100px;top:300px;font-size:36px">«Я вас любил: любовь ещё, быть может,</div>
+<div class="abs" style="left:100px;top:360px"><div class="vst"><div class="sy"><b>1</b>Я</div><div class="sy st"><b>2</b>вас</div><div class="sy"><b>3</b>лю</div><div class="sy st"><b>4</b>бил</div><div class="sy"><b>5</b>лю</div><div class="sy st"><b>6</b>бовь</div><div class="sy"><b>7</b>е</div><div class="sy st"><b>8</b>щё</div><div class="sy"><b>9</b>быть</div><div class="sy st"><b>10</b>мо</div><div class="sy"><b>11</b>жет</div></div></div>
+<div class="abs q" style="left:100px;top:530px;font-size:36px">В душе моей угасла не совсем;»</div>
+<div class="abs" style="left:100px;top:590px"><div class="vst"><div class="sy"><b>1</b>В ду</div><div class="sy st"><b>2</b>ше</div><div class="sy"><b>3</b>мо</div><div class="sy st"><b>4</b>ей</div><div class="sy"><b>5</b>у</div><div class="sy st"><b>6</b>гас</div><div class="sy"><b>7</b>ла</div><div class="sy miss"><b>8</b>не</div><div class="sy"><b>9</b>со</div><div class="sy st"><b>10</b>всем</div></div></div>
+<div class="abs" style="left:1240px;top:540px;width:580px">
+ <div class="step"><div class="n red">1</div><div><div class="h">Ударные чётные</div><div class="x">2, 4, 6, 8, 10 – ямб</div></div></div>
+ <div class="step"><div class="n red">2</div><div><div class="h">Последний ударный</div><div class="x">10 : 2 = 5 стоп</div></div></div>
+</div>
+<div class="abs dplate" style="left:100px;top:860px;width:1720px;padding:18px 26px"><span class="p" style="font-size:32px">Во второй строке восьмой слог без ударения (пунктир) – пропуск ударения, пиррихий. Размер от этого не меняется: пятистопный ямб. Окончание первой строки женское, второй – мужское</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Касса III. Как не ошибиться</div>
+<div class="abs ru red" style="left:96px;top:128px;font-size:150px;">Ловушки</div>
+<div class="abs" style="left:100px;top:300px;width:1000px">
+ <div class="step" style="border-color:var(--parch)"><div class="n red">1</div><div><div class="h parchc">Считаем по номерам</div><div class="x parchc">через один слог – двусложный: чётные – ямб, нечётные – хорей; через два – трёхсложный, решает первый ударный: 1 – дактиль, 2 – амфибрахий, 3 – анапест</div></div></div>
+ <div class="step" style="border-color:var(--parch)"><div class="n red">2</div><div><div class="h parchc">Второй слог ещё не ямб</div><div class="x parchc">«Не ветер бушует над бором,» – ударные 2, 5, 8: промежуток два слога, это амфибрахий</div></div></div>
+ <div class="step" style="border-color:var(--parch)"><div class="n red">3</div><div><div class="h parchc">Стопы – по последнему ударному</div><div class="x parchc">а не по числу ударений: пропуски бывают почти в каждой строке</div></div></div>
+</div>
+<div class="abs plate" style="left:1160px;top:300px;width:660px;height:570px">
+ <div class="mark red" style="font-size:32px">Формулы стоп</div>
+ <div class="cap" style="font-size:26px;margin-top:6px">p – номер последнего ударного слога</div>
+ <table class="tb" style="margin-top:16px"><tr><td class="k">ямб</td><td>p : 2</td></tr><tr><td class="k">хорей</td><td>(p + 1) : 2</td></tr><tr><td class="k">дактиль</td><td>(p + 2) : 3</td></tr><tr><td class="k">амфибрахий</td><td>(p + 1) : 3</td></tr><tr><td class="k">анапест</td><td>p : 3</td></tr></table></div>
+<div class="abs plate" style="left:100px;top:895px;width:1720px;padding:14px 24px"><span class="p" style="font-size:31px">Окончание строки – отдельно от стопы: мужское (ударный последний слог), женское (предпоследний), дактилическое (третий от конца)</span></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса III. Стих «Горя от ума»</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Вольный ямб</div>
+<div class="abs p" style="left:100px;top:270px;width:1720px;font-size:33px">Ямб, но число стоп в строках разное. Так написаны вся комедия и большинство басен Крылова.</div>
+<div class="abs" style="left:100px;top:350px;width:1720px"><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Чуть свет уж на ногах! и я у ваших ног.</div>
+ <div class="bar" style="width:840px">6 стоп</div></div><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Ну, поцелуйте же, не ждали? Говорите!</div>
+ <div class="bar" style="width:840px">6 стоп</div></div><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Что ж, ради? Нет? В лицо мне посмотрите.</div>
+ <div class="bar" style="width:700px">5 стоп</div></div><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Удивлены? и только? вот приём!</div>
+ <div class="bar" style="width:700px">5 стоп</div></div><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Как будто не прошло недели,</div>
+ <div class="bar" style="width:560px">4 стопы</div></div><div style="display:grid;grid-template-columns:780px 1fr;column-gap:30px;align-items:center;margin-bottom:16px">
+ <div class="q" style="font-size:31px">Как будто бы вчера, вдвоём</div>
+ <div class="bar" style="width:560px">4 стопы</div></div></div>
+<div class="abs cap" style="left:100px;top:810px;width:780px;font-size:24px">Чацкий входит к Софье: д. I, явл. 7, ст. 304–309</div>
+<div class="abs dplate" style="left:100px;top:880px;width:1720px;padding:18px 26px"><span class="p" style="font-size:32px">Длинные строки – напор, короткие – сбивка дыхания. Вольный стих близок к разговору, и его легко делить на реплики</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru red" style="left:96px;top:150px;font-size:220px;">Зачем?</div>
+<div class="abs pl parchc" style="left:100px;top:440px;width:1720px">Трагедии XVIII века обычно писали ровным шестистопным ямбом с парной рифмой. Почему Грибоедов взял вольный ямб?</div>
+<div class="abs parline" style="left:100px;top:650px;width:1720px"></div>
+<div class="abs osw red" style="left:100px;top:690px;width:1720px;font-size:46px">Что даёт актёру строка, которую делят два персонажа: «Который час?» – «Всё в доме поднялось.»?</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса III. Рифма и строфа</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:150px;">Рифма</div>
+<div class="abs" style="left:780px;top:100px;width:1040px;display:grid;grid-template-columns:1fr 1fr;column-gap:26px">
+ <div class="card"><div class="h">Мужская</div><div class="x">ударение на последнем слоге: <i>совсем – ничем</i></div></div>
+ <div class="card"><div class="h">Женская</div><div class="x">на предпоследнем: <i>может – тревожит</i></div></div></div>
+<div class="abs cap" style="left:780px;top:345px;width:1040px;font-size:24px">Пушкин, «Я вас любил…». Дактилическая рифма – ударение на третьем слоге от конца</div>
+<div class="abs" style="left:100px;top:440px;width:1720px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:60px"><div><div class="osw" style="font-size:40px">смежная</div><div class="cap" style="font-size:26px">AABB</div></div><div><div class="osw" style="font-size:40px">перекрёстная</div><div class="cap" style="font-size:26px">ABAB</div></div><div><div class="osw" style="font-size:40px">кольцевая</div><div class="cap" style="font-size:26px">ABBA</div></div></div>
+<svg class="abs" style="left:100px;top:600px" width="1720" height="120" viewBox="0 0 1720 120">
+<path d="M66,110 C66,40 200,40 200,110" fill="none" stroke="#d2452a" stroke-width="5"/><path d="M333,110 C333,40 466,40 466,110" fill="none" stroke="#1b1410" stroke-width="5"/>
+<path d="M659,110 C659,20 926,20 926,110" fill="none" stroke="#d2452a" stroke-width="5"/><path d="M793,110 C793,20 1059,20 1059,110" fill="none" stroke="#1b1410" stroke-width="5"/>
+<path d="M1252,110 C1252,0 1652,0 1652,110" fill="none" stroke="#d2452a" stroke-width="5"/><path d="M1386,110 C1386,40 1519,40 1519,110" fill="none" stroke="#1b1410" stroke-width="5"/>
+</svg>
+<div class="abs" style="left:100px;top:730px;width:1720px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:60px"><div style="display:grid;grid-template-columns:repeat(4,1fr);column-gap:6px"><div class="p it" style="font-size:30px;text-align:center">хороши</div><div class="p it" style="font-size:30px;text-align:center">души</div><div class="p it" style="font-size:30px;text-align:center">прищуря</div><div class="p it" style="font-size:30px;text-align:center">буря</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);column-gap:6px"><div class="p it" style="font-size:30px;text-align:center">приём</div><div class="p it" style="font-size:30px;text-align:center">недели</div><div class="p it" style="font-size:30px;text-align:center">вдвоём</div><div class="p it" style="font-size:30px;text-align:center">надоели</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);column-gap:6px"><div class="p it" style="font-size:30px;text-align:center">Стрекоза</div><div class="p it" style="font-size:30px;text-align:center">пропела</div><div class="p it" style="font-size:30px;text-align:center">успела</div><div class="p it" style="font-size:30px;text-align:center">в глаза</div></div></div>
+<div class="abs" style="left:100px;top:790px;width:1720px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:60px"><div class="cap" style="font-size:24px">Грибоедов, д. I, явл. 7, ст. 311–314</div><div class="cap" style="font-size:24px">там же, ст. 307–310</div><div class="cap" style="font-size:24px">Крылов, «Стрекоза и Муравей»</div></div>
+<div class="abs dplate" style="left:100px;top:880px;width:1720px;padding:16px 26px"><span class="p" style="font-size:31px">Строфа – группа строк с повторяющейся рифмовкой; катрен – четыре строки. В «Горе от ума» строф нет: рифмовка всё время меняется</span></div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Касса IV</div>
+<div class="abs ru " style="left:96px;top:120px;font-size:150px;">Тропы</div><div class="abs ru " style="left:104px;top:290px;font-size:84px;">и фигуры</div>
+<div class="abs dplate" style="left:820px;top:110px;width:1000px;padding:20px 26px">
+ <div class="p" style="font-size:33px"><b class="gold">Троп</b> – слово в переносном значении. Замените прямым – смысл сломается.</div>
+ <div class="p" style="font-size:33px;margin-top:10px"><b class="gold">Фигура</b> – необычный строй фразы. Перескажите обычным порядком – пропадёт сила.</div></div>
+<div class="abs kassa" style="left:100px;top:440px;width:840px;height:480px;grid-template-columns:1fr 1fr;color:var(--ink);background:var(--parch)"><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">эпитет</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">метафора</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">олицетворение</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">сравнение</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">гипербола</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">литота</div></div><div class="c pa" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">метонимия</div></div><div class="c pa"><div class="t red" style="font-size:32px">тропы</div></div></div>
+<div class="abs kassa" style="left:980px;top:440px;width:840px;height:480px;grid-template-columns:1fr 1fr;color:var(--ink);background:var(--parch)"><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">анафора</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">антитеза</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">инверсия</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">риторический вопрос</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">риторическое восклицание</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">лексический повтор</div></div><div class="c on" style="justify-content:center;padding:10px 16px"><div class="t" style="font-size:32px">градация</div></div><div class="c pa"><div class="t red" style="font-size:32px">фигуры</div></div></div>
+<div class="abs osw" style="left:100px;top:960px;width:1720px;font-size:36px">Все эти термины были в пробном </div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Касса IV. Тропы</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:120px;">Перенос</div>
+<div class="abs p" style="left:800px;top:110px;width:1020px;font-size:33px">Большинство примеров – из «Горя от ума»: комедия набита тропами, потому что её говорят, а не читают.</div>
+<div class="abs" style="left:100px;top:280px;width:1720px"><table class="tb tb30"><tr><th>троп</th><th>пример</th><th>откуда</th><th>как узнать</th></tr><tr><td class="k">метафора</td><td><i>«Не человек, змея!»</i></td><td style="font-size:27px">Софья о Чацком, д. I, явл. 7</td><td style="font-size:28px">сходство без «как»</td></tr><tr><td class="k">сравнение</td><td><i>«Велите ж мне в огонь – пойду как на обед.»</i></td><td style="font-size:27px">Чацкий, там же</td><td style="font-size:28px">есть «как»</td></tr><tr><td class="k">гипербола</td><td><i>«Родных мильон у них»</i></td><td style="font-size:27px">Чацкий, там же</td><td style="font-size:28px">преувеличение</td></tr><tr><td class="k">эпитет</td><td><i>«Лето красное»</i></td><td style="font-size:27px">Крылов, «Стрекоза и Муравей»</td><td style="font-size:28px">образное определение</td></tr><tr><td class="k">олицетворение</td><td><i>«Мороз-воевода дозором Обходит владенья свои.»</i></td><td style="font-size:27px">Некрасов, «Мороз, Красный нос»</td><td style="font-size:28px">неживое действует как живое</td></tr><tr><td class="k">литота</td><td><i>«Ваш шпиц, прелестный шпиц, не более наперстка»</i></td><td style="font-size:27px">Молчалин, д. III, явл. 12</td><td style="font-size:28px">преуменьшение</td></tr><tr><td class="k">метонимия</td><td><i>весь зал смеялся (смеются люди)</i></td><td style="font-size:27px">наш пример, не цитата</td><td style="font-size:28px">замена по смежности</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:915px;width:1720px;padding:18px 26px"><span class="p" style="font-size:32px">Сомневаетесь – замените слово прямым: «змея» → «коварный человек». Смысл остался, образ пропал – значит, был троп</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Касса IV. Фигуры</div>
+<div class="abs ru red" style="left:96px;top:128px;font-size:150px;">Строй</div>
+<div class="abs p parchc" style="left:700px;top:110px;width:1120px;font-size:33px">Слова прямые, а фраза построена необычно. Здесь всё – из сцен, которые вы перечитали.</div>
+<div class="abs" style="left:100px;top:300px;width:1720px;height:660px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;column-gap:24px;row-gap:24px"><div class="card" style="display:flex;flex-direction:column"><div class="h" style="font-size:34px">антитеза</div><div class="xi" style="font-size:31px">«Дома новы, но предрассудки стары.»</div><div class="cap" style="margin-top:auto;font-size:23px">Чацкий, д. II, явл. 5</div></div><div class="card dk" style="display:flex;flex-direction:column"><div class="h gold" style="font-size:34px">риторический вопрос</div><div class="xi" style="font-size:31px">«А судьи кто?»</div><div class="cap gold" style="margin-top:auto;font-size:23px">там же: ответа он не ждёт</div></div><div class="card" style="display:flex;flex-direction:column"><div class="h" style="font-size:34px">анафора</div><div class="xi" style="font-size:31px">«Как будто не прошло недели,<br>Как будто бы вчера, вдвоём»</div><div class="cap" style="margin-top:auto;font-size:23px">д. I, явл. 7: одинаковое начало строк</div></div><div class="card" style="display:flex;flex-direction:column"><div class="h" style="font-size:34px">лексический повтор</div><div class="xi" style="font-size:31px">«Карету мне, карету!»</div><div class="cap" style="margin-top:auto;font-size:23px">д. IV, явл. 14</div></div><div class="card dk" style="display:flex;flex-direction:column"><div class="h gold" style="font-size:34px">градация</div><div class="xi" style="font-size:31px">«Спешил!.. летел! дрожал!»</div><div class="cap gold" style="margin-top:auto;font-size:23px">там же: по нарастанию</div></div><div class="card" style="display:flex;flex-direction:column"><div class="h" style="font-size:34px">инверсия</div><div class="xi" style="font-size:31px">«Свежо предание, а верится с трудом.»</div><div class="cap" style="margin-top:auto;font-size:23px">д. II, явл. 2: не «предание свежо»</div></div></div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Проба, устно</div>
+<div class="abs ru " style="left:96px;top:120px;font-size:140px;">Что за приём?</div>
+<div class="abs" style="left:100px;top:300px;width:1720px"><div style="display:grid;grid-template-columns:90px 1fr 420px;column-gap:20px;align-items:center;margin-bottom:30px"><div class="nums" style="font-size:80px">1</div><div><div class="q" style="font-size:42px">«Служить бы рад, прислуживаться тошно.»</div><div class="osw" style="font-size:32px;margin-top:8px">Чацкий, д. II, явл. 2</div></div><div class="dplate" style="height:120px;padding:14px 20px"><div class="mark gold">термин</div></div></div><div style="display:grid;grid-template-columns:90px 1fr 420px;column-gap:20px;align-items:center;margin-bottom:30px"><div class="nums" style="font-size:80px">2</div><div><div class="q" style="font-size:42px">«Сыщу её на дне морском.»</div><div class="osw" style="font-size:32px;margin-top:8px">Фамусов о родне, д. II, явл. 5</div></div><div class="dplate" style="height:120px;padding:14px 20px"><div class="mark gold">термин</div></div></div><div style="display:grid;grid-template-columns:90px 1fr 420px;column-gap:20px;align-items:center;margin-bottom:30px"><div class="nums" style="font-size:80px">3</div><div><div class="q" style="font-size:42px">«Ну бал! Ну Фамусов! умел гостей назвать!»</div><div class="osw" style="font-size:32px;margin-top:8px">графиня-внучка, д. IV, явл. 1</div></div><div class="dplate" style="height:120px;padding:14px 20px"><div class="mark gold">термин</div></div></div></div>
+<div class="abs dplate" style="left:100px;top:900px;width:1720px;padding:20px 28px"><span class="p" style="font-size:33px">Назовите термин и покажите слова, в которых он «сидит». Где-то возможны два ответа</span></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Где это на экзамене</div>
+<div class="abs ru " style="left:96px;top:128px;font-size:150px;">Ответ</div>
+<div class="abs p" style="left:720px;top:110px;width:1100px;font-size:33px">Как на экзамене: краткий ответ – это термин, записанный без ошибки формы.</div>
+<div class="abs" style="left:100px;top:300px;width:1720px"><table class="tb"><tr><th style="width:230px">задания</th><th style="width:470px">по чему</th><th>что пишем</th></tr><tr><td class="k">1–3</td><td>фрагмент эпоса или драмы</td><td>термин (1); соответствие цифрами (2); два термина подряд в форме пропусков (3)</td></tr><tr><td class="k">6–8</td><td>стихотворение</td><td>два термина подряд в форме пропусков (6); одно слово (7); все верные цифры из перечня (8)</td></tr><tr><td class="k">4, 5, 9, 10</td><td>тот же текст, развёрнуто</td><td>термин помогает, но баллы – за утверждение, аргумент и примеры</td></tr><tr><td class="k">11</td><td>одна тема из пяти</td><td>сочинение не менее 200 слов: термины – инструмент анализа</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:860px;width:1720px;padding:18px 26px"><span class="p" style="font-size:32px">Без пробелов и запятых, в форме пропуска, как в пробном: «таким метром, как ___» – ямб; «создаёт ___ композицию» – кольцевую. Одно верное слово из двух – 0. Лист, задание 7: 6–8 по Пушкину</span></div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs ru " style="left:96px;top:80px;font-size:170px;">Итог</div>
+<div class="abs dplate" style="left:640px;top:100px;width:1180px;padding:16px 24px"><span class="p" style="font-size:32px">Касса собрана: 16 литер, которыми набирается любой краткий ответ.</span></div>
+<div class="abs kassa" style="left:100px;top:290px;width:860px;height:600px;grid-template-columns:repeat(4,1fr);color:var(--ink);background:var(--parch)"><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">эпос</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">лирика</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">драма</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">комедия</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">ремарка</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">реплика</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">монолог</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">за сценой</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">классицизм</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">реализм</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">стопа</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">ямб</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">вольный ямб</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">рифмовка</div></div><div class="c pa" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">троп</div></div><div class="c on" style="justify-content:center;padding:6px 12px"><div class="t" style="font-size:32px">фигура</div></div></div>
+<div class="abs card" style="left:1000px;top:290px;width:820px;height:600px">
+ <div class="h">Домашняя </div>
+ <div class="x" style="font-size:31px">1. Размер: четыре строки и начало басни Крылова.</div>
+ <div class="x" style="font-size:31px">2. Термины в форме пропуска.</div>
+ <div class="x" style="font-size:31px">3. Ломоносов: рифмовка и приёмы, как 7 и 8.</div>
+ <div class="x" style="font-size:31px">4. Прочитать: «Недоросль», «Бедная Лиза», Ломоносов и Державин – что и на что смотреть, в файле.</div>
+ <div class="x" style="font-size:31px;margin-top:18px;border-top:3px solid var(--ink);padding-top:12px">дальше – «Горе от ума» и ваш вопрос к Грибоедову</div></div>
+<div class="abs osw" style="left:100px;top:930px;width:1720px;font-size:38px">Конспект и домашняя – отдельными файлами, в руки сегодня</div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

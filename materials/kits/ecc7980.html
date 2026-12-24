@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Теория литературы и теория поэзии</title><meta name="robots" content="noindex"><style>:root{--paper:#efe6d4;--paper2:#f7f0e1;--card:#fbf6ea;--ink:#2a2118;--muted:#5c4f42;--red:#7a1f1f;--teal:#2c4a52;--ochre:#b07d2b;--line:#d8c7a6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#d9cdb5;color:var(--ink)}
+body{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.slide{position:absolute;inset:0;padding:80px 110px 100px;display:flex;flex-direction:column;
+ background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.55),transparent 55%),radial-gradient(ellipse at 90% 95%,rgba(176,125,43,.18),transparent 50%),var(--paper)}
+.slide::before{content:"";position:absolute;inset:26px;border:2px solid rgba(122,31,31,.25);pointer-events:none}
+.slide::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 60px,var(--teal) 60px 120px,var(--ochre) 120px 180px);opacity:.55}
+.slide.dark{background:radial-gradient(ellipse at 20% 20%,#3a4f55,#22343a 70%);color:#f3ead8}
+.slide.dark h1,.slide.dark .lead{color:#f3ead8}.slide.dark .kicker{color:#e0c48c}
+.slide:not(.on){display:none !important}
+.slide .inner{position:relative;flex:1;display:flex;flex-direction:column;transform-origin:top left}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;color:var(--ink)}
+h1{font-size:110px;line-height:1.02;font-weight:700}
+h1 em{color:var(--red);font-style:italic;font-weight:400}
+.h1s{font-size:96px;margin-bottom:30px}
+h2{font-size:70px;line-height:1.08;margin-bottom:34px;font-weight:700}
+h3{font-size:46px;margin-bottom:12px}
+h4{font-size:40px;color:var(--red);margin-bottom:8px}
+.kicker{font-size:28px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:14px;font-weight:700}
+p{font-size:38px;line-height:1.38;margin-bottom:16px}
+.lead{font-size:46px;line-height:1.34}
+.foot{margin-top:auto;font-size:36px;color:var(--muted);border-top:2px dashed var(--line);padding-top:18px}
+.aside{font-family:Georgia,serif;font-style:italic;font-size:34px;color:var(--muted);border-left:6px solid var(--ochre);padding-left:24px}
+.src{font-size:28px;color:var(--muted);letter-spacing:.02em}
+blockquote{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:46px;line-height:1.38;color:var(--ink);background:var(--card);border-left:10px solid var(--red);padding:22px 30px;margin:10px 0 8px;box-shadow:0 6px 18px rgba(60,40,10,.12)}
+blockquote.one{font-size:54px}
+.cols{display:grid;gap:34px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:6px;padding:28px 32px;box-shadow:0 8px 0 rgba(122,31,31,.08)}
+.card p{font-size:34px}
+.ex{font-family:Georgia,serif;font-style:italic;font-size:38px !important;color:var(--teal)}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;flex:1;align-items:center}
+.split .txt{display:flex;flex-direction:column;justify-content:center}
+.pics{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;height:100%}
+.pics.two{display:grid;grid-template-rows:1fr 1fr;gap:24px}
+figure.ph{margin:0;display:flex;flex-direction:column;align-items:center;max-width:100%}
+figure .frame{position:relative;background:#fff;padding:14px 14px 14px;box-shadow:0 14px 30px rgba(50,30,10,.28);transform:rotate(-1.2deg);max-width:100%}
+figure .frame img{display:block;max-width:100%;max-height:600px;object-fit:contain}
+figure.tall .frame img{max-height:740px}
+figure.wide .frame img{max-height:640px;max-width:760px}
+figure.port .frame img{max-height:420px}
+figure.sm .frame img{max-height:330px}
+.pics.two figure .frame img{max-height:330px}
+figure figcaption{font-size:24px;color:var(--muted);margin-top:16px;text-align:center;max-width:620px;font-style:italic;font-family:Georgia,serif}
+.fallback{display:none}
+.frame.miss{width:520px;height:420px;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(45deg,#f4ead6 0 18px,#efe2c8 18px 36px);border:3px dashed var(--ochre)}
+.frame.miss .fallback{display:block;font-size:26px;text-align:center;padding:24px;color:var(--muted);font-family:Georgia,serif}
+.frame.miss .fallback span{font-size:18px}
+.tape .frame::before{content:"";position:absolute;top:-18px;left:50%;width:150px;height:38px;margin-left:-75px;background:rgba(224,196,140,.75);transform:rotate(-4deg);box-shadow:0 2px 4px rgba(0,0,0,.08)}
+/* cover */
+.cover{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;flex:1;align-items:center}
+.cv-collage{position:relative;height:860px}
+.cv-collage>div{position:absolute}
+.cv-collage .c1{left:150px;top:0;transform:rotate(3deg)}
+.cv-collage .c1 .frame img{max-height:600px}
+.cv-collage .c2{left:-10px;top:340px;transform:rotate(-7deg)}
+.cv-collage .c2 .frame img{max-height:430px}
+.cv-collage .c3{left:470px;top:400px;transform:rotate(6deg)}
+.cv-collage .c3 .frame img{max-height:380px}
+.cv-collage figcaption{display:none}
+.stamp{display:inline-block;margin-top:40px;font-family:Georgia,serif;font-size:34px;color:var(--red);border:4px double var(--red);padding:10px 26px;transform:rotate(-3deg);width:max-content}
+/* notes */
+.note{position:relative;background:var(--card);padding:40px 44px 34px 140px;border-radius:4px;box-shadow:0 12px 26px rgba(60,40,10,.15)}
+.note .num{position:absolute;left:34px;top:30px;font-family:Georgia,serif;font-size:84px;color:var(--red);font-weight:700;line-height:1}
+.note.n2 .num{color:var(--teal)}
+.note.n1{transform:rotate(-.6deg)}.note.n2{transform:rotate(.6deg)}
+/* genera */
+.genera .g{background:var(--card);border-top:12px solid var(--red);padding:30px 34px;box-shadow:0 10px 22px rgba(60,40,10,.12)}
+.genera .g:nth-child(2){border-top-color:var(--teal)}.genera .g:nth-child(3){border-top-color:var(--ochre)}
+.genera .ico{font-family:Georgia,serif;font-size:120px;line-height:1;color:var(--red);opacity:.85}
+.genera .g:nth-child(2) .ico{color:var(--teal)}.genera .g:nth-child(3) .ico{color:var(--ochre)}
+.big-q{font-family:Georgia,serif;font-style:italic;font-size:44px !important;color:var(--muted)}
+.mini{gap:20px;margin-bottom:20px}.mini .card{padding:18px 24px}.mini h4{font-size:34px}.mini p{font-size:28px;margin:0}
+/* tree */
+.tree{display:flex;flex-direction:column;align-items:center;gap:36px;flex:1}
+.root{font-family:Georgia,serif;font-size:56px;background:var(--red);color:#fff;padding:14px 50px;border-radius:4px;position:relative}
+.branches{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;width:100%;position:relative;padding-top:30px;border-top:4px solid var(--line)}
+.br{display:flex;flex-direction:column;align-items:center;gap:18px}
+.node{font-family:Georgia,serif;font-size:44px;font-weight:700;color:var(--teal);background:var(--card);border:3px solid var(--teal);padding:10px 30px;border-radius:4px}
+.br.mixed .node{color:var(--ochre);border-color:var(--ochre);border-style:dashed}
+.leaves{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.leaves span{font-size:32px;background:var(--card);border:2px solid var(--line);padding:6px 18px;border-radius:30px}
+/* quiz */
+.quiz .qcard{background:var(--card);padding:24px;text-align:center;box-shadow:0 10px 22px rgba(60,40,10,.12);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.quiz .qcard>p{font-family:Georgia,serif;font-size:32px;margin-top:16px}
+.poem-snip{font-family:Georgia,serif;font-style:italic;font-size:38px;line-height:1.45;padding:30px 10px;flex:1;display:flex;align-items:center}
+.quiz figcaption{display:none}
+/* rings */
+.rings-wrap{display:grid;grid-template-columns:1fr .9fr;gap:40px;align-items:center;flex:1}
+.rings{width:100%}
+.rings-txt p{font-size:34px}
+/* plot */
+svg.plot{width:100%;height:auto;margin-top:10px}
+/* reform */
+.reform{display:grid;grid-template-columns:1fr 90px 1fr;align-items:center;gap:20px;flex:1}
+.rf{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:30px;align-items:start}
+.rf figure{grid-row:1/3}
+.rf .yr{font-family:Georgia,serif;font-size:80px;color:var(--red);font-weight:700}
+.rf p{font-size:32px}
+.arrow{font-size:90px;color:var(--ochre);text-align:center}
+/* syllable grid */
+.grid{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.sy{display:inline-flex;flex-direction:column;align-items:center;min-width:92px;padding:10px 10px 8px;border-radius:6px;background:var(--card);border:3px solid var(--teal)}
+.sy b{font-size:40px;font-weight:600;font-family:Georgia,serif}
+.sy i{display:block;width:40px;height:10px;margin-top:8px;border-radius:5px;background:transparent;border:3px solid var(--teal)}
+.sy.st{background:var(--red);border-color:var(--red)}.sy.st b{color:#fff}.sy.st i{background:#fff;border-color:#fff;height:22px}
+.sy.pw{border-style:dashed;border-color:var(--red)}.sy.pw i{border-style:dashed;border-color:var(--red)}
+.mini-c{min-width:70px;vertical-align:middle;margin:0 8px}.mini-c b{font-size:28px}
+.legend{font-size:32px;color:var(--muted);display:flex;align-items:center;margin-top:10px}
+.gl{font-size:34px;color:var(--muted)}
+.pat{display:inline-flex;gap:8px;margin-left:24px;vertical-align:middle}
+.pat i{display:inline-block;width:40px;border-radius:6px}
+.pat i.s{height:56px;background:var(--red)}.pat i.u{height:28px;border:4px solid var(--teal);align-self:flex-end}
+.meter-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.meter-head h2{display:flex;align-items:flex-end}
+.rule{font-family:Georgia,serif;font-style:italic;font-size:38px;color:var(--teal);margin-bottom:40px;max-width:640px;text-align:right}
+.split.ms{grid-template-columns:1.4fr .6fr;gap:40px;align-items:start}
+/* summary table */
+table.sum{border-collapse:collapse;width:100%;background:var(--card)}
+.sum th,.sum td{border:2px solid var(--line);padding:18px 26px;font-size:38px;text-align:left}
+.sum th{background:#e9dcc0;color:var(--teal);font-family:Georgia,serif}
+.sum td.mn{font-family:Georgia,serif;font-weight:700;color:var(--red);font-size:44px}
+.sum .pat{margin-left:0}
+/* steps */
+ol.steps{counter-reset:s;list-style:none}
+ol.steps li{counter-increment:s;position:relative;padding-left:94px;margin-bottom:26px;font-size:38px;line-height:1.35}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:66px;height:66px;border-radius:50%;background:var(--teal);color:#fff;font-size:36px;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:Georgia,serif}
+.card.warn{border-color:var(--red);border-width:3px}
+.card.warn .sy{min-width:76px}.card.warn .sy b{font-size:34px}
+.card.warn p{font-size:30px}
+/* rhyme */
+.rh .card{text-align:center}
+svg.arcs{width:100%;height:auto}
+.schemes .card{text-align:center}
+.bars{display:flex;gap:8px;margin:18px 0 10px}
+.bar{flex:1;height:170px;border-radius:4px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:10px 0;color:#fff}
+.bar span{font-size:22px;opacity:.85}.bar b{font-family:Georgia,serif;font-size:38px}
+/* tropes */
+.tropes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tc{background:var(--card);padding:24px 30px;border-left:10px solid var(--teal);box-shadow:0 8px 18px rgba(60,40,10,.10)}
+.tc:nth-child(2n){border-left-color:var(--red)}.tc:nth-child(3n){border-left-color:var(--ochre)}
+.tc p{font-size:30px;margin-bottom:8px}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:5;font-family:Arial,sans-serif}
+#ui button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #b9a77f;background:#fbf6ea;color:#2a2118;cursor:pointer}
+#ui button:hover{background:#efe2c8}
+#cnt{font-size:15px;color:#2a2118;background:#fbf6ea;padding:8px 12px;border-radius:8px;border:1px solid #b9a77f}
+.slide.on .inner{animation:fade .28s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.on .inner{animation:none}}
+/* tuning */
+.chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.chips span{font-family:Georgia,serif;font-size:36px;background:var(--card);border:2px solid var(--line);border-radius:40px;padding:8px 26px;box-shadow:0 3px 0 rgba(122,31,31,.1)}
+.note p{font-size:40px}.note h3{font-size:50px}.note{padding-left:170px}.note .num{font-size:78px;left:30px;width:130px}
+.split.rev{grid-template-columns:.75fr 1.25fr}
+.mnote{font-size:34px;color:var(--muted);margin-top:8px}
+.grid .sy{min-width:84px}
+.split.ms .grid{gap:6px}
+.split.ms .sy{min-width:0;flex:1;padding:8px 4px}
+.split.ms .sy b{font-size:34px}
+.split.ms .grid{flex-wrap:nowrap}
+.stanza{margin:34px auto 0;background:var(--card);padding:24px 40px;border-left:10px solid var(--teal);width:max-content;box-shadow:0 8px 18px rgba(60,40,10,.12)}
+.stanza p{font-family:Georgia,serif;font-style:italic;font-size:42px;margin:4px 0}
+.stanza em{font-style:normal;font-family:Arial,sans-serif;font-size:26px;color:#fff;background:var(--muted);border-radius:20px;padding:2px 14px;margin-left:16px;vertical-align:middle}
+.rhf{background:#e8d6d0;padding:0 6px}.rhm{background:#d6e3e4;padding:0 6px}
+.tree{justify-content:center;gap:50px}.root{font-size:64px}.node{font-size:54px}.leaves span{font-size:40px;padding:8px 22px}.leaves{gap:16px}
+table.sum{margin:auto 0}.sum th,.sum td{font-size:44px;padding:26px 30px}.sum td.mn{font-size:52px}
+ol.steps li{font-size:44px;margin-bottom:34px}
+.card.warn p{font-size:34px}.card.warn h4{font-size:42px}
+.rh .card p{font-size:38px}
+.schemes .card h4{font-size:46px}
+.tropes{gap:30px;margin:auto 0}.tc{padding:32px 34px}.tc h4{font-size:46px}.tc p{font-size:36px}.tc .ex{font-size:42px !important}
+.slide .cols.c3 .card p{font-size:38px}
+.slide .cols.c3 .card .ex{font-size:46px !important;line-height:1.4}
+.slide .cols.c2 .card p{font-size:40px}
+.legend{font-size:38px}
+.rhy{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;flex:1}
+.rhy .stanza{margin:0;width:auto}
+.rcards{display:flex;flex-direction:column;gap:22px}
+.rcards .card p{font-size:36px;margin:0}.rcards .ex{font-size:38px !important}
+.biggrid .sy{min-width:150px;padding:18px 14px 14px}.biggrid .sy b{font-size:64px}.biggrid .sy i{width:70px;height:16px}.biggrid .sy.st i{height:34px}
+.biggrid .grid{gap:14px;margin:30px 0}
+.sy b{white-space:nowrap}
+.flow{display:flex;align-items:stretch;gap:20px;margin-top:40px}
+.flow>div:not(.arr){flex:1;background:var(--card);border:2px solid var(--line);padding:24px 28px;display:flex;flex-direction:column}
+.flow b{font-family:Georgia,serif;font-size:48px;color:var(--red)}.flow span{font-size:34px}
+.flow .arr{font-size:70px;color:var(--ochre);align-self:center}
+.card.sample{margin-top:30px}.card.sample p{font-size:34px}
+.slide .cols.c2 .card p{font-size:42px;margin-bottom:22px}
+</style></head>
+<body><div id="stage"><section class="slide on paper"><div class="inner"><div class="cover">
+<div class="cv-text"><div class="kicker">8 класс, литература</div>
+<h1>Теория литературы<br><em>и теория поэзии</em></h1>
+<p class="lead">Как устроено произведение и как устроен стих.</p>
+</div>
+<div class="cv-collage">
+<div class="c1 tape"><figure class="ph"><div class="frame"><img src="w5243a053.jpg" alt="О. А. Кипренский. Портрет А. С. Пушкина, 1827" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">О. А. Кипренский. Портрет А. С. Пушкина, 1827<br><span>Викисклад: Kiprensky Pushkin.jpg</span></div></div><figcaption>О. А. Кипренский. Портрет А. С. Пушкина, 1827</figcaption></figure></div>
+<div class="c2 tape r"><figure class="ph"><div class="frame"><img src="w5893bf4f.jpg" alt="Первое издание первой главы «Евгения Онегина», 1825" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Первое издание первой главы «Евгения Онегина», 1825<br><span>Викисклад: Evgeny Onegin cover 1825.png</span></div></div><figcaption>Первое издание первой главы «Евгения Онегина», 1825</figcaption></figure></div>
+<div class="c3 tape"><figure class="ph"><div class="frame"><img src="wfc0a2642.jpg" alt="П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837<br><span>Викисклад: Mikhail lermontov.jpg</span></div></div><figcaption>П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837</figcaption></figure></div>
+</div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Маршрут занятия</div><h2>Два вопроса на сегодня</h2>
+<div class="cols c2">
+<div class="note n1"><div class="num">I</div><h3>Как устроено произведение?</h3><p>Три рода литературы и их жанры. Поэма и баллада на границе родов. Кто говорит в тексте. Из чего сделан сюжет.</p></div>
+<div class="note n2"><div class="num">II</div><h3>Как устроен стих?</h3><p>Стопа и размер. Как определить размер за четыре шага. Рифма, способы рифмовки, строфа. Тропы и фигуры.</p></div>
+</div>
+<div class="chips"><span>род</span><span>жанр</span><span>повествователь</span><span>лирический герой</span><span>сюжет</span><span>стопа</span><span>ямб</span><span>хорей</span><span>дактиль</span><span>амфибрахий</span><span>анапест</span><span>рифма</span><span>строфа</span><span>троп</span></div>
+<p class="foot">На руках у каждого: конспект и рабочий лист с вашим именем. Домашняя работа – в конце.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Часть I. Роды литературы</div><h2>Как текст доходит до читателя</h2>
+<div class="cols c3 genera">
+<div class="g"><div class="ico">Э</div><h3>Эпос</h3><p class="big-q">рассказывают</p><p>Есть повествователь, события, время и место. Мы узнаём о героях из рассказа.</p></div>
+<div class="g"><div class="ico">Л</div><h3>Лирика</h3><p class="big-q">переживают</p><p>Главное – чувство, мысль, состояние говорящего. Сюжета может не быть.</p></div>
+<div class="g"><div class="ico">Д</div><h3>Драма</h3><p class="big-q">показывают</p><p>Рассказчика нет. Герои говорят сами, действие разыгрывается на сцене.</p></div>
+</div>
+<p class="foot">Род – это не тема и не объём, а способ, которым текст до нас доходит: рассказом, переживанием или действием.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Откуда деление</div><h2>От Аристотеля до наших дней</h2>
+<p>Уже в «Поэтике» Аристотеля (IV век до н. э.) различаются два способа подражать жизни: рассказывать о событиях или показывать их в действии.</p>
+<p>Привычная тройка «эпос – лирика – драма» окончательно сложилась позже, в немецкой эстетике конца XVIII – начала XIX века.</p>
+<p class="aside">Театр рождается в Древней Греции: так и появилась драма – текст, написанный для сцены.</p></div>
+<div class="pics two"><figure class="ph"><div class="frame"><img src="w18e6f2ec.jpg" alt="Аристотель. Бюст, Рим, Палаццо Альтемпс" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Аристотель. Бюст, Рим, Палаццо Альтемпс<br><span>Викисклад: Aristotle Altemps Inv8575.jpg</span></div></div><figcaption>Аристотель. Бюст, Рим, Палаццо Альтемпс</figcaption></figure><figure class="ph"><div class="frame"><img src="wc91af5d5.jpg" alt="Античный театр в Эпидавре, Греция" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Античный театр в Эпидавре, Греция<br><span>Викисклад: Epidaurus Theater.jpg</span></div></div><figcaption>Античный театр в Эпидавре, Греция</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Эпос</div><h2>Рассказ о событиях</h2>
+<p><b>Признаки:</b> повествователь, сюжет, система героев, описания, время и пространство.</p>
+<p><b>Жанры:</b> роман, повесть, рассказ, новелла, басня, сказка.</p>
+<p class="aside">Справа – собственноручный план «Капитанской дочки». Писатель сначала строит события, а потом решает, кто и как о них расскажет. В повести рассказывает сам герой, Пётр Гринёв.</p></div>
+<div class="pics"><figure class="ph tall"><div class="frame"><img src="img/Plan_povesti_Kapitanskaya_dochka.jpg" data-web="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BB%D0%B0%D0%BD_%D0%BF%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D0%B8_%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B4%D0%BE%D1%87%D0%BA%D0%B0.jpg?width=700" alt="А. С. Пушкин. План повести «Капитанская дочка», автограф" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">А. С. Пушкин. План повести «Капитанская дочка», автограф<br><span>Викисклад: План повести Капитанская дочка.jpg</span></div></div><figcaption>А. С. Пушкин. План повести «Капитанская дочка», автограф</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="split rev">
+<div class="pics"><figure class="ph tall"><div class="frame"><img src="wfc0a2642.jpg" alt="П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837<br><span>Викисклад: Mikhail lermontov.jpg</span></div></div><figcaption>П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837</figcaption></figure></div>
+<div class="txt"><div class="kicker">Лирика</div><h2>Переживание вместо события</h2>
+<blockquote>Тучки небесные, вечные странники!<br>Степью лазурною, цепью жемчужною<br>Мчитесь вы, будто, как я же, изгнанники,<br>С милого севера в сторону южную.</blockquote>
+<p class="src">М. Ю. Лермонтов, «Тучи», 1840</p>
+<p>События нет: есть взгляд на тучи и чувство изгнанника. <b>Жанры:</b> элегия, ода, послание, сонет, песня, эпиграмма.</p></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Драма</div><h2>Текст для сцены</h2>
+<div class="cols c2 mini">
+<div class="card"><h4>Реплика</h4><p>слова героя в диалоге</p></div>
+<div class="card"><h4>Монолог</h4><p>длинная речь одного героя</p></div>
+<div class="card"><h4>Ремарка</h4><p>пояснение автора для актёров и режиссёра</p></div>
+<div class="card"><h4>Список действующих лиц</h4><p>с него начинается пьеса</p></div>
+</div>
+<p><b>Жанры:</b> трагедия, комедия, драма.</p></div>
+<div class="pics"><figure class="ph tall"><div class="frame"><img src="w2f2eeaec.jpg" alt="Н. В. Гоголь. «Ревизор», титульный лист издания 1836 года" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Н. В. Гоголь. «Ревизор», титульный лист издания 1836 года<br><span>Викисклад: Nikolai Gogol, Revizor, 1836, title page.jpg</span></div></div><figcaption>Н. В. Гоголь. «Ревизор», титульный лист издания 1836 года</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Схема</div><h2>Роды и жанры</h2>
+<div class="tree">
+<div class="root">Литература</div>
+<div class="branches">
+<div class="br"><div class="node">Эпос</div><div class="leaves"><span>роман</span><span>повесть</span><span>рассказ</span><span>новелла</span><span>басня</span><span>сказка</span></div></div>
+<div class="br"><div class="node">Лирика</div><div class="leaves"><span>элегия</span><span>ода</span><span>послание</span><span>сонет</span><span>песня</span><span>эпиграмма</span></div></div>
+<div class="br"><div class="node">Драма</div><div class="leaves"><span>трагедия</span><span>комедия</span><span>драма</span></div></div>
+<div class="br mixed"><div class="node">Лиро-эпос</div><div class="leaves"><span>поэма</span><span>баллада</span><span>роман в стихах</span></div></div>
+</div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Между родами</div><h2>Лиро-эпос</h2>
+<p><b>Поэма</b> – большое произведение в стихах: есть сюжет, как в эпосе, и сильный голос автора, как в лирике. Пример – «Мцыри» Лермонтова.</p>
+<p><b>Баллада</b> – стихотворный рассказ о необычном, часто таинственном событии с напряжённой развязкой. Пример – «Песнь о вещем Олеге» Пушкина.</p>
+<p class="aside">«Евгений Онегин» Пушкин назвал романом в стихах: история героев постоянно перебивается отступлениями автора.</p></div>
+<div class="pics"><figure class="ph wide"><div class="frame"><img src="w8da6277c.jpg" alt="В. М. Васнецов. Иллюстрации к «Песни о вещем Олеге», 1899" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">В. М. Васнецов. Иллюстрации к «Песни о вещем Олеге», 1899<br><span>Викисклад: Tale of Oleg by Vasnetsov 01.jpg</span></div></div><figcaption>В. М. Васнецов. Иллюстрации к «Песни о вещем Олеге», 1899</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Проверим себя</div><h2>Какой это род?</h2>
+<div class="cols c3 quiz">
+<div class="qcard"><figure class="ph sm"><div class="frame"><img src="w2f2eeaec.jpg" alt="«Ревизор»" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">«Ревизор»<br><span>Викисклад: Nikolai Gogol, Revizor, 1836, title page.jpg</span></div></div><figcaption>«Ревизор»</figcaption></figure><p>Н. В. Гоголь, «Ревизор»</p></div>
+<div class="qcard"><figure class="ph sm"><div class="frame"><img src="img/Plan_povesti_Kapitanskaya_dochka.jpg" data-web="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9F%D0%BB%D0%B0%D0%BD_%D0%BF%D0%BE%D0%B2%D0%B5%D1%81%D1%82%D0%B8_%D0%9A%D0%B0%D0%BF%D0%B8%D1%82%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%B4%D0%BE%D1%87%D0%BA%D0%B0.jpg?width=400" alt="«Капитанская дочка»" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">«Капитанская дочка»<br><span>Викисклад: План повести Капитанская дочка.jpg</span></div></div><figcaption>«Капитанская дочка»</figcaption></figure><p>А. С. Пушкин, «Капитанская дочка»</p></div>
+<div class="qcard"><div class="poem-snip">Буря мглою небо кроет,<br>Вихри снежные крутя;<br>То, как зверь, она завоет,<br>То заплачет, как дитя…</div><p>А. С. Пушкин, «Зимний вечер»</p></div>
+</div>
+<p class="foot">Докажите: есть ли повествователь? есть ли сцена и реплики? что главное – событие или чувство?</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Кто говорит в тексте</div><h2>Автор, повествователь, герой</h2>
+<div class="rings-wrap">
+<svg viewBox="0 0 900 620" class="rings" aria-label="Схема: автор вне текста, внутри текста повествователь и лирический герой">
+<rect x="20" y="20" width="860" height="580" rx="28" fill="none" stroke="#7a1f1f" stroke-width="4" stroke-dasharray="14 10"/>
+<text x="50" y="70" font-size="34" fill="#7a1f1f" font-family="Georgia">реальный мир: АВТОР</text>
+<rect x="110" y="110" width="680" height="450" rx="24" fill="#fbf6ea" stroke="#2c4a52" stroke-width="4"/>
+<text x="140" y="160" font-size="32" fill="#2c4a52" font-family="Georgia">мир текста</text>
+<circle cx="300" cy="360" r="140" fill="#efe1c4" stroke="#b07d2b" stroke-width="3"/>
+<text x="300" y="350" text-anchor="middle" font-size="30" font-family="Georgia" fill="#2a2118">повествователь</text>
+<text x="300" y="392" text-anchor="middle" font-size="24" fill="#5c4f42">эпос</text>
+<circle cx="600" cy="360" r="140" fill="#e8d6d0" stroke="#7a1f1f" stroke-width="3"/>
+<text x="600" y="350" text-anchor="middle" font-size="30" font-family="Georgia" fill="#2a2118">лирический герой</text>
+<text x="600" y="392" text-anchor="middle" font-size="24" fill="#5c4f42">лирика</text>
+</svg>
+<div class="rings-txt">
+<p><b>Автор</b> – реальный человек. У него есть биография: Пушкин родился в 1799 году.</p>
+<p><b>Повествователь</b> существует только в тексте. В «Капитанской дочке» это герой-рассказчик Пётр Гринёв.</p>
+<p><b>Лирический герой</b> – «я» стихотворения. Не путаем его с биографией поэта.</p>
+</div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Сюжет</div><h2>Из чего сделан сюжет</h2>
+<svg viewBox="0 0 1680 600" class="plot" aria-label="Кривая сюжета">
+<path d="M40 520 L300 520 C420 520 470 430 560 400 C760 330 900 260 1080 110 C1140 60 1180 60 1220 120 C1300 240 1400 430 1640 470" fill="none" stroke="#7a1f1f" stroke-width="8" stroke-linecap="round"/>
+<g font-family="Georgia" fill="#2a2118">
+<circle cx="170" cy="520" r="14" fill="#2c4a52"/><text x="170" y="575" text-anchor="middle" font-size="36">Экспозиция</text><text x="170" y="470" text-anchor="middle" font-size="26" fill="#5c4f42">кто, где, когда</text>
+<circle cx="560" cy="400" r="14" fill="#2c4a52"/><text x="560" y="470" text-anchor="middle" font-size="36">Завязка</text><text x="560" y="350" text-anchor="middle" font-size="26" fill="#5c4f42">начало конфликта</text>
+<circle cx="840" cy="290" r="14" fill="#2c4a52"/><text x="880" y="370" text-anchor="middle" font-size="36">Развитие действия</text>
+<circle cx="1150" cy="68" r="18" fill="#7a1f1f"/><text x="1150" y="30" text-anchor="middle" font-size="36" fill="#7a1f1f">Кульминация</text><text x="1340" y="110" font-size="26" fill="#5c4f42">высшая точка напряжения</text>
+<circle cx="1560" cy="462" r="14" fill="#2c4a52"/><text x="1560" y="540" text-anchor="middle" font-size="36">Развязка</text>
+</g></svg>
+<p class="foot">Мотор сюжета – <b>конфликт</b>: столкновение героев, взглядов, человека и обстоятельств. Нет конфликта – нет движения.</p></div></section>
+<section class="slide paper dark"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Часть II</div><h1 class="h1s">Как устроен стих</h1>
+<p class="lead">В стихах речь делится на строки, а внутри строки ударные и безударные слоги чередуются по правилу. Это чередование – <b>ритм</b>.</p></div>
+<div class="pics"><figure class="ph tall"><div class="frame"><img src="img/Eugene_Onegin_Samokish_Sudkovskaya_05.jpg" data-web="https://commons.wikimedia.org/wiki/Special:FilePath/Eugene_Onegin_%28Samokish-Sudkovskaya%29_05.jpg?width=800" alt="Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»<br><span>Викисклад: Eugene Onegin (Samokish-Sudkovskaya) 05.jpg</span></div></div><figcaption>Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Как появились размеры</div><h2>Реформа русского стиха</h2>
+<div class="reform">
+<div class="rhf"><figure class="ph port"><div class="frame"><img src="w974ccc5e.jpg" alt="В. К. Тредиаковский" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">В. К. Тредиаковский<br><span>Викисклад: Vasily Trediakovsky (lith. by Birsten).jpg</span></div></div><figcaption>В. К. Тредиаковский</figcaption></figure><div class="yr">1735</div><p>«Новый и краткий способ к сложению российских стихов»: предлагает строить стих на чередовании ударных и безударных слогов.</p></div>
+<div class="arrow">→</div>
+<div class="rhf"><figure class="ph port"><div class="frame"><img src="w92a5e3bf.jpg" alt="М. В. Ломоносов" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">М. В. Ломоносов<br><span>Викисклад: Mikhail Lomonosov by L. Miropolskiy after G. C. Prenner (1787).jpg</span></div></div><figcaption>М. В. Ломоносов</figcaption></figure><div class="yr">1739</div><p>«Письмо о правилах российского стихотворства»: доводит идею до стройной системы.</p></div>
+</div>
+<p class="foot">Так сложилась <b>силлабо-тоническая</b> система: важно и число слогов, и место ударений. Ей пользуются Пушкин, Лермонтов, Некрасов и мы с вами.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Главное понятие</div><h2>Стопа</h2>
+<p class="lead">Стопа – повторяющаяся группа слогов с одним сильным местом. Посмотрим на строку как на ряд клеток.</p>
+<div class="legend"><span class="sy st mini-c"><b>бу</b><i></i></span> ударный слог &nbsp;&nbsp; <span class="sy un mini-c"><b>ря</b><i></i></span> безударный слог</div>
+<div class="biggrid"><div class="grid"><div class="sy st"><b>Бу</b><i></i></div><div class="sy un"><b>ря</b><i></i></div><div class="sy st"><b>мгло</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy st"><b>не</b><i></i></div><div class="sy un"><b>бо</b><i></i></div><div class="sy st"><b>кро</b><i></i></div><div class="sy un"><b>ет</b><i></i></div></div></div><p class="gl">Повторяется пара «ударный + безударный» – четыре раза. Это четырёхстопный хорей.</p>
+<p class="foot">Размер называем двумя словами: <b>сколько стоп</b> + <b>какая стопа</b>.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="meter-head"><div><div class="kicker">Размер</div><h2>Ямб <span class="pat"><i class="u"></i><i class="s"></i></span></h2></div><p class="rule">Ударение на втором слоге стопы</p></div>
+<div class="split ms"><div class="txt">
+<blockquote class="one">Мой дя́дя са́мых че́стных пра́вил</blockquote><p class="src">А. С. Пушкин, «Евгений Онегин», глава первая</p>
+<div class="grid"><div class="sy un"><b>Мой</b><i></i></div><div class="sy st"><b>дя</b><i></i></div><div class="sy un"><b>дя</b><i></i></div><div class="sy st"><b>са</b><i></i></div><div class="sy un"><b>мых</b><i></i></div><div class="sy st"><b>чест</b><i></i></div><div class="sy un"><b>ных</b><i></i></div><div class="sy st"><b>пра</b><i></i></div><div class="sy un"><b>вил</b><i></i></div></div><div class="grid"><div class="sy un"><b>Он</b><i></i></div><div class="sy pw"><b>у</b><i></i></div><div class="sy un"><b>ва</b><i></i></div><div class="sy st"><b>жать</b><i></i></div><div class="sy un"><b>се</b><i></i></div><div class="sy st"><b>бя</b><i></i></div><div class="sy un"><b>за</b><i></i></div><div class="sy st"><b>ста</b><i></i></div><div class="sy un"><b>вил</b><i></i></div></div><p class="gl">Проверяем второй строкой: «Он уважать себя заставил». На втором слоге ударения нет – это пропуск, размер тот же.</p>
+<p class="mnote">Самый частый размер русской поэзии. Четырёхстопным ямбом написан весь «Евгений Онегин».</p></div>
+<div class="pics"><figure class="ph port"><div class="frame"><img src="w5893bf4f.jpg" alt="Первое издание первой главы, 1825" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Первое издание первой главы, 1825<br><span>Викисклад: Evgeny Onegin cover 1825.png</span></div></div><figcaption>Первое издание первой главы, 1825</figcaption></figure></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="meter-head"><div><div class="kicker">Размер</div><h2>Хорей <span class="pat"><i class="s"></i><i class="u"></i></span></h2></div><p class="rule">Ударение на первом слоге стопы</p></div>
+<div class="split ms"><div class="txt">
+<blockquote class="one">Бу́ря мгло́ю не́бо кро́ет</blockquote><p class="src">А. С. Пушкин, «Зимний вечер», 1825</p>
+<div class="grid"><div class="sy st"><b>Бу</b><i></i></div><div class="sy un"><b>ря</b><i></i></div><div class="sy st"><b>мгло</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy st"><b>не</b><i></i></div><div class="sy un"><b>бо</b><i></i></div><div class="sy st"><b>кро</b><i></i></div><div class="sy un"><b>ет</b><i></i></div></div><div class="grid"><div class="sy st"><b>Вих</b><i></i></div><div class="sy un"><b>ри</b><i></i></div><div class="sy st"><b>снеж</b><i></i></div><div class="sy un"><b>ны</b><i></i></div><div class="sy pw"><b>е</b><i></i></div><div class="sy un"><b>кру</b><i></i></div><div class="sy st"><b>тя</b><i></i></div></div><p class="gl">Вторая строка: «Вихри снежные крутя». Пятый слог по схеме сильный, но безударный – хорей остаётся хореем.</p>
+<p class="mnote">Звучит энергично, по-песенному: хореем написаны многие сказки и народные по духу стихи.</p></div>
+<div class="pics"><figure class="ph port"><div class="frame"><img src="w5243a053.jpg" alt="О. А. Кипренский. Портрет А. С. Пушкина, 1827" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">О. А. Кипренский. Портрет А. С. Пушкина, 1827<br><span>Викисклад: Kiprensky Pushkin.jpg</span></div></div><figcaption>О. А. Кипренский. Портрет А. С. Пушкина, 1827</figcaption></figure></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="meter-head"><div><div class="kicker">Размер</div><h2>Дактиль <span class="pat"><i class="s"></i><i class="u"></i><i class="u"></i></span></h2></div><p class="rule">Ударение на первом из трёх слогов</p></div>
+<div class="split ms"><div class="txt">
+<blockquote class="one">Ту́чки небе́сные, ве́чные стра́нники!</blockquote><p class="src">М. Ю. Лермонтов, «Тучи», 1840</p>
+<div class="grid"><div class="sy st"><b>Туч</b><i></i></div><div class="sy un"><b>ки</b><i></i></div><div class="sy un"><b>не</b><i></i></div><div class="sy st"><b>бес</b><i></i></div><div class="sy un"><b>ны</b><i></i></div><div class="sy un"><b>е</b><i></i></div><div class="sy st"><b>веч</b><i></i></div><div class="sy un"><b>ны</b><i></i></div><div class="sy un"><b>е</b><i></i></div><div class="sy st"><b>стран</b><i></i></div><div class="sy un"><b>ни</b><i></i></div><div class="sy un"><b>ки</b><i></i></div></div><div class="grid"><div class="sy st"><b>Сте</b><i></i></div><div class="sy un"><b>пью</b><i></i></div><div class="sy un"><b>ла</b><i></i></div><div class="sy st"><b>зур</b><i></i></div><div class="sy un"><b>ну</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy st"><b>це</b><i></i></div><div class="sy un"><b>пью</b><i></i></div><div class="sy un"><b>жем</b><i></i></div><div class="sy st"><b>чуж</b><i></i></div><div class="sy un"><b>ну</b><i></i></div><div class="sy un"><b>ю</b><i></i></div></div><p class="gl">Вторая строка: «Степью лазурною, цепью жемчужною» – та же схема, четыре стопы.</p>
+<p class="mnote">Трёхсложные размеры звучат протяжнее, напевнее двусложных.</p></div>
+<div class="pics"><figure class="ph port"><div class="frame"><img src="wfc0a2642.jpg" alt="П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837<br><span>Викисклад: Mikhail lermontov.jpg</span></div></div><figcaption>П. Е. Заболотский. Портрет М. Ю. Лермонтова, 1837</figcaption></figure></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="meter-head"><div><div class="kicker">Размер</div><h2>Амфибрахий <span class="pat"><i class="u"></i><i class="s"></i><i class="u"></i></span></h2></div><p class="rule">Ударение на среднем из трёх слогов</p></div>
+<div class="split ms"><div class="txt">
+<blockquote class="one">Одна́жды, в студёную зи́мнюю по́ру</blockquote><p class="src">Н. А. Некрасов, «Крестьянские дети»</p>
+<div class="grid"><div class="sy un"><b>Од</b><i></i></div><div class="sy st"><b>наж</b><i></i></div><div class="sy un"><b>ды, в</b><i></i></div><div class="sy un"><b>сту</b><i></i></div><div class="sy st"><b>дё</b><i></i></div><div class="sy un"><b>ну</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy st"><b>зим</b><i></i></div><div class="sy un"><b>ню</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy st"><b>по</b><i></i></div><div class="sy un"><b>ру</b><i></i></div></div>
+<p class="mnote">Название греческое: «с обеих сторон краткий» – ударный слог окружён безударными.</p></div>
+<div class="pics"><figure class="ph port"><div class="frame"><img src="wc3e85ca2.jpg" alt="И. Н. Крамской. Портрет Н. А. Некрасова" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">И. Н. Крамской. Портрет Н. А. Некрасова<br><span>Викисклад: Nekrasov by Kramskoy.jpg</span></div></div><figcaption>И. Н. Крамской. Портрет Н. А. Некрасова</figcaption></figure></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="meter-head"><div><div class="kicker">Размер</div><h2>Анапест <span class="pat"><i class="u"></i><i class="u"></i><i class="s"></i></span></h2></div><p class="rule">Ударение на последнем из трёх слогов</p></div>
+<div class="split ms"><div class="txt">
+<blockquote class="one">Назови́ мне таку́ю оби́тель</blockquote><p class="src">Н. А. Некрасов, «Размышления у парадного подъезда»</p>
+<div class="grid"><div class="sy un"><b>На</b><i></i></div><div class="sy un"><b>зо</b><i></i></div><div class="sy st"><b>ви</b><i></i></div><div class="sy un"><b>мне</b><i></i></div><div class="sy un"><b>та</b><i></i></div><div class="sy st"><b>ку</b><i></i></div><div class="sy un"><b>ю</b><i></i></div><div class="sy un"><b>о</b><i></i></div><div class="sy st"><b>би</b><i></i></div><div class="sy un"><b>тель</b><i></i></div></div><div class="grid"><div class="sy un"><b>Я</b><i></i></div><div class="sy un"><b>та</b><i></i></div><div class="sy st"><b>ко</b><i></i></div><div class="sy un"><b>го</b><i></i></div><div class="sy un"><b>у</b><i></i></div><div class="sy st"><b>гла</b><i></i></div><div class="sy un"><b>не</b><i></i></div><div class="sy un"><b>ви</b><i></i></div><div class="sy st"><b>дал</b><i></i></div></div><p class="gl">Вторая строка: «Я такого угла не видал» – три стопы, последний слог ударный.</p>
+<p class="mnote">Последний слог «тель» – безударный хвост после последней стопы: так бывает часто.</p></div>
+<div class="pics"><figure class="ph port"><div class="frame"><img src="wc3e85ca2.jpg" alt="И. Н. Крамской. Портрет Н. А. Некрасова" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">И. Н. Крамской. Портрет Н. А. Некрасова<br><span>Викисклад: Nekrasov by Kramskoy.jpg</span></div></div><figcaption>И. Н. Крамской. Портрет Н. А. Некрасова</figcaption></figure></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Шпаргалка</div><h2>Пять размеров на одном листе</h2>
+<table class="sum"><tr><th>Размер</th><th>Стопа</th><th>Как запомнить</th></tr><tr><td class="mn">Ямб</td><td><span class="pat"><i class="u"></i><i class="s"></i></span></td><td>две клетки, ударна вторая</td></tr><tr><td class="mn">Хорей</td><td><span class="pat"><i class="s"></i><i class="u"></i></span></td><td>две клетки, ударна первая</td></tr><tr><td class="mn">Дактиль</td><td><span class="pat"><i class="s"></i><i class="u"></i><i class="u"></i></span></td><td>три клетки, ударна первая</td></tr><tr><td class="mn">Амфибрахий</td><td><span class="pat"><i class="u"></i><i class="s"></i><i class="u"></i></span></td><td>три клетки, ударна средняя</td></tr><tr><td class="mn">Анапест</td><td><span class="pat"><i class="u"></i><i class="u"></i><i class="s"></i></span></td><td>три клетки, ударна последняя</td></tr></table></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Алгоритм</div><h2>Размер за четыре шага</h2>
+<div class="cols c2"><ol class="steps">
+<li>Прочитать строку вслух нараспев.</li>
+<li>Расставить ударения, нарисовать клетки.</li>
+<li>Найти повторяющуюся группу из двух или трёх слогов.</li>
+<li>Посчитать стопы и проверить по соседней строке.</li></ol>
+<div class="card warn"><h4>Ловушка: пропуск ударения</h4>
+<div class="grid"><div class="sy un"><b>Ко</b><i></i></div><div class="sy st"><b>гда</b><i></i></div><div class="sy un"><b>не в</b><i></i></div><div class="sy st"><b>шут</b><i></i></div><div class="sy un"><b>ку</b><i></i></div><div class="sy pw"><b>за</b><i></i></div><div class="sy un"><b>не</b><i></i></div><div class="sy st"><b>мог</b><i></i></div></div>
+<p>«Евгений Онегин», строка 2. На шестом слоге ударение должно быть по схеме ямба, но его нет: в длинном слове «занемог» одно ударение. Размер всё равно ямб.</p></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Рифма</div><h2>Где стоит ударение в рифме</h2>
+<div class="rhy">
+<div class="stanza"><p>Буря мглою небо <span class="rhf">кро́ет</span>, <em>ж</em></p><p>Вихри снежные <span class="rhm">крутя́</span>; <em>м</em></p><p>То, как зверь, она <span class="rhf">заво́ет</span>, <em>ж</em></p><p>То заплачет, как <span class="rhm">дитя́</span>, <em>м</em></p><p class="src">А. С. Пушкин, «Зимний вечер»</p></div>
+<div class="rcards">
+<div class="card"><h4>Мужская</h4><p>ударение на последнем слоге: <span class="ex">крутя́ – дитя́</span></p></div>
+<div class="card"><h4>Женская</h4><p>на предпоследнем: <span class="ex">кро́ет – заво́ет</span></p></div>
+<div class="card"><h4>Дактилическая</h4><p>на третьем от конца: <span class="ex">стра́нники – изгна́нники</span> («Тучи»)</p></div>
+</div></div>
+<p class="foot">Рифма – созвучие концов строк. Сравниваем всё, что стоит после последней ударной гласной.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Способы рифмовки</div><h2>Кто с кем рифмуется</h2>
+<div class="cols c3 schemes">
+<div class="card"><h4>Парная</h4><svg viewBox="0 0 460 440" class="arcs"><rect x="10" y="46" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="83" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><rect x="10" y="146" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="183" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><rect x="10" y="246" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="283" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><rect x="10" y="346" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="383" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><path d="M352 70 C400 70 400 170 352 170" fill="none" stroke="#2c4a52" stroke-width="5"/><path d="M352 270 C434 270 434 370 352 370" fill="none" stroke="#b07d2b" stroke-width="5"/></svg></div>
+<div class="card"><h4>Перекрёстная</h4><svg viewBox="0 0 460 440" class="arcs"><rect x="10" y="46" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="83" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><rect x="10" y="146" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="183" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><rect x="10" y="246" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="283" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><rect x="10" y="346" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="383" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><path d="M352 70 C430 70 430 270 352 270" fill="none" stroke="#2c4a52" stroke-width="5"/><path d="M352 170 C464 170 464 370 352 370" fill="none" stroke="#b07d2b" stroke-width="5"/></svg></div>
+<div class="card"><h4>Опоясывающая</h4><svg viewBox="0 0 460 440" class="arcs"><rect x="10" y="46" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="83" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><rect x="10" y="146" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="183" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><rect x="10" y="246" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="283" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">B</text><rect x="10" y="346" width="290" height="48" rx="8" fill="#efe2c8" stroke="#cdbb99"/><text x="318" y="383" font-size="40" font-family="Georgia" fill="#7a1f1f" font-weight="700">A</text><path d="M352 70 C430 70 430 370 352 370" fill="none" stroke="#2c4a52" stroke-width="5"/><path d="M352 170 C434 170 434 270 352 270" fill="none" stroke="#b07d2b" stroke-width="5"/></svg></div>
+</div>
+<p class="foot">«Буря мглою небо кро<b>ет</b>, / Вихри снежные кру<b>тя</b>; / То, как зверь, она за<b>воет</b>, / То заплачет, как ди<b>тя</b>» – перекрёстная рифмовка, ABAB.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="split">
+<div class="txt"><div class="kicker">Строфа</div><h2>Онегинская строфа</h2>
+<p><b>Строфа</b> – группа строк, которая повторяется по одной схеме рифм. Самая частая – четверостишие, катрен.</p>
+<p>Пушкин придумал для романа свою строфу: <b>14 строк четырёхстопного ямба</b>. Заглавная буква – женская рифма, строчная – мужская.</p>
+<div class="bars"><div class="bar" style="background:#7a1f1f"><span>1</span><b>A</b></div><div class="bar" style="background:#c98b84"><span>2</span><b>b</b></div><div class="bar" style="background:#7a1f1f"><span>3</span><b>A</b></div><div class="bar" style="background:#c98b84"><span>4</span><b>b</b></div><div class="bar" style="background:#2c4a52"><span>5</span><b>C</b></div><div class="bar" style="background:#2c4a52"><span>6</span><b>C</b></div><div class="bar" style="background:#8fb0b3"><span>7</span><b>d</b></div><div class="bar" style="background:#8fb0b3"><span>8</span><b>d</b></div><div class="bar" style="background:#b07d2b"><span>9</span><b>E</b></div><div class="bar" style="background:#e0c48c"><span>10</span><b>f</b></div><div class="bar" style="background:#e0c48c"><span>11</span><b>f</b></div><div class="bar" style="background:#b07d2b"><span>12</span><b>E</b></div><div class="bar" style="background:#5c4f42"><span>13</span><b>g</b></div><div class="bar" style="background:#5c4f42"><span>14</span><b>g</b></div></div>
+<p class="src">строки 1–4 перекрёстная, 5–8 парная, 9–12 опоясывающая, 13–14 двустишие</p></div>
+<div class="pics"><figure class="ph tall"><div class="frame"><img src="img/Eugene_Onegin_Samokish_Sudkovskaya_05.jpg" data-web="https://commons.wikimedia.org/wiki/Special:FilePath/Eugene_Onegin_%28Samokish-Sudkovskaya%29_05.jpg?width=700" alt="Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»" onerror="if(this.dataset.web){var u=this.dataset.web;this.removeAttribute('data-web');this.src=u;}else{this.parentNode.classList.add('miss');this.remove();}"><div class="fallback">Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»<br><span>Викисклад: Eugene Onegin (Samokish-Sudkovskaya) 05.jpg</span></div></div><figcaption>Е. П. Самокиш-Судковская. Иллюстрация к «Евгению Онегину»</figcaption></figure></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Язык стиха</div><h2>Тропы: слово в переносном смысле</h2><div class="tropes"><div class="tc"><h4>Эпитет</h4><p>художественное определение</p><p class="ex">хмурое утро</p></div><div class="tc"><h4>Сравнение</h4><p>сопоставление через «как», «будто», творительный падеж</p><p class="ex">облака, как перья</p></div><div class="tc"><h4>Метафора</h4><p>скрытое сравнение, перенос по сходству</p><p class="ex">костёр заката</p></div><div class="tc"><h4>Олицетворение</h4><p>предмет наделён свойствами живого</p><p class="ex">ветер воет</p></div><div class="tc"><h4>Метонимия</h4><p>перенос по смежности</p><p class="ex">съел целую тарелку</p></div><div class="tc"><h4>Гипербола</h4><p>преувеличение</p><p class="ex">тысячу раз просил</p></div></div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Язык стиха</div><h2>Фигуры: как построена фраза</h2><div class="tropes"><div class="tc"><h4>Анафора</h4><p>одинаковое начало строк</p><p class="ex"><u>Ждал</u> утром.<br><u>Ждал</u> днём.<br><u>Ждал</u> до ночи.</p></div><div class="tc"><h4>Эпифора</h4><p>одинаковый конец строк</p><p class="ex">Шёл дождь <u>весь день</u>.<br>Ждала она <u>весь день</u>.</p></div><div class="tc"><h4>Антитеза</h4><p>резкое противопоставление</p><p class="ex">Он <u>молчал</u> – она <u>кричала</u>.</p></div><div class="tc"><h4>Инверсия</h4><p>необычный порядок слов</p><p class="ex">Ночь пришла <u>тиха</u>.</p></div><div class="tc"><h4>Риторический вопрос</h4><p>вопрос, который не ждёт ответа</p><p class="ex">Кто не любил <u>весну</u>?</p></div><div class="tc"><h4>Градация</h4><p>нарастание силы слов</p><p class="ex">Шептал, говорил, <u>кричал</u>.</p></div></div>
+<p class="foot">Троп меняет <b>значение</b> слова, фигура – <b>построение</b> фразы.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Практика</div><h2>Работаем с листом</h2>
+<div class="cols c2">
+<div class="note n1"><div class="num">1–2</div><h3>Роды и голоса</h3><p>Распределить шесть произведений по родам, определить, кто говорит.</p></div>
+<div class="note n2"><div class="num">3–5</div><h3>Стих</h3><p>Клетки и размер в пяти строках, рифмовка четверостишия, тропы.</p></div>
+</div>
+<div class="flow"><div><b>10 минут</b><span>решаем молча, каждый на своём листе</span></div><div class="arr">→</div><div><b>15 минут</b><span>проверяем по очереди, объясняем вслух</span></div><div class="arr">→</div><div><b>5 минут</b><span>разбираем самое спорное</span></div></div>
+<p class="foot">Каждый объясняет вслух одно своё решение остальным.</p></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Итог</div><h2>Что унести с занятия</h2>
+<div class="cols c2">
+<div class="card"><p>Род – способ, которым текст доходит до нас: рассказ, переживание, действие.</p><p>Повествователь и лирический герой живут только в тексте.</p><p>Сюжет: экспозиция – завязка – развитие – кульминация – развязка.</p></div>
+<div class="card"><p>Размер = число стоп + тип стопы.</p><p>Ямб, хорей; дактиль, амфибрахий, анапест.</p><p>Рифмовка: AABB, ABAB, ABBA. Онегинская строфа – 14 строк.</p></div>
+</div></div></section>
+<section class="slide paper"><div class="inner"><div class="kicker">Домой</div><h2>Домашняя работа</h2>
+<ol class="steps">
+<li>Расставить ударения, нарисовать клетки и назвать размер в пяти строках.</li>
+<li>Назвать троп в шести фразах.</li>
+<li>Написать своё четверостишие хореем или ямбом с перекрёстной рифмой и подписать схему.</li>
+</ol>
+<div class="card sample"><h4>Образец разметки для задания 3</h4><div class="grid"><div class="sy st"><b>Ве</b><i></i></div><div class="sy un"><b>тер</b><i></i></div><div class="sy st"><b>хо</b><i></i></div><div class="sy un"><b>дит</b><i></i></div><div class="sy pw"><b>по</b><i></i></div><div class="sy un"><b>до</b><i></i></div><div class="sy st"><b>ро</b><i></i></div><div class="sy un"><b>ге</b><i></i></div></div><p>«Ветер ходит по дороге» – хорей, четыре стопы; на пятом слоге пропуск ударения.</p></div>
+<p class="foot">Файл у каждого свой, с именем. Полина получает его вместе с записью занятия.</p></div></section></div>
+<div id="ui"><span id="cnt">1 из 1</span><button id="prev" type="button">Назад</button><button id="next" type="button">Дальше</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var cnt=document.getElementById('cnt');
+  var i=0;
+  function fit(){
+    var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+    var s=Math.min(w/1920,h/1080);
+    stage.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';
+  }
+  function autofit(sl){
+    var inner=sl.querySelector('.inner');
+    inner.style.transform='none';
+    var avail=1080-80-100, need=inner.scrollHeight;
+    if(need>avail){var k=Math.max(0.62,avail/need);inner.style.transform='scale('+k+')';inner.style.width=(100/k)+'%';}
+    else{inner.style.width='';}
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    for(var j=0;j<slides.length;j++){slides[j].classList.toggle('on',j===i);}
+    autofit(slides[i]);
+    cnt.textContent=(i+1)+' из '+slides.length;
+  }
+  function fs(){
+    if(!document.fullscreenElement){if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}}
+    else if(document.exitFullscreen){document.exitFullscreen();}
+  }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();fs();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){show(0);}
+    else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){fs();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#ui'))return;
+    if(e.clientX<document.documentElement.clientWidth/2){show(i-1);}else{show(i+1);}
+  });
+  window.addEventListener('resize',function(){fit();autofit(slides[i]);});
+  document.addEventListener('fullscreenchange',function(){fit();autofit(slides[i]);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fit();autofit(slides[i]);});}
+  fit();show(0);
+})();
+</script></body></html>

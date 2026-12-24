@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Летопись и житие</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Ruslan Display';font-style:normal;font-weight:400;font-display:block;src:url(b255fb047.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:500;font-display:block;src:url(bb276d420.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:block;src:url(b546ed2eb.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:block;src:url(b0120c97b.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:block;src:url(b674f888b.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:500 700;font-display:block;src:url(bca153555.woff2) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:block;src:url(b905a7c5c.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+/* ===== D'. Древнерусский модерн (Сергей) ===== */
+.sD{--red:#d2452a;--parch:#f1e6d0;--ink:#1b1410;--gold:#d9b15c;--dark:#17110d;font-family:'Alegreya',Georgia,serif;color:var(--ink)}
+.sD.bg-red{background:var(--red)}
+.sD.bg-parch{background:var(--parch)}
+.sD.bg-dark{background:var(--dark);color:var(--parch)}
+.sD .ru{font-family:'Ruslan Display',serif;font-weight:400;line-height:.92;letter-spacing:.01em}
+.sD .osw{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.015em;line-height:1.05}
+.sD .it{font-style:italic}
+.sD .sc{font-family:'Alegreya SC',serif;font-weight:500;letter-spacing:.04em}
+.sD .frame{border:3px solid var(--ink)}
+.sD .rule{height:3px;background:var(--ink)}
+.sD .terms{display:grid;grid-template-columns:270px 1fr;column-gap:40px;row-gap:34px;align-items:baseline}
+.sD .terms .t{font-style:italic;font-size:66px;line-height:1}
+.sD .terms .d{font-family:'Oswald',sans-serif;font-weight:600;font-size:30px;text-transform:uppercase;letter-spacing:.03em;line-height:1.25}
+
+
+
+.sD .lab{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:34px;line-height:1}
+.sD .red{color:var(--red)}
+.sD .gold{color:var(--gold)}
+.sD .ink{color:var(--ink)}
+.sD .parchc{color:var(--parch)}
+.sD .p{font-size:36px;line-height:1.36}
+.sD .pl{font-size:42px;line-height:1.32}
+.sD .q{font-style:italic;font-size:42px;line-height:1.3}
+.sD .cap{font-family:'Alegreya SC',serif;font-weight:500;letter-spacing:.04em;font-size:24px;line-height:1.25}
+.sD .plate{background:var(--parch);color:var(--ink);padding:22px 26px}
+.sD .dplate{background:var(--dark);color:var(--parch);padding:22px 26px}
+.sD .redline{border-top:4px solid var(--red)}
+.sD .inkline{border-top:4px solid var(--ink)}
+.sD .parline{border-top:4px solid var(--parch)}
+.sD .nums{font-family:'Ruslan Display',serif;line-height:.9}
+.sD .card{border:3px solid var(--ink);padding:20px 24px;background:var(--parch);color:var(--ink)}
+.sD .card.dk{background:var(--dark);color:var(--parch);border-color:var(--parch)}
+.sD .card .h{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:40px;line-height:1.05}
+.sD .card .x{font-size:32px;line-height:1.3;margin-top:8px}
+.sD .card .xi{font-style:italic;font-size:34px;line-height:1.28;margin-top:8px}
+.sD table.tb{border-collapse:collapse;width:100%}
+.sD table.tb th{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:32px;letter-spacing:.04em;text-align:left;padding:12px 16px;border-bottom:4px solid var(--ink)}
+.sD table.tb td{font-size:31px;line-height:1.26;padding:13px 16px;border-bottom:2px solid var(--ink);vertical-align:top}
+.sD table.tb td.k{font-family:'Alegreya SC',serif;font-weight:500;font-size:30px;width:250px}
+.sD table.tb td i{font-style:italic}
+.sD .ln{display:grid;grid-template-columns:1fr 430px;column-gap:36px;align-items:baseline}
+.sD .ln .t{font-style:italic;font-size:40px;line-height:1.36}
+.sD .ln .m{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:30px;letter-spacing:.03em;line-height:1.2}
+.sD .tag{display:inline-block;font-family:'Oswald',sans-serif;font-weight:600;font-size:28px;line-height:1;padding:4px 10px 5px;margin-right:14px;border:3px solid currentColor;min-width:48px;text-align:center;vertical-align:baseline}
+.sD .tag.r{background:var(--red);color:var(--parch);border-color:var(--red)}
+.sD .tag.k{background:var(--ink);color:var(--parch);border-color:var(--ink)}
+.sD .dash{border:3px dashed currentColor}
+.sD .ladder .rung{display:grid;grid-template-columns:560px 1fr;column-gap:30px;align-items:baseline;border-bottom:3px solid var(--ink);padding:16px 0}
+.sD .frame2{border:3px solid var(--parch)}
+.sD .sb{display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;row-gap:24px}
+.sD .sb .fr{border:3px solid var(--ink);background:var(--parch);padding:14px 18px;height:250px;position:relative}
+.sD .sb .fr .n{font-family:'Ruslan Display',serif;color:var(--red);font-size:56px;line-height:.9}
+.sD .sb .fr .t{font-size:33px;line-height:1.25;margin-top:10px}
+.sD .sb .fr .pl2{position:absolute;right:14px;top:14px;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:22px;letter-spacing:.06em;color:var(--ink)}
+.sD .il{display:flex;gap:26px;align-items:flex-start}
+.sD .il .w{border-top:6px solid var(--red);padding-top:10px}
+.sD .il .w .o{font-size:54px;line-height:1.1}
+.sD .tb4 table.tb td{padding:20px 16px;font-size:33px}
+.sD .il .w .g{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:34px;letter-spacing:.02em;margin-top:8px}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sD on bg-red"><div class="fit">
+<div class="abs ru" style="left:96px;top:110px;font-size:180px">Летопись</div>
+<div class="abs ru" style="left:100px;top:330px;font-size:110px;white-space:nowrap">и житие</div>
+<div class="abs osw" style="left:100px;top:540px;font-size:56px;width:1060px">Вокруг «Слова»: поход 1185 года и&nbsp;святые Борис и&nbsp;Глеб</div>
+<div class="abs it" style="left:100px;top:700px;font-size:40px;line-height:1.3;width:1040px">ЕГЭ по литературе.</div>
+<div class="abs rule" style="left:100px;top:842px;width:1040px"></div>
+<div class="abs osw" style="left:100px;top:872px;font-size:34px;width:1040px">Древняя Русь, XI–XII века: братья, князья, летописцы</div>
+<img class="abs frame" style="left:1220px;top:70px;width:600px;height:900px" src="b02319e31.jpg" alt="Икона: святые Борис и Глеб">
+<div class="abs dplate cap" style="left:1220px;top:970px;width:600px;padding:10px 16px;font-size:22px">Святые Борис и Глеб. Икона, середина XIV века</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs ru red" style="left:96px;top:80px;font-size:180px">План</div>
+<div class="abs pl" style="left:700px;top:96px;width:1120px">Сначала проверим домашнюю. Потом два новых жанра: летопись и житие. В конце сложим их рядом со «Словом».</div>
+<div class="abs" style="left:100px;top:607px;width:1720px;height:6px;background:var(--ink)"></div>
+<div class="abs" style="left:100px;top:420px;width:400px">
+<div class="nums red" style="font-size:150px">1</div>
+<div style="width:40px;height:40px;border-radius:50%;background:var(--ink);margin-top:34px"></div>
+<div class="osw" style="font-size:46px;margin-top:30px">Домашняя</div>
+<div class="p it" style="margin-top:12px;font-size:34px">летопись и «Слово»: что вы нашли</div>
+</div><div class="abs" style="left:540px;top:420px;width:400px">
+<div class="nums red" style="font-size:150px">2</div>
+<div style="width:40px;height:40px;border-radius:50%;background:var(--ink);margin-top:34px"></div>
+<div class="osw" style="font-size:46px;margin-top:30px">Летопись</div>
+<div class="p it" style="margin-top:12px;font-size:34px">поход Игоря глазами летописца</div>
+</div><div class="abs" style="left:980px;top:420px;width:400px">
+<div class="nums red" style="font-size:150px">3</div>
+<div style="width:40px;height:40px;border-radius:50%;background:var(--ink);margin-top:34px"></div>
+<div class="osw" style="font-size:46px;margin-top:30px">Житие</div>
+<div class="p it" style="margin-top:12px;font-size:34px">Борис и Глеб: святые братья</div>
+</div><div class="abs" style="left:1420px;top:420px;width:400px">
+<div class="nums red" style="font-size:150px">4</div>
+<div style="width:40px;height:40px;border-radius:50%;background:var(--ink);margin-top:34px"></div>
+<div class="osw" style="font-size:46px;margin-top:30px">Три текста</div>
+<div class="p it" style="margin-top:12px;font-size:34px">один сюжет – три жанра</div>
+</div>
+<div class="abs dplate" style="left:100px;top:930px;width:1720px;padding:18px 28px"><span class="p" style="font-size:33px">Рабочий лист под рукой: задания 1–6 идут вместе со слайдами. Отрывки для чтения – в файле «Ключевые отрывки».</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru red" style="left:96px;top:140px;font-size:130px">Что было</div><div class="abs ru red" style="left:96px;top:270px;font-size:130px">трудно?</div>
+<div class="abs pl parchc" style="left:100px;top:450px;width:1000px">Вы читали два старых текста: пересказ похода 1800 года и летопись о кумирах Владимира. Где вы споткнулись? Что перечитали дважды?</div>
+<div class="abs parline" style="left:100px;top:740px;width:1000px"></div>
+<div class="abs osw red" style="left:100px;top:775px;width:1000px;font-size:48px">Чей рассказ о походе вам ближе – историка 1800 года или «Слова»? Почему?</div>
+<img class="abs frame2" style="left:1260px;top:90px;width:520px;height:780px" src="bcbe51d64.jpg" alt="Ипатьевская летопись, лист 3">
+<div class="abs cap gold" style="left:1260px;top:890px;width:520px">Ипатьевская летопись, около 1425 года, лист 3: начало «Повести временных лет»</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 1</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:120px">Два рассказа</div>
+<div class="abs p" style="left:100px;top:290px;width:1720px;font-size:34px">Сверьте со своей таблицей: что совпало, чего у вас нет?</div>
+<div class="abs tb4" style="left:100px;top:370px;width:1720px"><table class="tb"><tr><th></th><th>текст А, 1800</th><th class="red">«Слово»</th></tr><tr><td class="k">затмение</td><td>«днем звезды оказались»; суеверы отговаривают</td><td>«Солнце дорогу ему тьмой заступило»</td></tr><tr><td class="k">ответ Игоря</td><td>«стыд ему тягчае смерти»</td><td>«Лучше нам быть порубленным, чем даться в полон»</td></tr><tr><td class="k">битва</td><td>«бились беспрестанно два дни»</td><td>три дня, «Пали знамена Игоревы!»</td></tr><tr><td class="k">боги и голос</td><td>богов нет, рассказчик – историк</td><td>боги-предки, автор зовёт «братию»</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:900px;width:1720px;padding:20px 28px"><span class="pl" style="font-size:36px">Историк объясняет, что случилось. «Слово» спрашивает, что это значит для Русской земли.</span></div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs" style="left:960px;top:0;width:960px;height:1080px;background:var(--dark)"></div>
+<div class="abs lab ink" style="left:100px;top:84px">Деталь из домашней</div>
+<div class="abs ru ink" style="left:100px;top:170px;font-size:380px;line-height:.85">2</div>
+<div class="abs ru red" style="left:1060px;top:170px;font-size:380px;line-height:.85">3</div>
+<div class="abs" style="left:100px;top:560px;width:760px"><div class="osw" style="font-size:36px">текст А, 1800</div><div class="inkline" style="margin-top:12px"></div><div class="q" style="margin-top:14px;font-size:46px">«бились беспрестанно два дни»</div></div>
+<div class="abs" style="left:1060px;top:560px;width:760px"><div class="osw gold" style="font-size:36px">«Слово», Жуковский</div><div class="parline" style="margin-top:12px"></div><div class="q parchc" style="margin-top:14px;font-size:44px">«Билися день, Бились другой, На третий день к полдню Пали знамена Игоревы!»</div></div>
+<div class="abs plate" style="left:100px;top:870px;width:1720px;padding:20px 28px;border:3px solid var(--ink)"><div class="osw" style="font-size:40px">Кто прав? И зачем песне три дня?</div><div class="p" style="margin-top:6px;font-size:30px">Подсказка: в летописи бой идёт с пятницы по воскресенье – так и в «Слове» (ЭСБЕ)</div></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 2</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:130px">Кумиры</div>
+<div class="abs p" style="left:800px;top:140px;width:1020px;font-size:34px">Шесть богов из летописи под 980 годом. Тёмные – те, что живут и в «Слове». Велес есть в «Слове», а в этом списке его нет.</div>
+<div class="abs dash" style="left:100px;top:330px;width:540px;height:240px;padding:22px 26px;color:var(--ink)"><div class="osw" style="font-size:52px">Перун</div><div class="p" style="font-size:32px;margin-top:14px">в «Слове» нет</div></div><div class="abs" style="left:680px;top:330px;width:540px;height:240px;background:var(--dark);color:var(--parch);padding:22px 26px;border-top:10px solid var(--red)"><div class="osw red" style="font-size:52px">Хорс</div><div class="q parchc" style="font-size:34px;margin-top:14px">«великому хръсови» – только в подлиннике</div></div><div class="abs" style="left:1260px;top:330px;width:540px;height:240px;background:var(--dark);color:var(--parch);padding:22px 26px;border-top:10px solid var(--red)"><div class="osw red" style="font-size:52px">Дажьбог</div><div class="q parchc" style="font-size:34px;margin-top:14px">«Даждьбожиих внуков»</div></div><div class="abs" style="left:100px;top:600px;width:540px;height:240px;background:var(--dark);color:var(--parch);padding:22px 26px;border-top:10px solid var(--red)"><div class="osw red" style="font-size:52px">Стрибог</div><div class="q parchc" style="font-size:34px;margin-top:14px">«Стрибоговы внуки»</div></div><div class="abs dash" style="left:680px;top:600px;width:540px;height:240px;padding:22px 26px;color:var(--ink)"><div class="osw" style="font-size:52px">Симаргл</div><div class="p" style="font-size:32px;margin-top:14px">в «Слове» нет</div></div><div class="abs dash" style="left:1260px;top:600px;width:540px;height:240px;padding:22px 26px;color:var(--ink)"><div class="osw" style="font-size:52px">Мокошь</div><div class="p" style="font-size:32px;margin-top:14px">в «Слове» нет</div></div>
+<div class="abs dplate" style="left:100px;top:890px;width:1720px;padding:20px 28px"><span class="pl" style="font-size:36px">Летописец: язычники «жряху бѣсомъ» – приносили жертвы бесам. В «Слове» те же боги – деды и родня.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Домашняя, задание 3</div>
+<div class="abs ru red" style="left:96px;top:140px;font-size:200px">Святой?</div>
+<div class="abs q parchc" style="left:100px;top:380px;width:1100px;font-size:48px">«Худо Русской земле без Игоря!»</div>
+<div class="abs" style="left:100px;top:520px;width:530px"><div class="osw gold" style="font-size:36px">похож на житие</div><div class="parline" style="margin-top:10px"></div><div class="p parchc" style="font-size:33px;margin-top:12px">путь Игорю «указывает» Бог; песнь кончается храмом и «аминь»</div></div>
+<div class="abs" style="left:680px;top:520px;width:530px"><div class="osw red" style="font-size:36px">не похож</div><div class="parline" style="margin-top:10px"></div><div class="p parchc" style="font-size:33px;margin-top:12px">пошёл за славой, погубил полк, Святослав его упрекает</div></div>
+<div class="abs osw parchc" style="left:100px;top:880px;width:1110px;font-size:40px">Сегодня увидим настоящих святых князей – и сравним.</div>
+<img class="abs frame2" style="left:1340px;top:100px;width:480px;height:700px" src="bab6ad768.jpg" alt="Святой Борис, фрагмент иконы">
+<div class="abs cap gold" style="left:1340px;top:820px;width:480px">Святой Борис. Фрагмент иконы, 1301–1325</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Домашняя, задание 4</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:130px">Князья</div>
+<div class="abs p" style="left:800px;top:140px;width:1020px;font-size:34px">Вы отметили, с гордостью или с горечью «Слово» говорит о князьях. Теперь – что о них пишет летопись.</div>
+<div class="abs osw" style="left:100px;top:320px;font-size:32px">«Слово»</div><div class="abs osw red" style="left:1000px;top:320px;font-size:32px">летопись</div>
+<div class="abs card" style="left:100px;top:370px;width:780px;height:250px"><div class="h">Ярослав <span class="tag r" style="margin-left:14px">+</span></div><div class="xi">«Миновались лета Ярославовы»</div><div class="x">его время – время силы</div></div>
+<div class="abs card dk" style="left:1000px;top:370px;width:820px;height:250px"><div class="h">1054, завет сыновьям</div><div class="xi">«послушайте братъ брата, пребывайте мирно»</div><div class="x">живите в любви, иначе погубите землю</div></div>
+<div class="abs card" style="left:100px;top:650px;width:780px;height:250px"><div class="h">Олег <span class="tag k" style="margin-left:14px">–</span></div><div class="xi">«Тот Олег мечом крамолу ковал»</div><div class="x">Гориславич: раздор и горе</div></div>
+<div class="abs card dk" style="left:1000px;top:650px;width:820px;height:250px"><div class="h">1094, Олег у Чернигова</div><div class="xi">«Се уже третьее наведе Олегъ поганыя на Рускую землю»</div><div class="x">привёл половцев на Русь в третий раз</div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080"><g fill="#d2452a"><path d="M890 478 h50 v-30 l55 47 l-55 47 v-30 h-50 z M890 758 h50 v-30 l55 47 l-55 47 v-30 h-50 z"/></g></svg>
+<div class="abs osw red" style="left:100px;top:940px;width:1720px;font-size:36px">Оценки совпадают: Ярослав – мир между братьями, Олег – крамола</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Домашняя, задание 4</div>
+<div class="abs ru ink" style="left:96px;top:130px;font-size:150px">Святослав</div>
+<div class="abs plate" style="left:100px;top:340px;width:820px;height:360px"><div class="osw" style="font-size:36px">«Слово»: золотое слово</div><div class="q" style="margin-top:18px;font-size:50px">«Рано вы стали мечами разить Половецкую землю, А себе искать славы!»</div></div>
+<div class="abs dplate" style="left:1000px;top:340px;width:820px;height:360px"><div class="osw gold" style="font-size:36px">летопись: весть о разгроме</div><div class="q" style="margin-top:18px;font-size:50px">«…вы не удержали молодости своей и отворили ворота в Русскую землю»</div></div>
+<div class="abs osw ink" style="left:100px;top:740px;width:1720px;font-size:44px">В чём старый князь упрекает молодых? Что летопись добавляет к упрёку?</div>
+<div class="abs dplate" style="left:100px;top:880px;width:1720px;padding:18px 28px"><span class="p" style="font-size:33px">Летопись дальше: «как мне досадно было на Игоря, так теперь жаль его». Пересказ С.&nbsp;М.&nbsp;Соловьёва, 1847</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Часть II</div>
+<div class="abs ru red" style="left:96px;top:140px;font-size:200px">Летопись</div>
+<div class="abs pl" style="left:104px;top:380px;width:1060px">Рассказ о Русской земле год за годом. Писали его книжники, часто монахи: «Повесть временных лет» в Ипатьевском списке названа повестью «черноризца» – монаха Печерского монастыря.</div>
+<div class="abs terms" style="left:104px;top:640px;width:1080px;grid-template-columns:260px 1fr;row-gap:30px">
+  <div class="t" style="font-size:52px">в лето</div><div class="d">так начинается запись за год</div>
+  <div class="t" style="font-size:52px">свод</div><div class="d">летопись, собранная из прежних</div>
+  <div class="t" style="font-size:52px">список</div><div class="d">рукописная копия: Ипатьевский – XV век</div>
+</div>
+<img class="abs" style="left:1260px;top:0;width:660px;height:1080px" src="bec0c6969.jpg" alt="Ипатьевская летопись, лист 3">
+<div class="abs sc capbar" style="left:1260px;top:0;width:660px;font-size:22px">Ипатьевская летопись, около 1425 года, лист 3</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Как устроена летопись</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:150px">В лето</div>
+<div class="abs p" style="left:820px;top:150px;width:1000px;font-size:34px">Три года подряд из «Повести временных лет». Летописец ставит дату, даже если писать нечего.</div>
+<div class="abs ladder" style="left:100px;top:340px;width:1040px;border-top:6px solid var(--ink)"><div class="rung"><div class="q" style="font-size:38px;line-height:1.25">Въ лѣто 6564.</div><div class="p" style="font-size:33px">пусто: год прошёл без записи</div></div><div class="rung"><div class="q" style="font-size:38px;line-height:1.25">Въ лѣто 6565. Преставися Вячеславъ, сынъ Ярославль, Смоленьский.</div><div class="p" style="font-size:33px">умер князь Вячеслав, сын Ярослава</div></div><div class="rung"><div class="q" style="font-size:38px;line-height:1.25">В лѣто 6566. Побѣди Изяславъ голядь.</div><div class="p" style="font-size:33px">князь Изяслав победил голядь (племя)</div></div></div>
+<div class="abs card dk" style="left:1220px;top:340px;width:600px;height:560px">
+  <div class="h gold">от сотворения мира</div>
+  <div class="x" style="margin-top:20px">Чтобы получить наш год, вычтите 5508:</div>
+  <div class="osw" style="font-size:54px;margin-top:22px">6566 − 5508 = 1058</div>
+  <div class="osw red" style="font-size:54px;margin-top:16px">6523 − 5508 = 1015</div>
+  <div class="x" style="margin-top:16px">1015 – смерть Владимира и гибель Бориса и Глеба</div>
+</div>
+<div class="abs cap" style="left:100px;top:960px;width:1720px">«Повесть временных лет» по Ипатьевскому списку (изд. 1997). Первая дата в ней – 6360 (852) год (ЭСБЕ, статья А.&nbsp;А.&nbsp;Шахматова)</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Как думает летописец</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:140px">Грех и кара</div>
+<div class="abs" style="left:100px;top:360px;width:800px">
+  <div class="osw" style="font-size:32px">летопись под 1068 годом</div>
+  <div class="q" style="font-size:42px;margin-top:8px">«Грѣхъ ради нашихъ попусти Богъ на ны поганыя»</div>
+  <div class="p" style="font-size:32px;margin-top:6px">за грехи наши Бог напустил на нас поганых</div>
+  <div class="inkline" style="margin-top:24px"></div>
+  <div class="q" style="font-size:42px;margin-top:16px">«усобная же рать бываеть от сважения дьяволя»</div>
+  <div class="p" style="font-size:32px;margin-top:6px">а усобица – от наущения дьявола</div>
+</div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+<circle cx="1360" cy="600" r="270" fill="none" stroke="#1b1410" stroke-width="5"/>
+<g fill="#d2452a"><path d="M1550 400 l38 -8 l-14 36 z"/><path d="M1560 790 l8 38 l-36 -14 z"/><path d="M1170 800 l-38 8 l14 -36 z"/><path d="M1160 410 l-8 -38 l36 14 z"/></g>
+<circle cx="1360" cy="600" r="110" fill="#d2452a"/></svg>
+<div class="abs osw" style="left:1250px;top:572px;width:220px;text-align:center;font-size:40px;color:var(--parch)">Бог</div>
+<div class="abs plate" style="left:1210px;top:280px;width:300px;text-align:center;padding:12px"><div class="osw" style="font-size:36px">грех</div><div class="p" style="font-size:30px">усобица</div></div>
+<div class="abs plate" style="left:1510px;top:550px;width:300px;text-align:center;padding:12px"><div class="osw red" style="font-size:36px">кара</div><div class="p" style="font-size:30px">набег поганых</div></div>
+<div class="abs plate" style="left:1210px;top:820px;width:300px;text-align:center;padding:12px"><div class="osw" style="font-size:36px">покаяние</div><div class="p" style="font-size:30px">плач, молитва</div></div>
+<div class="abs plate" style="left:910px;top:550px;width:300px;text-align:center;padding:12px"><div class="osw" style="font-size:36px">милость</div><div class="p" style="font-size:30px">спасение, победа</div></div>
+<div class="abs dplate" style="left:100px;top:940px;width:1720px;padding:18px 28px"><span class="p" style="font-size:33px">Запомните этот круг: сейчас по нему пройдёт и Игорь.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Летопись, 1185</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:150px">Знамение</div>
+<div class="abs p parchc" style="left:100px;top:300px;width:1720px;font-size:34px">У Донца Игорь видит, что «солнце стоит точно месяц». Дружина: «Князь! не к добру это!» Игорь отвечает:</div>
+<div class="abs q parchc" style="left:100px;top:400px;width:1720px;font-size:46px">«Братья и дружина! тайн божиих никто не знает, а знамению творец бог и всему миру своему; увидим, что нам даст бог, на добро ли, или на зло наше».</div>
+<div class="abs osw red" style="left:100px;top:590px;width:1720px;font-size:40px">Кто стоит за знаком? А как его объясняют «Слово» и историк 1800 года? Задание 2 листа</div>
+<img class="abs" style="left:0;top:720px;width:1920px;height:360px" src="bd9133fc2.jpg" alt="Блинов. Затмение солнца в походе Игоря">
+<div class="abs sc capbar" style="left:0;top:1036px;font-size:22px">И.&nbsp;Блинов. Затмение солнца в&nbsp;походе Игоря, 1912. Летопись – в пересказе С.&nbsp;М.&nbsp;Соловьёва, 1847</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru ink" style="left:96px;top:140px;font-size:200px">Срам</div>
+<div class="abs plate" style="left:100px;top:380px;width:860px;height:300px"><div class="osw" style="font-size:34px">летопись</div><div class="q" style="font-size:46px;margin-top:14px">«Если нам возвратиться не бившись, то срам нам будет хуже смерти; поедем на волю божию»</div></div>
+<div class="abs dplate" style="left:1000px;top:380px;width:820px;height:300px"><div class="osw gold" style="font-size:34px">«Слово»</div><div class="q" style="font-size:46px;margin-top:14px">«Лучше нам быть порубленным, чем даться в полон.»</div></div>
+<div class="abs osw ink" style="left:100px;top:720px;width:1720px;font-size:48px">Это одно и то же решение? Кто в летописи отвечает за исход похода?</div>
+<div class="abs dash" style="left:100px;top:870px;width:840px;height:130px;padding:0 30px;display:flex;align-items:center;color:var(--ink)"><span class="osw" style="font-size:52px">Игорь</span></div>
+<div class="abs dash" style="left:980px;top:870px;width:840px;height:130px;padding:0 30px;display:flex;align-items:center;color:var(--ink)"><span class="osw" style="font-size:52px">Бог</span></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Плен</div>
+<div class="abs ru red" style="left:96px;top:128px;font-size:140px">Покаяние</div>
+<div class="abs p" style="left:1000px;top:150px;width:820px;font-size:34px">Игорь в плену. Потом он сам рассказывал, что вспомнил в ту минуту.</div>
+<div class="abs" style="left:100px;top:350px;width:1720px"><div class="ln" style="margin-top:0px"><div class="t">Вспомнил я тогда грехи мои пред богом,</div><div class="m"><span class="tag r">1</span>грех</div></div><div class="ln" style="margin-top:18px"><div class="t">какое кровопролитие сделал я в земле христианской,</div><div class="m"><span class="tag r">2</span>кровь христиан</div></div><div class="ln" style="margin-top:18px"><div class="t">когда взял приступом город Глебов у Переяславля;</div><div class="m"><span class="tag k">3</span>свой же город</div></div><div class="ln" style="margin-top:18px"><div class="t">теперь вижу месть от бога</div><div class="m"><span class="tag r">4</span>кара</div></div></div>
+<div class="abs dplate" style="left:100px;top:830px;width:1720px;padding:20px 28px"><span class="pl" style="font-size:36px">Глебов – русский город. Игорь сам называет причину беды: он пролил кровь своих. Это и есть круг со слайда 12.</span></div>
+<div class="abs cap" style="left:100px;top:990px;width:1720px">Летопись в пересказе С.&nbsp;М.&nbsp;Соловьёва, 1847, гл. XV. «Ключевые отрывки», отрывок 2</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru red" style="left:96px;top:170px;font-size:250px">Где?</div>
+<div class="abs p parchc" style="left:100px;top:520px;width:640px;font-size:34px">Так Игорь говорит сам с собой в плену. Конец речи: «всего лишен и связанный предан в руки беззаконников».</div>
+<div class="abs" style="left:820px;top:110px;width:1000px;border-left:4px solid var(--red);padding-left:34px"><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> теперь возлюбленный мой брат,</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> брата моего сын?</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> чадо рождения моего,</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> бояре-думцы мои,</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> мужи храбрые,</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> ряд полчный,</div><div class="q parchc" style="font-size:40px;line-height:1.32"><span class="red" style="font-style:normal;font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase">где</span> кони и оружие многоценное?</div></div>
+<div class="abs osw red" style="left:100px;top:820px;width:1720px;font-size:44px">Как называется такой повтор? Чей плач в «Слове» он вам напоминает?</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs" style="left:0;top:0;width:960px;height:1080px;background:var(--dark)"></div>
+<div class="abs lab gold" style="left:100px;top:84px">летопись</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:150px">Побег</div>
+<div class="abs p parchc" style="left:100px;top:330px;width:780px;font-size:34px">Половец Лавор: «Пойду с тобою в Русь».</div>
+<div class="abs q parchc" style="left:100px;top:440px;width:780px;font-size:40px">«Игорь встал с ужасом и трепетом, поклонился образу божию и кресту честному, надел на себя крест, икону, поднял стену и вылез вон».</div>
+<div class="abs q parchc" style="left:100px;top:740px;width:780px;font-size:40px">«Потом шел пешком одиннадцать дней до города Донца».</div>
+<div class="abs lab red" style="left:1060px;top:84px">«Слово»</div>
+<div class="abs q" style="left:1060px;top:330px;width:760px;font-size:44px">«Овлур свистнул за рекою, Чтоб князь догадался.»</div>
+<div class="abs q" style="left:1060px;top:500px;width:760px;font-size:44px">«Прянул князь Игорь горностаем в тростник»</div>
+<div class="abs q" style="left:1060px;top:670px;width:760px;font-size:44px">«Полетел он, как сокол под мглами»</div>
+<div class="abs" style="left:0;top:900px;width:1920px;height:180px;background:var(--red)"></div>
+<div class="abs osw ink" style="left:100px;top:930px;width:1720px;font-size:42px">Вы снимаете побег. По летописи или по «Слову»? Чем будут отличаться кадры?</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Итог части II</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:130px">Пять примет</div>
+<div class="abs" style="left:100px;top:330px;width:1720px"><div style="display:grid;grid-template-columns:90px 330px 1fr;column-gap:20px;align-items:baseline;padding:14px 0;border-bottom:2px solid rgba(241,230,208,.45)"><span class="nums red" style="font-size:60px">1</span><span class="osw gold" style="font-size:38px">по годам</span><span class="p parchc" style="font-size:33px">каждая запись начинается с «в лето»</span></div><div style="display:grid;grid-template-columns:90px 330px 1fr;column-gap:20px;align-items:baseline;padding:14px 0;border-bottom:2px solid rgba(241,230,208,.45)"><span class="nums red" style="font-size:60px">2</span><span class="osw gold" style="font-size:38px">факты</span><span class="p parchc" style="font-size:33px">кто пошёл, куда, с кем, сколько дней</span></div><div style="display:grid;grid-template-columns:90px 330px 1fr;column-gap:20px;align-items:baseline;padding:14px 0;border-bottom:2px solid rgba(241,230,208,.45)"><span class="nums red" style="font-size:60px">3</span><span class="osw gold" style="font-size:38px">прямая речь</span><span class="p parchc" style="font-size:33px">говорят Игорь, дружина, Святослав, Лавор</span></div><div style="display:grid;grid-template-columns:90px 330px 1fr;column-gap:20px;align-items:baseline;padding:14px 0;border-bottom:2px solid rgba(241,230,208,.45)"><span class="nums red" style="font-size:60px">4</span><span class="osw gold" style="font-size:38px">Бог – причина</span><span class="p parchc" style="font-size:33px">грех, кара, покаяние</span></div><div style="display:grid;grid-template-columns:90px 330px 1fr;column-gap:20px;align-items:baseline;padding:14px 0;border-bottom:2px solid rgba(241,230,208,.45)"><span class="nums red" style="font-size:60px">5</span><span class="osw gold" style="font-size:38px">оценка</span><span class="p parchc" style="font-size:33px">«окаянный и безбожный и проклятый Кончак»</span></div></div>
+<div class="abs p parchc" style="left:100px;top:880px;width:1720px;font-size:33px">«Слово» тоже знает Бога, но его автор не ведёт счёт годам и сам вмешивается в рассказ.</div>
+
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Часть III</div>
+<div class="abs ru red" style="left:96px;top:140px;font-size:230px">Житие</div>
+<div class="abs pl" style="left:104px;top:410px;width:1060px">Рассказ о жизни и смерти святого. Его пишут, чтобы прославить святого и дать пример: живи так.</div>
+<div class="abs terms" style="left:104px;top:610px;width:1080px;grid-template-columns:200px 1fr;row-gap:30px">
+  <div class="t" style="font-size:52px">кто</div><div class="d">Борис и Глеб, сыновья князя Владимира</div>
+  <div class="t" style="font-size:52px">когда</div><div class="d">1015 год, сразу после смерти отца</div>
+  <div class="t" style="font-size:52px">кто убил</div><div class="d">их брат Святополк</div>
+  <div class="t" style="font-size:52px">святые</div><div class="d">с 1071 года (ЭСБЕ)</div>
+</div>
+<img class="abs" style="left:1260px;top:0;width:660px;height:1080px" src="b701eb68b.jpg" alt="Святой Глеб, фрагмент иконы">
+<div class="abs sc capbar" style="left:1260px;top:0;width:660px;font-size:22px">Святой Глеб. Фрагмент иконы, 1301–1325</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Как устроено житие</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:150px">Канон</div>
+<div class="abs p" style="left:740px;top:140px;width:1080px;font-size:33px">Житие пишут по образцу: шаги почти всегда одни и те же. Ниже – как они выглядят у Бориса и Глеба.</div>
+<div class="abs cap" style="left:100px;top:320px;width:1080px">По статье ЭСБЕ «Жития святых»: образец – греческие жития, задача – похвала святому, чудеса обязательны, черт личности мало</div>
+<div class="abs card" style="left:100px;top:600px;width:270px;height:340px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">1</div><div class="osw" style="font-size:32px;margin-top:10px">род</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">сыновья Владимира, крестившего Русь</div></div><div class="abs card" style="left:390px;top:550px;width:270px;height:390px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">2</div><div class="osw" style="font-size:32px;margin-top:10px">выбор</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">Киев – или верность брату</div></div><div class="abs card" style="left:680px;top:500px;width:270px;height:440px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">3</div><div class="osw" style="font-size:32px;margin-top:10px">мученичество</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">убиты по приказу Святополка</div></div><div class="abs card" style="left:970px;top:450px;width:270px;height:490px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">4</div><div class="osw" style="font-size:32px;margin-top:10px">молитва</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">Борис молится до последней минуты</div></div><div class="abs card" style="left:1260px;top:400px;width:270px;height:540px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">5</div><div class="osw" style="font-size:32px;margin-top:10px">чудеса</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">свечи и ангельское пение</div></div><div class="abs card" style="left:1550px;top:350px;width:270px;height:590px;padding:16px 18px">
+<div class="nums red" style="font-size:80px">6</div><div class="osw" style="font-size:32px;margin-top:10px">похвала</div>
+<div style="font-size:30px;line-height:1.22;margin-top:8px">святые заступники Русской земли</div></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab gold" style="left:100px;top:84px">Наш текст</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:150px">Сказание</div>
+<div class="abs" style="left:100px;top:554px;width:1720px;height:6px;background:var(--parch)"></div>
+<div class="abs nums red" style="left:100px;top:400px;font-size:84px">1015</div>
+<div class="abs" style="left:100px;top:540px;width:34px;height:34px;border-radius:50%;background:var(--parch)"></div>
+<div class="abs p parchc" style="left:100px;top:610px;width:320px;font-size:32px;line-height:1.28">убиты Борис (24 июля) и Глеб (5 сентября)</div><div class="abs nums red" style="left:452px;top:400px;font-size:84px">1071</div>
+<div class="abs" style="left:452px;top:540px;width:34px;height:34px;border-radius:50%;background:var(--parch)"></div>
+<div class="abs p parchc" style="left:452px;top:610px;width:320px;font-size:32px;line-height:1.28">церковь причисляет братьев к святым</div><div class="abs nums gold" style="left:804px;top:400px;font-size:64px">до 1072</div>
+<div class="abs" style="left:804px;top:540px;width:34px;height:34px;border-radius:50%;background:var(--gold)"></div>
+<div class="abs p parchc" style="left:804px;top:610px;width:320px;font-size:32px;line-height:1.28">«Сказание»: его приписывают Иакову Черноризцу</div><div class="abs nums red" style="left:1156px;top:400px;font-size:84px">1115</div>
+<div class="abs" style="left:1156px;top:540px;width:34px;height:34px;border-radius:50%;background:var(--parch)"></div>
+<div class="abs p parchc" style="left:1156px;top:610px;width:320px;font-size:32px;line-height:1.28">мощи перенесены в каменную церковь в Вышгороде</div><div class="abs nums red" style="left:1508px;top:400px;font-size:64px">1711–1718</div>
+<div class="abs" style="left:1508px;top:540px;width:34px;height:34px;border-radius:50%;background:var(--parch)"></div>
+<div class="abs p parchc" style="left:1508px;top:610px;width:320px;font-size:32px;line-height:1.28">первое издание Четьих-Миней Димитрия Ростовского</div>
+<div class="abs plate" style="left:100px;top:850px;width:1720px;padding:20px 28px"><div class="p" style="font-size:32px">Читаем русский перевод «Сказания» из «Житий святых… по руководству Четьих-Миней св. Димитрия Ростовского». В примечании издания сказано, что перевод дополнен по Нестору и Димитрию.</div></div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Семья</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:140px">Братья</div>
+<div class="abs plate" style="left:610px;top:300px;width:700px;height:170px;text-align:center;border:3px solid var(--ink)">
+  <div class="osw" style="font-size:50px">князь Владимир</div>
+  <div class="p" style="font-size:32px;margin-top:6px">крестил Русь; умер в 1015 году</div></div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080"><g stroke="#1b1410" stroke-width="5" fill="none">
+<path d="M960 470 V540 M245 540 H1675 M245 540 V600 M720 540 V600 M1200 540 V600 M1675 540 V600"/></g></svg>
+<div class="abs card dk" style="left:100px;top:600px;width:410px;height:300px"><div class="h red">Святополк</div><div class="x">сел в Киеве после отца</div><div class="xi">«И не любил его Владимир.»</div></div>
+<div class="abs card" style="left:540px;top:600px;width:410px;height:300px"><div class="h">Ярослав</div><div class="x">княжит в Новгороде; пойдёт войной на Святополка</div></div>
+<div class="abs card" style="left:980px;top:600px;width:410px;height:300px;border-color:var(--red)"><div class="h red">Борис</div><div class="x">княжит в Ростове; любимый сын</div></div>
+<div class="abs card" style="left:1420px;top:600px;width:400px;height:300px;border-color:var(--red)"><div class="h red">Глеб</div><div class="x">княжит в Муроме; Борис зовёт его «брата моего меньшого»</div></div>
+<div class="abs cap" style="left:100px;top:940px;width:1720px">По житию, Владимир «имел 12 сыновей, не от одной жены, но от разных». Здесь – четверо, о ком наш рассказ</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Житие, отрывок 9</div>
+<div class="abs ru ink" style="left:96px;top:130px;font-size:150px">Выбор</div>
+<div class="abs dplate" style="left:100px;top:330px;width:820px;height:300px"><div class="osw gold" style="font-size:32px">дружина</div><div class="q" style="font-size:40px;margin-top:12px">«Иди и сядь на княжеском столе отца своего, ибо все воины находятся у тебя.»</div></div>
+<div class="abs plate" style="left:1000px;top:330px;width:820px;height:300px"><div class="osw red" style="font-size:32px">Борис</div><div class="q" style="font-size:40px;margin-top:12px">«Не подниму руки на брата своего, да еще на старшего меня, которого мне следует считать за отца.»</div></div>
+<div class="abs osw ink" style="left:100px;top:680px;font-size:34px">так же в летописи под 1015 годом (отрывок 5), на древнерусском:</div>
+<div class="abs il" style="left:100px;top:740px;width:1720px"><div class="w" style="flex:16"><div class="o it">Не буди то</div><div class="g">да не будет того</div></div><div class="w" style="flex:17"><div class="o it">мнѣ вьзняти</div><div class="g">чтобы я поднял</div></div><div class="w" style="flex:10"><div class="o it">рукы</div><div class="g">руки</div></div><div class="w" style="flex:28"><div class="o it">на брата на старѣйшаго</div><div class="g">на старшего брата</div></div></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Вопрос</div>
+<div class="abs ru red" style="left:96px;top:140px;font-size:200px">Сила?</div>
+<div class="abs pl parchc" style="left:100px;top:400px;width:1100px;font-size:46px">У Бориса – войско отца. Он мог взять Киев и отказался.</div>
+<div class="abs osw red" style="left:100px;top:600px;width:1100px;font-size:56px">Это слабость или сила? Что сделал бы на его месте Игорь из летописи?</div>
+<div class="abs cap gold" style="left:100px;top:900px;width:1100px">Потом читаем отрывок 9 и делаем задание 4 листа</div>
+<img class="abs frame2" style="left:1380px;top:100px;width:400px;height:773px" src="bf9b8352f.jpg" alt="Борис и Глеб на конях, икона">
+<div class="abs cap gold" style="left:1380px;top:890px;width:400px;font-size:22px">Борис и Глеб на конях. Икона, середина XIV века</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Житие, отрывок 9</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:120px">Ночь на Альте</div>
+<div class="abs p" style="left:100px;top:280px;width:1720px;font-size:33px">Сверьте со своими пометками. Летопись рассказывает эту ночь короче, житие – в восьми кадрах.</div>
+<div class="abs sb" style="left:100px;top:360px;width:1720px"><div class="fr"><div class="pl2">общий</div><div class="n">1</div><div class="t">шатры на Альте. «Был тогда день субботний.»</div></div><div class="fr"><div class="pl2">средний</div><div class="n">2</div><div class="t">дружина уходит, с Борисом только отроки</div></div><div class="fr"><div class="pl2">крупный</div><div class="n">3</div><div class="t">в шатре: слёзы и молитва</div></div><div class="fr"><div class="pl2">средний</div><div class="n">4</div><div class="t">вечерня, потом сон, «полон многими думами»</div></div><div class="fr"><div class="pl2">общий</div><div class="n">5</div><div class="t">утро, воскресенье, утреня</div></div><div class="fr"><div class="pl2">общий</div><div class="n">6</div><div class="t">убийцы у шатра слышат пение псалмов</div></div><div class="fr"><div class="pl2">крупный</div><div class="n">7</div><div class="t">перед иконой: «Сподоби и меня пострадать.»</div></div><div class="fr"><div class="pl2">деталь</div><div class="n">8</div><div class="t">топот, блеск мечей, копья</div></div></div>
+<div class="abs osw red" style="left:100px;top:940px;width:1720px;font-size:40px">Это замедленная съёмка. Зачем житию так долго тянуть время?</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Житие, отрывок 10</div>
+<div class="abs ru red" style="left:96px;top:128px;font-size:130px">Молитва</div>
+<div class="abs p" style="left:900px;top:140px;width:920px;font-size:33px">Борис ранен и просит убийц подождать. Последняя молитва – в четыре шага.</div>
+<div class="abs" style="left:100px;top:320px;width:1720px"><div class="ln" style="margin-top:0px;grid-template-columns:1fr 400px"><div class="t" style="font-size:42px">Знаешь, Господи, знаешь, что я не противлюсь, не возражаю.</div><div class="m"><span class="tag k">1</span>не противлюсь</div></div><div class="ln" style="margin-top:30px;grid-template-columns:1fr 400px"><div class="t" style="font-size:42px">Имея в своих руках всех воинов отца своего и всех его любимцев, я не помыслил ничего злого сотворить брату моему.</div><div class="m"><span class="tag k">2</span>мог, но не стал</div></div><div class="ln" style="margin-top:30px;grid-template-columns:1fr 400px"><div class="t" style="font-size:42px">И не поставь ему в вину греха сего, но прими с миром душу мою.</div><div class="m"><span class="tag r">3</span>прощает</div></div><div class="ln" style="margin-top:30px;grid-template-columns:1fr 400px"><div class="t" style="font-size:42px">Братья, приступите и окончите повеленное вам, и да будет мир брату моему и вам, братья.</div><div class="m"><span class="tag r">4</span>убийцам: «братья»</div></div></div>
+<div class="abs dplate" style="left:100px;top:880px;width:1720px;padding:20px 28px"><span class="pl" style="font-size:36px">Сравните: Игорь в плену видит «месть от бога». Борис просит Бога не мстить брату.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<img class="abs frame2" style="left:100px;top:209px;width:560px;height:602px" src="bdb67db8b.jpg" alt="Клеймо иконы: ладья">
+<div class="abs cap gold" style="left:100px;top:831px;width:560px;font-size:22px">Клеймо с ладьёй, икона «Борис и Глеб, с житием», Коломна, XIV век</div>
+<div class="abs lab gold" style="left:740px;top:84px">Житие, отрывок 11</div>
+<div class="abs ru red" style="left:736px;top:130px;font-size:150px">Колос</div>
+<div class="abs q parchc" style="left:740px;top:330px;width:1080px;font-size:40px">«Не пожните меня еще не созрелого, не пожните колоса, еще не поспевшего, но еще полного молоком беззлобия.»</div>
+<div class="abs q parchc" style="left:740px;top:610px;width:1080px;font-size:40px">«…будь спасен и ты, брат и враг Святополк…»</div>
+<div class="abs osw red" style="left:740px;top:740px;width:1080px;font-size:38px">Что значит колос? Как можно сказать «брат и враг» об одном человеке?</div>
+<div class="abs cap gold" style="left:740px;top:930px;width:1080px">Сцена убийства Глеба – тяжёлое место. На занятии читаем только его молитвы</div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs" style="left:0;top:0;width:960px;height:1080px;background:var(--red)"></div>
+<div class="abs lab ink" style="left:100px;top:84px">святые</div>
+<div class="abs ru ink" style="left:96px;top:140px;font-size:100px">Борис и Глеб</div>
+<div class="abs" style="left:100px;top:330px;width:780px">
+<div class="osw ink" style="font-size:38px;padding:14px 0;border-bottom:3px solid var(--ink)">не противятся</div><div class="osw ink" style="font-size:38px;padding:14px 0;border-bottom:3px solid var(--ink)">плачут и молятся</div><div class="osw ink" style="font-size:38px;padding:14px 0;border-bottom:3px solid var(--ink)">прощают убийц</div>
+<div class="q ink" style="font-size:40px;margin-top:20px">«будьте мне господами, а я – ваш раб»</div></div>
+<div class="abs lab gold" style="left:1060px;top:84px">окаянный</div>
+<div class="abs ru red" style="left:1056px;top:140px;font-size:100px">Святополк</div>
+<div class="abs q parchc" style="left:1060px;top:330px;width:760px;font-size:40px">«…подобно Каину, горел огнем братоубийства»</div>
+<div class="abs q parchc" style="left:1060px;top:500px;width:760px;font-size:40px">«Окаянный, проклятый Святополк, советник всякого зла и начальник всякой неправды»</div>
+<div class="abs plate" style="left:100px;top:850px;width:1720px;padding:20px 28px"><div class="p" style="font-size:31px">ЭСБЕ (статья А.&nbsp;Архангельского): автор «Сказания» нарочно ставит рядом добродетель братьев и злодейство Святополка, но главным виновником считает дьявола.</div></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<img class="abs" style="left:0;top:0;width:720px;height:1080px" src="b816cb016.jpg" alt="Икона Борис и Глеб с житием">
+<div class="abs lab gold" style="left:820px;top:84px">Икона с житием</div>
+<div class="abs ru red" style="left:816px;top:130px;font-size:170px">Клейма</div>
+<div class="abs pl parchc" style="left:820px;top:350px;width:1000px;font-size:40px">В середине – святые во весь рост. По краям – клейма: маленькие сцены жития, одна за другой. Найдите слева ладью: по житию, так погиб Глеб.</div>
+<div class="abs osw red" style="left:820px;top:640px;width:1000px;font-size:42px">Клейма – это раскадровка. Какие четыре сцены жития вы взяли бы в фильм? Задание 5 листа</div>
+<div class="abs cap gold" style="left:820px;top:930px;width:1000px">Борис и Глеб, с житием. Икона из Коломны, вторая половина XIV века</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs lab ink" style="left:100px;top:84px">Житие, отрывок 12</div>
+<div class="abs ru ink" style="left:96px;top:130px;font-size:150px">Чудеса</div>
+<div class="abs" style="left:100px;top:330px;width:1720px;display:flex;gap:18px"><div style="display:flex;align-items:center;gap:18px"><div class="osw" style="font-size:34px;background:var(--parch);color:var(--ink);padding:12px 20px">смерть</div><span class="osw ink" style="font-size:44px">→</span></div><div style="display:flex;align-items:center;gap:18px"><div class="osw" style="font-size:34px;background:var(--parch);color:var(--ink);padding:12px 20px">чудеса</div><span class="osw ink" style="font-size:44px">→</span></div><div style="display:flex;align-items:center;gap:18px"><div class="osw" style="font-size:34px;background:var(--parch);color:var(--ink);padding:12px 20px">перенесение мощей</div><span class="osw ink" style="font-size:44px">→</span></div><div style="display:flex;align-items:center;gap:18px"><div class="osw" style="font-size:34px;background:var(--parch);color:var(--ink);padding:12px 20px">почитание</div></div></div>
+<div class="abs dplate" style="left:100px;top:460px;width:840px;height:390px"><div class="osw gold" style="font-size:30px">тело Глеба лежит в пустом месте</div><div class="q" style="font-size:38px;margin-top:12px">«…показывал сие место то свещей горящей, то прохожие купцы, охотники и пастухи слышали пение ангельское»</div></div>
+<div class="abs plate" style="left:980px;top:460px;width:840px;height:390px"><div class="osw" style="font-size:30px">1115 год, мощи везут в новую церковь</div><div class="q" style="font-size:38px;margin-top:12px">«Когда же повезли святаго Глеба, рака стала неподвижно.»</div><div class="q" style="font-size:38px;margin-top:8px">«И тотчас двинулась рака сама собою.»</div></div>
+<div class="abs osw ink" style="left:100px;top:900px;width:1720px;font-size:40px">Житие не кончается смертью. Чем кончается «Слово»?</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Часть IV. Три текста</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:130px">Брат и брат</div>
+<div class="abs p" style="left:1240px;top:150px;width:580px;font-size:33px">Что связывает «Слово», летопись и житие? Одна беда.</div>
+<svg class="abs" style="left:0;top:0" width="1920" height="1080"><g stroke="#1b1410" stroke-width="5"><path d="M860 465 H1060 M860 775 H1060 M960 600 V640"/></g><circle cx="960" cy="620" r="95" fill="#d2452a"/></svg>
+<div class="abs osw" style="left:865px;top:595px;width:190px;text-align:center;font-size:40px;color:var(--parch)">усобица</div>
+<div class="abs card" style="left:100px;top:330px;width:760px;height:270px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">«Слово»</div><div class="osw red" style="font-size:32px">упрёк</div></div><div class="xi" style="font-size:42px;margin-top:16px">«Брат сказал брату: то мое, а это мое же!»</div></div><div class="abs card" style="left:1060px;top:330px;width:760px;height:270px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">летопись, 1054</div><div class="osw red" style="font-size:32px">завет</div></div><div class="xi" style="font-size:42px;margin-top:16px">«послушайте братъ брата, пребывайте мирно»</div></div><div class="abs card" style="left:100px;top:640px;width:760px;height:270px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">житие</div><div class="osw red" style="font-size:32px">жертва</div></div><div class="xi" style="font-size:42px;margin-top:16px">«Не подниму руки на брата своего»</div></div><div class="abs card" style="left:1060px;top:640px;width:760px;height:270px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="h">летопись, 1185</div><div class="osw red" style="font-size:32px">покаяние</div></div><div class="xi" style="font-size:42px;margin-top:16px">«какое кровопролитие сделал я в земле христианской»</div></div>
+<div class="abs osw red" style="left:100px;top:950px;width:1720px;font-size:38px">Одна беда – четыре ответа: упрёк, завет, жертва, покаяние</div>
+</div></div>
+<div class="slide sD bg-parch"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Сверьте с заданием 6</div>
+<div class="abs ru" style="left:96px;top:130px;font-size:130px">Три жанра</div>
+<div class="abs p" style="left:1000px;top:150px;width:820px;font-size:33px">Сначала заполните таблицу на листе, потом открываем этот слайд.</div>
+<div class="abs tb4" style="left:100px;top:310px;width:1720px"><table class="tb"><tr><th></th><th>летопись</th><th>житие</th><th class="red">«Слово»</th></tr><tr><td class="k">кто говорит</td><td>летописец, без имени</td><td>книжник, который молится</td><td>певец: «братия»</td></tr><tr><td class="k">время</td><td>по годам, ровно</td><td>одна жизнь; у смерти замедлено</td><td>скачет: прошлое, сон, плач</td></tr><tr><td class="k">герой</td><td>князь, какой есть</td><td>святой – образец</td><td>князь и вся Русская земля</td></tr><tr><td class="k">почему так</td><td>Бог: грех и кара</td><td>Бог ведёт святого</td><td>раздор князей</td></tr><tr><td class="k">финал</td><td>следующий год</td><td>чудеса и похвала</td><td>слава и «аминь»</td></tr></table></div>
+<div class="abs dplate" style="left:100px;top:900px;width:1720px;padding:18px 28px"><span class="p" style="font-size:33px">На ЕГЭ это пригодится в сочинении о «Слове»: сопоставьте его с летописью – и сразу видно, чем поэма отличается от хроники.</span></div>
+</div></div>
+<div class="slide sD bg-dark"><div class="fit">
+<div class="abs lab red" style="left:100px;top:84px">Вопрос режиссёру</div>
+<div class="abs ru red" style="left:96px;top:130px;font-size:150px">Три фильма</div>
+<div class="abs" style="left:100px;top:330px;width:550px;height:520px;border:4px solid var(--parch);padding:24px 28px">
+<div class="nums red" style="font-size:90px">1</div><div class="osw parchc" style="font-size:48px;margin-top:10px">Хроника</div><div class="cap gold" style="margin-top:6px">летопись</div>
+<div class="parline" style="margin-top:16px"></div><div class="p parchc" style="font-size:33px;margin-top:12px">общие планы</div><div class="p parchc" style="font-size:33px;margin-top:12px">титры с датами</div><div class="p parchc" style="font-size:33px;margin-top:12px">голос за кадром</div></div><div class="abs" style="left:685px;top:330px;width:550px;height:520px;border:4px solid var(--parch);padding:24px 28px">
+<div class="nums red" style="font-size:90px">2</div><div class="osw parchc" style="font-size:48px;margin-top:10px">Житие</div><div class="cap gold" style="margin-top:6px">житие</div>
+<div class="parline" style="margin-top:16px"></div><div class="p parchc" style="font-size:33px;margin-top:12px">крупные планы</div><div class="p parchc" style="font-size:33px;margin-top:12px">время замедлено</div><div class="p parchc" style="font-size:33px;margin-top:12px">молитва и тишина</div></div><div class="abs" style="left:1270px;top:330px;width:550px;height:520px;border:4px solid var(--parch);padding:24px 28px">
+<div class="nums red" style="font-size:90px">3</div><div class="osw parchc" style="font-size:48px;margin-top:10px">Поэма</div><div class="cap gold" style="margin-top:6px">«Слово»</div>
+<div class="parline" style="margin-top:16px"></div><div class="p parchc" style="font-size:33px;margin-top:12px">резкий монтаж</div><div class="p parchc" style="font-size:33px;margin-top:12px">природа говорит</div><div class="p parchc" style="font-size:33px;margin-top:12px">песня и плач</div></div>
+<div class="abs osw red" style="left:100px;top:900px;width:1720px;font-size:42px">Какой фильм о 1185 годе сняли бы вы? С какого кадра он начнётся?</div>
+</div></div>
+<div class="slide sD bg-red"><div class="fit">
+<div class="abs ru ink" style="left:96px;top:70px;font-size:190px">Итог</div>
+<div class="abs dplate" style="left:700px;top:90px;width:1120px;height:170px;display:flex;gap:28px;align-items:center;padding:20px 30px"><div style="flex:1;border-top:6px solid var(--parch);padding-top:10px"><span class="osw gold" style="font-size:34px"></span>&nbsp; <span class="osw parchc" style="font-size:34px">«Слово»</span></div><div style="flex:1;border-top:6px solid var(--red);padding-top:10px"><span class="osw red" style="font-size:34px"></span>&nbsp; <span class="osw parchc" style="font-size:34px">летопись и житие</span></div><div style="flex:1;border-top:6px solid var(--parch);padding-top:10px"><span class="osw gold" style="font-size:34px"></span>&nbsp; <span class="osw parchc" style="font-size:34px">«Горе от ума»</span></div></div>
+<div class="abs plate" style="left:100px;top:320px;width:820px;height:600px">
+  <div class="osw red" style="font-size:42px">сегодня</div>
+  <div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">1</span><span class="p" style="font-size:36px;line-height:1.25">Летопись идёт по годам, причина событий – Бог: грех и кара.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">2</span><span class="p" style="font-size:36px;line-height:1.25">Игорь летописи кается за кровь христиан.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">3</span><span class="p" style="font-size:36px;line-height:1.25">Житие строится по канону: выбор, смерть с молитвой, чудеса.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">4</span><span class="p" style="font-size:36px;line-height:1.25">Все три текста – о вражде братьев.</span></div>
+</div>
+<div class="abs plate" style="left:980px;top:320px;width:840px;height:600px">
+  <div class="osw red" style="font-size:42px">домашняя </div>
+  <div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">1</span><span class="p" style="font-size:36px;line-height:1.25">Борис в летописи и в житии: что добавил житийный рассказчик.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">2</span><span class="p" style="font-size:36px;line-height:1.25">Смерть Глеба «как в летописи»: три-четыре фразы.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">3</span><span class="p" style="font-size:36px;line-height:1.25">Развёрнутый ответ: Игорь и Борис – два выбора.</span></div><div style="display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:2px solid var(--ink)"><span class="nums red" style="font-size:50px">4</span><span class="p" style="font-size:36px;line-height:1.25">Перечитать «Горе от ума»: какие явления и на что смотреть – в листе домашней.</span></div>
+</div>
+<div class="abs osw ink" style="left:100px;top:960px;width:1720px;font-size:36px">Отрывки 1–12 – в «Ключевых отрывках». Домашняя – отдельный файл, в руки сегодня</div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

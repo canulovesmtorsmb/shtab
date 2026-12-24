@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Часть пятая</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Ruslan Display';font-style:normal;font-weight:400;font-display:block;src:url(bd80e1758.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:block;src:url(b6a8b3159.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:block;src:url(bcb9a03b5.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:block;src:url(be733fbe3.woff2) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:block;src:url(bb5d69c51.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:block;src:url(b1bb2640e.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:900;font-display:block;src:url(b5f496bf1.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:block;src:url(bb4132213.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:block;src:url(bd0545e6c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(b8565c89f.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(b1f4d4440.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:block;src:url(bc24ab324.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:block;src:url(bdcd7a891.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:block;src:url(b931aaf3b.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:block;src:url(b61a1a909.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:400;font-display:block;src:url(b277a6774.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:700;font-display:block;src:url(b468ef309.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:block;src:url(bf18b3c8b.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:block;src:url(b1e2959be.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:italic;font-weight:400;font-display:block;src:url(bc21aa17c.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:700;font-display:block;src:url(bc8501b8b.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+/* ===== X. Документ (Максим) ===== */
+.sX{--paper:#ebe9e4;--ink:#141414;--red:#cc2a1e;--gray:#6f6b64;font-family:'Inter Tight',Arial,sans-serif;color:var(--ink)}
+.sX.bg-paper{background:var(--paper)}
+.sX.bg-ink{background:#0e0e0e;color:#f1efe9}
+.sX .blk{font-weight:900;letter-spacing:-.04em;line-height:.84}
+.sX .sb{font-weight:600;letter-spacing:-.01em}
+.sX .rg{font-weight:400}
+.sX .mono{font-family:'IBM Plex Mono',monospace;font-size:20px;line-height:1.45;white-space:pre}
+.sX .bar{position:absolute;left:0;display:flex;align-items:center;gap:30px;padding:0 34px;height:150px}
+.sX .bar .n{font-family:'IBM Plex Mono',monospace;font-size:22px;width:80px}
+.sX .bar .h{font-weight:600;font-size:46px;width:210px}
+.sX .bar .x{font-size:30px;white-space:nowrap}
+
+
+.sX .lbl{font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1.4;white-space:pre}
+.sX .adr{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.sX .red{color:var(--red)}
+.sX .dk{color:#4a4742}
+.sX .wh{color:#f1efe9}
+.sX .t30{font-size:30px;line-height:1.3}
+.sX .t34{font-size:34px;line-height:1.26}
+.sX .t40{font-size:40px;line-height:1.2}
+.sX .t46{font-size:46px;line-height:1.14}
+.sX .ph{object-fit:cover}
+.sX .stamp{border:3px solid var(--red);color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:24px;padding:10px 18px;letter-spacing:.06em;text-transform:uppercase}
+.sX .card{border:3px solid var(--ink);padding:24px 28px}
+.sX .card.r{border-color:var(--red)}
+.sX .card.dash{border-style:dashed}
+.sX .card .k{font-family:'IBM Plex Mono',monospace;font-size:22px;margin-bottom:12px}
+.sX .hl{background:var(--red);color:#fff;padding:0 6px}
+.sX .ph-hold{display:flex;align-items:center;justify-content:center;background:#d6d3cc;color:#4a4742;font-family:'IBM Plex Mono',monospace;font-size:22px;text-align:center;padding:20px}
+.sX svg text{font-family:'IBM Plex Mono',monospace}
+.sX .tag{position:absolute;border:3px solid var(--ink);padding:26px 30px 24px 92px;background:#f3f1ec}
+.sX .tag:before{content:'';position:absolute;left:30px;top:32px;width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);background:var(--paper)}
+.sX .tag .k{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--red)}
+.sX .tag .go{position:absolute;right:26px;top:26px;font-family:'IBM Plex Mono',monospace;font-size:22px}
+.sX .frame{position:absolute;border:3px solid var(--ink);padding:0}
+.sX .frame .fh{display:flex;justify-content:space-between;border-bottom:3px solid var(--ink);padding:10px 18px;font-family:'IBM Plex Mono',monospace;font-size:22px}
+.sX .frame .fb{padding:16px 20px;font-size:30px;line-height:1.28}
+.sX .frame.r{border-color:var(--red)}
+.sX .frame.r .fh{border-bottom-color:var(--red);color:var(--red)}
+.sX .box{position:absolute;border:3px solid var(--ink);padding:18px 22px;background:#f3f1ec}
+.sX .box.r{border-color:var(--red)}
+.sX .box .k{font-family:'IBM Plex Mono',monospace;font-size:22px;margin-bottom:8px}
+.sX .node{position:absolute;display:grid;grid-template-columns:70px 1fr;column-gap:16px;align-items:start}
+.sX .node .n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red);padding-top:5px}
+.sX .node .w{font-size:30px;line-height:1.28}
+.sX .row2{position:absolute;display:grid;grid-template-columns:60px 1fr 1fr;column-gap:30px;border-top:3px solid var(--ink);padding-top:16px}
+.sX .row2 .n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red)}
+.sX .st{position:absolute;display:grid;grid-template-columns:150px 1fr;column-gap:22px;align-items:baseline}
+.sX .st .who{font-family:'IBM Plex Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.06em;text-align:right}
+.sX .pause{position:absolute;background:#d9d6cf;padding:10px 20px;font-size:30px;line-height:1.28;color:#2b2925}
+.sX .idx{position:absolute;border:3px solid var(--ink);padding:44px 22px 18px;background:#f3f1ec}
+.sX .idx .tab{position:absolute;left:-3px;top:-3px;background:var(--ink);color:#f1efe9;font-family:'IBM Plex Mono',monospace;font-size:22px;padding:4px 14px}
+.sX .idx.r{border-color:var(--red)}
+.sX .idx.r .tab{background:var(--red)}
+.sX .barx{position:absolute;left:100px;display:grid;grid-template-columns:90px 440px 1fr;align-items:center;height:118px;padding:0 30px}
+.sX .barx .n{font-family:'IBM Plex Mono',monospace;font-size:24px}
+.sX .barx .h{font-weight:600;font-size:40px}
+.sX .barx .x{border-bottom:2px solid currentColor;height:50px;opacity:.55}
+.sX .day{position:absolute;border-top:6px solid var(--ink);padding-top:14px}
+.sX .day.r{border-top-color:var(--red)}
+.sX .chk{position:absolute;display:grid;grid-template-columns:70px 420px 1fr;column-gap:24px;align-items:start;border-top:3px solid var(--ink);padding-top:22px}
+.sX .chk .sq{width:46px;height:46px;border:4px solid var(--ink)}
+.sX .wline{border-bottom:2px solid #bdbab3;height:56px}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:100px;top:110px;width:560px;height:790px;" src="bc1679aa1.jpg" alt="обложка">
+<div class="abs" style="left:100px;top:110px;width:560px;height:790px;border:3px solid var(--ink)"></div>
+<div class="abs lbl" style="left:100px;top:920px;">«Преступление и наказание», первое
+отдельное издание, том 1, 1867</div>
+<div class="abs lbl" style="left:780px;top:80px;">Литература, 8 класс
+Пятое занятие по роману</div>
+<div class="abs lbl" style="left:1300px;top:80px;">Часть пятая, главы I–V
+один день: поминки и вечер</div>
+<div class="abs blk" style="left:772px;top:250px;font-size:170px">ЧАСТЬ</div>
+<div class="abs blk red" style="left:772px;top:420px;font-size:170px">ПЯТАЯ</div>
+<div class="abs t34 dk" style="left:780px;top:630px;width:1040px">Лужин и сто рублей, поминки, признание Соне, смерть Катерины Ивановны, сосед за стенкой</div>
+<div class="abs" style="left:780px;top:820px;width:1040px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:780px;top:850px;width:1040px;font-size:44px;line-height:1.12">Достоевский. «Преступление и наказание»</div>
+<div class="abs rg t30" style="left:780px;top:965px;width:1040px">Деньги, крест и стенка. </div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Вопрос тебе
+с чего начнём</div>
+<div class="abs lbl" style="left:640px;top:80px;">Часть пятая
+пять глав, один день</div>
+<div class="abs blk red" style="left:88px;top:180px;font-size:190px">ОТЛОЖИЛ?</div>
+<div class="abs" style="left:100px;top:430px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t40" style="left:100px;top:460px;width:1720px">Пять глав – пять делений. Покажи, где книгу было не отложить, а где хотелось её закрыть.</div>
+<div class="abs t30 sb" style="left:100px;top:600px;width:330px">не оторваться</div>
+<div class="abs t30 sb dk" style="left:100px;top:820px;width:330px">хотелось закрыть</div>
+<div class="abs" style="left:100px;top:660px;width:6px;height:140px;background:var(--red)"></div>
+<div class="abs" style="left:580px;top:610px;width:6px;height:250px;background:var(--ink)"></div><div class="abs" style="left:565px;top:612px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:565px;top:661px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:565px;top:710px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:565px;top:759px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:565px;top:808px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:565px;top:857px;width:36px;height:3px;background:#8b877f"></div><div class="abs lbl red" style="left:470px;top:880px;width:240px;text-align:center">гл. I</div><div class="abs t30" style="left:470px;top:920px;width:240px;text-align:center">Лужин и деньги</div><div class="abs" style="left:860px;top:610px;width:6px;height:250px;background:var(--ink)"></div><div class="abs" style="left:845px;top:612px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:845px;top:661px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:845px;top:710px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:845px;top:759px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:845px;top:808px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:845px;top:857px;width:36px;height:3px;background:#8b877f"></div><div class="abs lbl red" style="left:750px;top:880px;width:240px;text-align:center">гл. II</div><div class="abs t30" style="left:750px;top:920px;width:240px;text-align:center">поминки</div><div class="abs" style="left:1140px;top:610px;width:6px;height:250px;background:var(--ink)"></div><div class="abs" style="left:1125px;top:612px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1125px;top:661px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1125px;top:710px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1125px;top:759px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1125px;top:808px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1125px;top:857px;width:36px;height:3px;background:#8b877f"></div><div class="abs lbl red" style="left:1030px;top:880px;width:240px;text-align:center">гл. III</div><div class="abs t30" style="left:1030px;top:920px;width:240px;text-align:center">обвинение</div><div class="abs" style="left:1420px;top:610px;width:6px;height:250px;background:var(--ink)"></div><div class="abs" style="left:1405px;top:612px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1405px;top:661px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1405px;top:710px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1405px;top:759px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1405px;top:808px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1405px;top:857px;width:36px;height:3px;background:#8b877f"></div><div class="abs lbl red" style="left:1310px;top:880px;width:240px;text-align:center">гл. IV</div><div class="abs t30" style="left:1310px;top:920px;width:240px;text-align:center">признание</div><div class="abs" style="left:1700px;top:610px;width:6px;height:250px;background:var(--ink)"></div><div class="abs" style="left:1685px;top:612px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1685px;top:661px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1685px;top:710px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1685px;top:759px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1685px;top:808px;width:36px;height:3px;background:#8b877f"></div><div class="abs" style="left:1685px;top:857px;width:36px;height:3px;background:#8b877f"></div><div class="abs lbl red" style="left:1590px;top:880px;width:240px;text-align:center">гл. V</div><div class="abs t30" style="left:1590px;top:920px;width:240px;text-align:center">улица и сосед</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Домашняя
+четыре наблюдения</div><div class="abs lbl" style="left:640px;top:80px;">Сначала называешь всё, что нашёл,
+потом открываем по главам</div>
+<div class="abs blk" style="left:94px;top:170px;font-size:110px">Четыре улики</div>
+<div class="abs stamp" style="left:1530px;top:190px">к проверке</div>
+<div class="tag" style="left:100px;top:330px;width:850px;height:310px"><div class="k">УЛИКА 01 / гл. I и III</div><div class="go">→ слайд 4</div><div class="sb t46" style="margin-top:14px">Руки Лужина</div><div class="t30" style="margin-top:16px">Что делали его руки, пока он давал Соне деньги? Кто стоял у окна?</div></div><div class="tag" style="left:970px;top:330px;width:850px;height:310px"><div class="k">УЛИКА 02 / гл. IV</div><div class="go">→ слайд 16</div><div class="sb t46" style="margin-top:14px">«Вместе»</div><div class="t30" style="margin-top:16px">Где слово «вместе» говорит она сама?</div></div><div class="tag" style="left:100px;top:680px;width:850px;height:310px"><div class="k">УЛИКА 03 / гл. IV</div><div class="go">→ слайд 20</div><div class="sb t46" style="margin-top:14px">Четвёртый поклон</div><div class="t30" style="margin-top:16px">Кто велит ему поклониться, кому и где?</div></div><div class="tag" style="left:970px;top:680px;width:850px;height:310px"><div class="k">УЛИКА 04 / гл. V</div><div class="go">→ слайд 27</div><div class="sb t46" style="margin-top:14px">Стул за дверью</div><div class="t30" style="margin-top:16px">Где становится видно, что Свидригайлов всё слышал?</div></div></div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 01
+главы I и III</div>
+<div class="abs lbl" style="left:640px;top:80px;">Раскадровка по тексту
+красная рамка: это видят все</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Руки Лужина</div>
+<div class="frame r" style="left:100px;top:300px;width:553px;height:335px"><div class="fh"><span>кадр 01</span><span>видят все</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. I</div>«И Петр Петрович протянул Соне десятирублевый кредитный билет, тщательно развернув.»</div><div class="abs blk red" style="left:20px;bottom:14px;font-size:58px">развернул</div></div><div class="frame" style="left:683px;top:300px;width:553px;height:335px"><div class="fh"><span>кадр 02</span><span>видит один</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. III, со слов Л.</div>«Вы его сложили и держали, зажав в руке, все время.»</div><div class="abs blk" style="left:20px;bottom:14px;font-size:58px">зажал</div></div><div class="frame" style="left:1266px;top:300px;width:553px;height:335px"><div class="fh"><span>кадр 03</span><span>видит один</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. III, со слов Л.</div>«когда вы стали вставать, то из правой переложили в левую и чуть не уронили»</div><div class="abs blk" style="left:20px;bottom:14px;font-size:58px">переложил</div></div><div class="frame" style="left:100px;top:660px;width:553px;height:335px"><div class="fh"><span>кадр 04</span><span>видит один</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. III, со слов Л.</div>«когда вы ей жали одной рукой руку, другою, левой, вы и положили ей тихонько в карман бумажку»</div><div class="abs blk" style="left:20px;bottom:14px;font-size:58px">подсунул</div></div><div class="frame" style="left:683px;top:660px;width:553px;height:335px"><div class="fh"><span>кадр 05</span><span>видит один</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. I, после</div>«Петр Петрович был даже в волнении, потирал руки, задумывался.»</div><div class="abs blk" style="left:20px;bottom:14px;font-size:58px">потирал</div></div><div class="frame r" style="left:1266px;top:660px;width:553px;height:335px"><div class="fh"><span>кадр 06</span><span>видят все</span></div><div class="fb"><div class="adr" style="margin-bottom:8px">гл. III</div>«Петр Петрович нагнулся, взял бумажку двумя пальцами с пола, поднял всем на вид и развернул.»</div><div class="abs blk red" style="left:20px;bottom:14px;font-size:58px">развернул</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 01
+главы I и III</div>
+<div class="abs lbl" style="left:640px;top:80px;">Схема наша: в тексте названы только
+окно, стол, диван и дверь</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:96px">Кто что видел</div>
+<svg class="abs" style="left:100px;top:290px" width="880" height="700" viewBox="0 0 880 700"><rect x="20" y="20" width="840" height="640" fill="none" stroke="#141414" stroke-width="6"/><rect x="12" y="200" width="18" height="230" fill="#141414"/><text x="48" y="190" font-size="24" fill="#141414">окно</text><rect x="850" y="430" width="18" height="150" fill="#cc2a1e"/><text x="740" y="420" font-size="24" fill="#cc2a1e">дверь</text><rect x="300" y="250" width="230" height="140" fill="none" stroke="#141414" stroke-width="4"/><text x="318" y="300" font-size="24" fill="#141414">стол:</text><text x="318" y="332" font-size="24" fill="#141414">деньги</text><rect x="300" y="430" width="230" height="70" fill="none" stroke="#141414" stroke-width="4"/><text x="312" y="474" font-size="22" fill="#141414">диван: Лужин</text><rect x="590" y="270" width="110" height="90" fill="none" stroke="#141414" stroke-width="4"/><text x="602" y="322" font-size="22" fill="#141414">Соня</text><circle cx="90" cy="315" r="34" fill="#cc2a1e"/><text x="78" y="324" font-size="26" fill="#fff">Л</text><text x="44" y="380" font-size="22" fill="#cc2a1e">«у окна»</text><circle cx="250" cy="560" r="34" fill="none" stroke="#cc2a1e" stroke-width="5"/><text x="238" y="569" font-size="26" fill="#cc2a1e">Л</text><text x="120" y="625" font-size="22" fill="#cc2a1e">«ходил по комнате»</text><line x1="126" y1="320" x2="840" y2="505" stroke="#cc2a1e" stroke-width="4" stroke-dasharray="14 10"/><text x="580" y="415" font-size="22" fill="#cc2a1e" transform="rotate(14 580 415)">«далеко стоял»</text></svg>
+<div class="node" style="left:1040px;top:300px;width:780px"><div class="n">Лужин</div><div class="w">«да и как вы могли, стоя у окна, разглядеть бумажку?» <span class="adr">ч. V, гл. III</span></div></div>
+<div class="node" style="left:1040px;top:480px;width:780px"><div class="n">Л.</div><div class="w">«И хоть я и далеко стоял, но я все, все видел»<br>«это я видел, потому что я тогда близко стоял» <span class="adr">ч. V, гл. III</span></div></div>
+<div class="node" style="left:1040px;top:720px;width:780px"><div class="n">текст</div><div class="w">«Андрей Семенович то стоял у окна, то ходил по комнате» <span class="adr">ч. V, гл. I</span></div></div>
+<div class="abs" style="left:1040px;top:880px;width:780px;padding:16px 24px;background:var(--red);color:#fff;font-size:30px;line-height:1.25">Лужин сам попросил его остаться. На что он рассчитывал?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Главы I и III
+Андрей Семенович Лебезятников</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Смешной свидетель</div>
+<div class="abs card" style="left:100px;top:310px;width:840px;height:480px"><div class="k">каким его видит Лужин</div>
+<div class="t30">«чрезвычайно пошленького и простоватого человечка» <span class="adr">ч. V, гл. I</span></div>
+<div class="t30" style="margin-top:22px">Мечтает о «коммуне» и всё время спорит о ней. <span class="adr">ч. V, гл. I</span></div>
+<div class="t30" style="margin-top:22px">«Вам померещилось… на подслепые глаза.» <span class="adr">ч. V, гл. III</span></div></div>
+<div class="abs card r" style="left:980px;top:310px;width:840px;height:480px"><div class="k red">что он делает</div>
+<div class="t30">«Как это низко! – раздался вдруг громкий голос в дверях.»</div>
+<div class="t30" style="margin-top:22px">«И вы осмелились меня в свидетели поставить?»</div>
+<div class="t30" style="margin-top:22px">«Я видел, видел, я присягу приму!» <span class="adr">ч. V, гл. III</span></div></div>
+<div class="abs" style="left:100px;top:820px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:845px;width:1720px">Самый смешной человек в доме первым говорит правду вслух. Почему Достоевский отдал правду именно ему?</div>
+<div class="abs lbl dk" style="left:100px;top:965px;width:1720px;white-space:normal">Л. Оборин («Полка») называет его карикатурным нигилистом, а сцену с обвинением Сони сравнивает с похожим эпизодом у Диккенса, в «Лавке древностей».</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава II
+поминки по Мармеладову</div>
+<div class="abs lbl" style="left:640px;top:80px;">Схема наша: места названы
+в тексте только у троих</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">За столом</div>
+<svg class="abs" style="left:100px;top:290px" width="1100" height="720" viewBox="0 0 1100 720"><rect x="270" y="250" width="680" height="190" fill="none" stroke="#141414" stroke-width="6"/><circle cx="200" cy="345" r="26" fill="#141414" stroke="#141414" stroke-width="4"/><text x="200" y="300" font-size="22" fill="#141414" text-anchor="middle">Катерина</text><text x="200" y="410" font-size="22" text-anchor="middle" fill="#141414">Ивановна</text><circle cx="330" cy="205" r="26" fill="#141414" stroke="#141414" stroke-width="4"/><text x="330" y="160" font-size="22" fill="#141414" text-anchor="middle">он</text><circle cx="440" cy="205" r="26" fill="#cc2a1e" stroke="#cc2a1e" stroke-width="4"/><text x="440" y="160" font-size="22" fill="#cc2a1e" text-anchor="middle">Соня</text><circle cx="330" cy="485" r="26" fill="#141414" stroke="#141414" stroke-width="4"/><text x="260" y="548" font-size="22" fill="#141414" text-anchor="start">Амалия Ивановна</text><circle cx="590" cy="205" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="590" y="165" font-size="22" fill="#8b877f" text-anchor="middle"></text><circle cx="700" cy="205" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="700" y="165" font-size="22" fill="#8b877f" text-anchor="middle"></text><circle cx="810" cy="205" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="810" y="165" font-size="22" fill="#8b877f" text-anchor="middle"></text><circle cx="590" cy="485" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="590" y="445" font-size="22" fill="#8b877f" text-anchor="middle"></text><circle cx="700" cy="485" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="700" y="445" font-size="22" fill="#8b877f" text-anchor="middle"></text><circle cx="810" cy="485" r="26" fill="none" stroke="#8b877f" stroke-width="4"/><text x="810" y="445" font-size="22" fill="#8b877f" text-anchor="middle"></text><text x="270" y="630" font-size="22" fill="#8b877f">серые: провиантский, глухой старичок, три полячка, жильцы;</text><text x="270" y="660" font-size="22" fill="#8b877f">где они сидят, текст не говорит</text><circle cx="1010" cy="270" r="26" fill="none" stroke="#cc2a1e" stroke-width="4" stroke-dasharray="8 6"/><text x="1010" y="230" font-size="22" fill="#cc2a1e" text-anchor="middle"></text><circle cx="1010" cy="420" r="26" fill="none" stroke="#cc2a1e" stroke-width="4" stroke-dasharray="8 6"/><text x="1010" y="380" font-size="22" fill="#cc2a1e" text-anchor="middle"></text><text x="1010" y="225" font-size="22" fill="#cc2a1e" text-anchor="middle">пусто</text></svg>
+<div class="abs lbl red" style="left:370px;top:960px">не пришли: Лужин, приезжая дама с дочерью</div>
+<div class="abs t30" style="left:1250px;top:300px;width:570px">«посадила его за столом подле себя по левую руку (по правую села Амалия Ивановна)» <span class="adr">ч. V, гл. II</span></div>
+<div class="abs t30" style="left:1250px;top:520px;width:570px">Ей: «Родион Романыч, пустите ее подле себя.»</div>
+<div class="abs t30 red" style="left:1250px;top:640px;width:570px">Та, что не пришла: «Каким образом она могла бы посадить рядом с этой девицей свою дочь?»</div>
+<div class="abs t30" style="left:1250px;top:850px;width:570px">Он посадил Соню рядом с сестрой ещё вчера. <span class="adr">ч. V, гл. III</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Главы I, II, III, V
+вещественные доказательства</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Три бумажки</div>
+<img class="abs ph" style="left:100px;top:330px;width:540px;height:300px;object-fit:contain;background:#dedbd4" src="be8057646.jpg" alt="кредитный билет"><svg class="abs" style="left:690px;top:330px" width="540" height="300" viewBox="0 0 540 300"><rect x="170" y="40" width="200" height="200" fill="none" stroke="#cc2a1e" stroke-width="6"/><line x1="270" y1="40" x2="270" y2="240" stroke="#cc2a1e" stroke-width="3" stroke-dasharray="8 6"/><line x1="170" y1="140" x2="370" y2="140" stroke="#cc2a1e" stroke-width="3" stroke-dasharray="8 6"/><line x1="170" y1="40" x2="370" y2="240" stroke="#cc2a1e" stroke-width="3" stroke-dasharray="8 6"/><text x="270" y="290" font-size="24" text-anchor="middle" fill="#cc2a1e">100, сложен в восьмую долю</text></svg><svg class="abs" style="left:1280px;top:330px" width="540" height="300" viewBox="0 0 540 300"><rect x="140" y="10" width="260" height="280" fill="none" stroke="#141414" stroke-width="5"/><line x1="170" y1="60" x2="370" y2="60" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="88" x2="370" y2="88" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="116" x2="370" y2="116" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="144" x2="370" y2="144" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="172" x2="370" y2="172" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="200" x2="370" y2="200" stroke="#8b877f" stroke-width="3"/><line x1="170" y1="228" x2="370" y2="228" stroke="#8b877f" stroke-width="3"/><circle cx="330" cy="255" r="18" fill="none" stroke="#141414" stroke-width="3"/></svg>
+<div class="abs lbl" style="left:100px;top:645px;">Кредитный билет в 10 рублей, 1866</div>
+<div class="abs lbl red" style="left:100px;top:700px">ВЕЩДОК 1 / открыто</div>
+<div class="abs t30" style="left:100px;top:745px;width:540px">«И Петр Петрович протянул Соне десятирублевый кредитный билет, тщательно развернув.» <span class="adr">ч. V, гл. I</span></div>
+<div class="abs lbl red" style="left:690px;top:700px">ВЕЩДОК 2 / тайно</div>
+<div class="abs t30" style="left:690px;top:745px;width:540px">«Это был сторублевый кредитный билет, сложенный в восьмую долю.» <span class="adr">ч. V, гл. III</span></div>
+<div class="abs lbl red" style="left:1280px;top:700px">ВЕЩДОК 3 / похвальный лист</div>
+<div class="abs t30" style="left:1280px;top:745px;width:540px">На поминках идёт по рукам. В конце главы V лежит «на постели, подле Катерины Ивановны». <span class="adr">ч. V, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава III
+суд без судьи</div>
+<div class="abs lbl" style="left:640px;top:80px;">Роли раздаёт не суд,
+а сам Лужин</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Суд без суда</div>
+<svg class="abs" style="left:100px;top:280px" width="1720" height="90" viewBox="0 0 1720 90"><circle cx="110" cy="30" r="14" fill="#b9b5ad"/><circle cx="162" cy="60" r="14" fill="#b9b5ad"/><circle cx="214" cy="30" r="14" fill="#b9b5ad"/><circle cx="266" cy="60" r="14" fill="#b9b5ad"/><circle cx="318" cy="30" r="14" fill="#b9b5ad"/><circle cx="370" cy="60" r="14" fill="#b9b5ad"/><circle cx="422" cy="30" r="14" fill="#b9b5ad"/><circle cx="474" cy="60" r="14" fill="#b9b5ad"/><circle cx="526" cy="30" r="14" fill="#b9b5ad"/><circle cx="578" cy="60" r="14" fill="#b9b5ad"/><circle cx="630" cy="30" r="14" fill="#b9b5ad"/><circle cx="682" cy="60" r="14" fill="#b9b5ad"/><circle cx="734" cy="30" r="14" fill="#b9b5ad"/><circle cx="786" cy="60" r="14" fill="#b9b5ad"/><circle cx="838" cy="30" r="14" fill="#b9b5ad"/><circle cx="890" cy="60" r="14" fill="#b9b5ad"/><circle cx="942" cy="30" r="14" fill="#b9b5ad"/><circle cx="994" cy="60" r="14" fill="#b9b5ad"/><circle cx="1046" cy="30" r="14" fill="#b9b5ad"/><circle cx="1098" cy="60" r="14" fill="#b9b5ad"/><circle cx="1150" cy="30" r="14" fill="#b9b5ad"/><circle cx="1202" cy="60" r="14" fill="#b9b5ad"/><circle cx="1254" cy="30" r="14" fill="#b9b5ad"/><circle cx="1306" cy="60" r="14" fill="#b9b5ad"/><circle cx="1358" cy="30" r="14" fill="#b9b5ad"/><circle cx="1410" cy="60" r="14" fill="#b9b5ad"/><circle cx="1462" cy="30" r="14" fill="#b9b5ad"/><circle cx="1514" cy="60" r="14" fill="#b9b5ad"/><circle cx="1566" cy="30" r="14" fill="#b9b5ad"/><circle cx="1618" cy="60" r="14" fill="#b9b5ad"/><circle cx="1670" cy="30" r="14" fill="#b9b5ad"/><circle cx="1722" cy="60" r="14" fill="#b9b5ad"/><circle cx="1774" cy="30" r="14" fill="#b9b5ad"/></svg>
+<div class="abs lbl" style="left:100px;top:375px">публика: жильцы, гости поминок, хозяйка</div>
+<div class="box" style="left:100px;top:440px;width:540px;height:250px"><div class="k">обвинение: Лужин</div><div class="t30">«я даже и рад при публике»</div><div class="t30" style="margin-top:10px">«Воровка более нежели изобличена, и я буду преследовать-с.»</div></div>
+<div class="box r" style="left:690px;top:440px;width:540px;height:250px"><div class="k red">обвиняемая: Соня</div><div class="t30">«Я не знаю… Я ничего не знаю…»</div><div class="t30" style="margin-top:10px">«Я ничего не брала у вас»</div></div>
+<div class="box" style="left:1280px;top:440px;width:540px;height:250px"><div class="k">защита: он</div><div class="t30">«Я могу объяснить, для чего он рискнул на такой поступок, и, если надо, сам присягу приму!»</div></div>
+<div class="box" style="left:100px;top:720px;width:540px;height:160px"><div class="k">свидетель: Лебезятников</div><div class="t30">«Я видел, видел, я присягу приму!»</div></div>
+<div class="box" style="left:690px;top:720px;width:540px;height:160px"><div class="k">вещдок</div><div class="t30">сторублёвый билет из её кармана</div></div>
+<div class="box" style="left:1280px;top:720px;width:540px;height:160px"><div class="k">«свидетель» обвинения: хозяйка</div><div class="t30">«Я так и зналь, что она вороваль!»</div></div>
+<div class="abs" style="left:100px;top:910px;width:1720px;padding:16px 24px;background:var(--red);color:#fff;font-size:30px;line-height:1.25">Рассказчик назовёт его «деятельным и бодрым адвокатом Сони против Лужина» <span class="adr">ч. V, гл. IV</span>. А в главе IV он сам будет давать показания – ей.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава III
+три голоса над Соней</div>
+<div class="abs blk" style="left:94px;top:190px;font-size:116px">НЕ ЗНАЮ</div>
+<div class="abs blk red" style="left:690px;top:190px;font-size:116px">НЕ ВЕРЮ</div>
+<div class="abs blk" style="left:1280px;top:190px;font-size:116px">ВИДЕЛ</div>
+<div class="abs" style="left:100px;top:340px;width:540px;height:6px;background:var(--ink)"></div><div class="abs" style="left:690px;top:340px;width:540px;height:6px;background:var(--red)"></div><div class="abs" style="left:1280px;top:340px;width:540px;height:6px;background:var(--ink)"></div>
+<div class="abs lbl" style="left:100px;top:370px">СОНЯ</div>
+<div class="abs t34" style="left:100px;top:420px;width:540px">«Я не знаю… Я ничего не знаю…»<br><br>«Нет, это не я! Я не брала! Я не знаю!»</div>
+<div class="abs lbl red" style="left:690px;top:370px">КАТЕРИНА ИВАНОВНА</div>
+<div class="abs t34" style="left:690px;top:420px;width:540px">«Соня! Соня! Я не верю! Видишь, я не верю!»<br><br>Рассказчик: «кричала (несмотря на всю очевидность) Катерина Ивановна»</div>
+<div class="abs lbl" style="left:1280px;top:370px">ЛЕБЕЗЯТНИКОВ</div>
+<div class="abs t34" style="left:1280px;top:420px;width:540px">«он сам, своими собственными руками отдал этот сторублевый билет Софье Семеновне, – я видел, я свидетель»</div>
+<div class="abs" style="left:100px;top:800px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:830px;width:1720px">Лужину нужен факт: «Это не доказательство-с!» Кто здесь сильнее – тот, кто видел, или та, что не верит вопреки очевидности? И что будет, когда Соня узнает правду о нём?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава III
+объяснение Раскольникова</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Расчёт Лужина</div>
+<img class="abs ph" style="left:1610px;top:30px;width:210px;height:258px;" src="b0e60dceb.jpg" alt="Лужин">
+<div class="abs lbl" style="left:1380px;top:298px;width:440px;white-space:normal;text-align:right">П. Боклевский. Лужин, 1880-е</div>
+<div class="abs" style="left:100px;top:400px;width:315px;height:420px;border-top:6px solid var(--ink);padding-top:14px"><div class="blk" style="font-size:88px">01</div><div class="t34 sb" style="margin-top:16px">сватался к Дуне</div><div class="t30" style="margin-top:14px">«сватался недавно к одной девице, и именно к моей сестре»</div></div><div class="abs t40" style="left:390px;top:420px">→</div><div class="abs" style="left:445px;top:400px;width:315px;height:420px;border-top:6px solid var(--ink);padding-top:14px"><div class="blk" style="font-size:88px">02</div><div class="t34 sb" style="margin-top:16px">написал матери гадость о Соне и деньгах</div><div class="t30" style="margin-top:14px"></div></div><div class="abs t40" style="left:735px;top:420px">→</div><div class="abs" style="left:790px;top:400px;width:315px;height:420px;border-top:6px solid var(--ink);padding-top:14px"><div class="blk" style="font-size:88px">03</div><div class="t34 sb" style="margin-top:16px">вчера его разоблачили и выгнали</div><div class="t30" style="margin-top:14px"></div></div><div class="abs t40" style="left:1080px;top:420px">→</div><div class="abs" style="left:1135px;top:400px;width:315px;height:420px;border-top:6px solid var(--red);padding-top:14px"><div class="blk red" style="font-size:88px">04</div><div class="t34 sb" style="margin-top:16px">теперь надо доказать</div><div class="t30" style="margin-top:14px">«Софья Семеновна – воровка»</div></div><div class="abs t40" style="left:1425px;top:420px">→</div><div class="abs" style="left:1480px;top:400px;width:315px;height:420px;border-top:6px solid var(--ink);padding-top:14px"><div class="blk" style="font-size:88px">05</div><div class="t34 sb" style="margin-top:16px">тогда мать и сестра снова за Лужина, а не за брата</div><div class="t30" style="margin-top:14px"></div></div>
+<div class="abs" style="left:100px;top:850px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb t46" style="left:100px;top:875px">«Вот весь его расчет!»</div>
+<div class="abs t30" style="left:900px;top:880px;width:920px">Он считал, как в конторе. Чего он не посчитал?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Конец главы III и начало IV
+путь от комнаты Катерины Ивановны</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:84px">ДО ДВЕРИ</div>
+<div class="abs blk red" style="left:1150px;top:160px;font-size:84px">У ДВЕРИ</div>
+<div class="abs t30" style="left:100px;top:300px;width:680px">Он идёт к Соне победителем: «Ну-тка, Софья Семеновна, посмотрим, что вы станете теперь говорить!» <span class="adr">ч. V, гл. III</span></div>
+<div class="abs t30" style="left:100px;top:560px;width:680px">Рассказчик: «в каком-то внешне возбужденном состоянии бодрости, вызова и недавней победы над Лужиным» <span class="adr">ч. V, гл. IV</span></div>
+<svg class="abs" style="left:840px;top:250px" width="240" height="760" viewBox="0 0 240 760"><rect x="20" y="10" width="200" height="740" fill="none" stroke="#141414" stroke-width="8"/><rect x="50" y="50" width="140" height="280" fill="none" stroke="#141414" stroke-width="3"/><rect x="50" y="380" width="140" height="330" fill="none" stroke="#141414" stroke-width="3"/><circle cx="190" cy="370" r="14" fill="#cc2a1e"/></svg>
+<div class="abs t30" style="left:1150px;top:300px;width:670px">«Когда он дошел до квартиры Капернаумова, то почувствовал в себе внезапное обессиление и страх.»</div>
+<div class="abs t34 sb red" style="left:1150px;top:560px;width:670px">«Надо ли сказывать, кто убил Лизавету?»</div>
+<div class="abs t30" style="left:1150px;top:760px;width:670px">Он снова стоит перед чужой дверью и не может сразу войти. Что меняется за один шаг?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Вопрос тебе
+глава IV, до признания</div>
+<div class="abs blk red" style="left:84px;top:190px;font-size:200px">КОМУ ЖИТЬ?</div>
+<div class="abs" style="left:100px;top:450px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb t46" style="left:100px;top:490px;width:1720px">Он: «Лужину ли жить и делать мерзости, или умирать Катерине Ивановне?»</div>
+<div class="abs t40" style="left:100px;top:640px;width:1720px">Она: «И кто меня тут судьей поставил: кому жить, кому не жить?»</div>
+<div class="abs t40 dk" style="left:100px;top:830px;width:1720px">Зачем он задаёт ей этот вопрос перед признанием? Что он проверяет – её или себя?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава IV
+стенограмма признания</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Угадай</div>
+<div class="abs" style="left:262px;top:300px;width:4px;height:600px;background:var(--ink)"></div><div class="st" style="left:100px;top:290px;width:1060px"><div class="who">он</div><div class="t30">«Угадай»</div></div><div class="st" style="left:100px;top:355px;width:1060px"><div class="who">он</div><div class="t30">«Стало быть, я с ним приятель большой… коли знаю»</div></div><div class="st" style="left:100px;top:420px;width:1060px"><div class="who">он</div><div class="t30">«он Лизавету эту… убить не хотел… Он ее… убил нечаянно…»</div></div><div class="pause" style="left:290px;top:495px;width:870px">«Прошла еще ужасная минута. Оба все глядели друг на друга.»</div><div class="st" style="left:100px;top:625px;width:1060px"><div class="who">он</div><div class="t30">«Погляди-ка хорошенько.»</div></div><div class="pause" style="left:290px;top:690px;width:870px">Рассказчик: он «как бы увидел лицо Лизаветы»</div><div class="st" style="left:100px;top:785px;width:1060px"><div class="who">он</div><div class="t30">«Угадала?»</div></div><div class="st" style="left:100px;top:850px;width:1060px"><div class="who red">она</div><div class="t30 red">«Господи! – вырвался ужасный вопль из груди ее.»</div></div>
+<div class="abs card r" style="left:1220px;top:300px;width:600px;height:600px"><div class="k red">как он говорит правду</div>
+<div class="t34">В минуту признания он говорит о себе «он». Слова «я убил» не звучат: она должна понять сама.</div>
+<div class="t34" style="margin-top:26px">А обещал вчера: «Если же приду завтра, то скажу тебе, кто убил Лизавету.» <span class="adr">ч. IV, гл. IV</span></div></div>
+<div class="abs t30" style="left:100px;top:950px;width:1720px">Почему сказать словами он не может, а показать лицом – может?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава IV
+один жест на троих</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Рука вперёд</div>
+<div class="abs card" style="left:100px;top:290px;width:550px;height:530px"><div class="k">память из части первой</div><svg width="160" height="110" viewBox="0 0 160 110"><line x1="6" y1="60" x2="110" y2="60" stroke="#141414" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="60" x2="150" y2="30" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="154" y2="52" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="152" y2="74" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="140" y2="94" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg><div class="t34 sb" style="margin-top:10px">Лизавета, тогда</div><div class="t30" style="margin-top:16px">«а она отходила от него к стене, выставив вперед руку, с совершенно детским испугом в лице»</div></div><div class="abs card r" style="left:690px;top:290px;width:550px;height:530px"><div class="k red">та же минута, глава IV</div><svg width="160" height="110" viewBox="0 0 160 110"><line x1="6" y1="60" x2="110" y2="60" stroke="#cc2a1e" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="60" x2="150" y2="30" stroke="#cc2a1e" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="154" y2="52" stroke="#cc2a1e" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="152" y2="74" stroke="#cc2a1e" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="140" y2="94" stroke="#cc2a1e" stroke-width="7" stroke-linecap="round"/></svg><div class="t34 sb" style="margin-top:10px">Соня, сейчас</div><div class="t30" style="margin-top:16px">«выставив вперед левую руку, слегка, чуть-чуть, уперлась ему пальцами в грудь»</div></div><div class="abs card" style="left:1280px;top:290px;width:550px;height:530px"><div class="k">и сразу следом</div><svg width="160" height="110" viewBox="0 0 160 110"><line x1="6" y1="60" x2="110" y2="60" stroke="#141414" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="60" x2="150" y2="30" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="154" y2="52" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="152" y2="74" stroke="#141414" stroke-width="7" stroke-linecap="round"/><line x1="110" y1="60" x2="140" y2="94" stroke="#141414" stroke-width="7" stroke-linecap="round"/></svg><div class="t34 sb" style="margin-top:10px">он сам</div><div class="t30" style="margin-top:16px">«точно такой же испуг показался и в его лице»</div></div>
+<div class="abs t30" style="left:100px;top:850px;width:1720px">Почему в эту минуту Соня становится похожей на Лизавету? Вспомни, кто принёс Соне книгу, которую она читала ему вчера.</div>
+<div class="abs lbl dk" style="left:100px;top:940px;width:1720px;white-space:normal">Связь Сони и Лизаветы (жест, детский испуг в лице, кресты) отмечал японский исследователь Кэнноскэ Накамура; пересказ по статье Л. Оборина в «Полке».</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 02
+одно слово на двоих</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">«Вместе»</div>
+<div class="abs" style="left:100px;top:430px;width:1720px;height:6px;background:var(--ink)"></div><div class="abs" style="left:100px;top:414px;width:38px;height:38px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl" style="left:100px;top:340px">ОН / ч. IV, гл. IV</div><div class="abs t30" style="left:100px;top:480px;width:550px">«Мы <span class="hl">вместе</span> прокляты, <span class="hl">вместе</span> и пойдем!»</div><div class="abs lbl" style="left:100px;top:745px">куда: «прокляты»</div><div class="abs" style="left:690px;top:414px;width:38px;height:38px;border-radius:50%;background:var(--red)"></div><div class="abs lbl red" style="left:690px;top:340px">ОНА / ч. V, гл. IV</div><div class="abs t30" style="left:690px;top:480px;width:550px">«<span class="hl">Вместе</span>, <span class="hl">вместе</span>! – повторяла она как бы в забытьи и вновь обнимала его, – в каторгу с тобой <span class="hl">вместе</span> пойду!»</div><div class="abs lbl" style="left:690px;top:745px">куда: в каторгу</div><div class="abs" style="left:1280px;top:414px;width:38px;height:38px;border-radius:50%;background:var(--red)"></div><div class="abs lbl red" style="left:1280px;top:340px">ОНА / ч. V, гл. IV, в конце</div><div class="abs t30" style="left:1280px;top:480px;width:550px">«<span class="hl">Вместе</span> ведь страдать пойдем, <span class="hl">вместе</span> и крест понесем!..»</div><div class="abs lbl" style="left:1280px;top:745px">куда: страдать и нести крест</div>
+<div class="abs" style="left:100px;top:820px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:850px;width:1720px">Он отвечает: <span class="sb">«Я, Соня, еще в каторгу-то, может, и не хочу идти»</span> <span class="adr">ч. V, гл. IV</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава IV
+зачем он убил: его собственные слова</div>
+<div class="abs lbl" style="left:900px;top:80px;">Порядок – как в главе.
+Все восемь – ему, Соне, в одном разговоре</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:96px">Восемь объяснений</div>
+<div class="idx" style="left:100px;top:290px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 1</div><div class="t30">«Ну да, чтобы ограбить.»</div></div><div class="idx" style="left:535px;top:290px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 2</div><div class="t30">«я хотел Наполеоном сделаться, оттого и убил…»</div></div><div class="idx" style="left:970px;top:290px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 3</div><div class="t30">«Все их надежды были на одного меня.»</div><div class="lbl" style="margin-top:10px">мать и сестра</div></div><div class="idx" style="left:1405px;top:290px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 4</div><div class="t30">«Я ведь только вошь убил, Соня, бесполезную, гадкую, зловредную.»</div></div><div class="idx" style="left:100px;top:590px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 5</div><div class="t30">«Да я озлился и не захотел.»</div></div><div class="idx" style="left:535px;top:590px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 6</div><div class="t30">«я только осмелиться захотел, Соня, вот вся причина!»</div></div><div class="idx r" style="left:970px;top:590px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 7</div><div class="t30">«Тварь ли я дрожащая или право имею…»</div></div><div class="idx r" style="left:1405px;top:590px;width:415px;height:280px"><div class="tab">ПОКАЗАНИЕ 8</div><div class="t30">«Я себя убил, а не старушонку!»</div></div>
+<div class="abs t30" style="left:100px;top:905px;width:1720px">Соня в ответ: «Ты был голоден! ты… чтобы матери помочь? Да?» «Это человек-то вошь!» «Убивать? Убивать-то право имеете?»</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:700px;height:1080px;" src="bf18a0e41.jpg" alt="Наполеон">
+<div class="abs mono capbar" style="left:0;top:1030px;width:700px;padding-left:30px">Ж.-Л. Давид. Переход Наполеона через Альпы, 1800</div>
+<div class="abs lbl" style="left:790px;top:80px;">Глава IV
+объяснение второе</div>
+<div class="abs blk" style="left:784px;top:150px;font-size:96px">Монблан</div>
+<div class="abs blk red" style="left:784px;top:250px;font-size:96px">или старушонка</div>
+<div class="abs lbl" style="left:790px;top:400px">У НАПОЛЕОНА БЫЛИ БЫ</div>
+<div class="abs t30" style="left:790px;top:440px;width:640px">«ни Тулона, ни Египта, ни перехода через Монблан» – «красивых и монументальных вещей»</div>
+<div class="abs lbl red" style="left:790px;top:610px">А У НЕГО</div>
+<div class="abs t30" style="left:790px;top:650px;width:640px">«просто-запросто одна какая-нибудь смешная старушонка, легистраторша»</div>
+<img class="abs ph" style="left:1490px;top:400px;width:330px;height:450px;" src="b26870931.jpg" alt="Процентщица"><div class="abs lbl" style="left:1490px;top:862px;">П. Боклевский.
+Процентщица, 1880-е</div>
+<div class="abs" style="left:790px;top:830px;width:640px;height:2px;background:var(--ink)"></div>
+<div class="abs t30" style="left:790px;top:850px;width:640px">И признаётся: «так что ужасно стыдно мне стало». Стыдно – чего?</div>
+<div class="abs t30 red" style="left:790px;top:960px;width:1030px">«Ну и я… вышел из задумчивости… задушил… по примеру авторитета…»</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Вопрос тебе
+домашняя, задание 3</div>
+<div class="abs blk red" style="left:84px;top:190px;font-size:220px">КАКОМУ?</div>
+<div class="abs" style="left:100px;top:470px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb t46" style="left:100px;top:510px;width:1720px">«А впрочем, я вру, Соня, – прибавил он, – давно уже вру…»</div>
+<div class="abs t40" style="left:100px;top:660px;width:1720px">Какое из восьми объяснений ближе к правде, по-твоему? Защити его строкой из текста.</div>
+<div class="abs t40 dk" style="left:100px;top:840px;width:1720px">А Соня – чему поверила она? И нужно ли ей вообще объяснение?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 03
+глава IV, её ответ</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:96px">Четвёртый поклон</div>
+<svg class="abs" style="left:100px;top:270px" width="800" height="770" viewBox="0 0 800 770"><rect x="320" y="0" width="160" height="760" fill="#d9d6cf"/><rect x="20" y="300" width="760" height="160" fill="#d9d6cf"/><circle cx="400" cy="380" r="54" fill="#cc2a1e"/><text x="400" y="390" font-size="26" text-anchor="middle" fill="#fff">он</text><line x1="400" y1="300" x2="400" y2="80" stroke="#141414" stroke-width="7"/><circle cx="400" cy="50" r="30" fill="#141414"/><text x="400" y="60" font-size="28" text-anchor="middle" fill="#fff">1</text><line x1="480" y1="380" x2="700" y2="380" stroke="#141414" stroke-width="7"/><circle cx="730" cy="380" r="30" fill="#141414"/><text x="730" y="390" font-size="28" text-anchor="middle" fill="#fff">2</text><line x1="400" y1="460" x2="400" y2="680" stroke="#141414" stroke-width="7"/><circle cx="400" cy="710" r="30" fill="#141414"/><text x="400" y="720" font-size="28" text-anchor="middle" fill="#fff">3</text><line x1="320" y1="380" x2="100" y2="380" stroke="#141414" stroke-width="7"/><circle cx="70" cy="380" r="30" fill="#141414"/><text x="70" y="390" font-size="28" text-anchor="middle" fill="#fff">4</text></svg>
+<div class="node" style="left:960px;top:290px;width:860px"><div class="n">01</div><div class="w">«Встань!»</div></div>
+<div class="node" style="left:960px;top:360px;width:860px"><div class="n">02</div><div class="w">«стань на перекрестке, поклонись, поцелуй сначала землю, которую ты осквернил»</div></div>
+<div class="node" style="left:960px;top:500px;width:860px"><div class="n">03</div><div class="w">«а потом поклонись всему свету, на все четыре стороны, и скажи всем, вслух: „Я убил!“»</div></div>
+<div class="node" style="left:960px;top:670px;width:860px"><div class="n">04</div><div class="w">«Тогда бог опять тебе жизни пошлет.»</div></div>
+<div class="abs" style="left:960px;top:760px;width:860px;padding:14px 22px;background:var(--red);color:#fff;font-size:30px;line-height:1.25">Он: «Нет! Не пойду я к ним, Соня.» <span class="adr">ч. V, гл. IV</span></div>
+<div class="abs lbl" style="left:960px;top:880px;width:860px;white-space:normal">поклоны: 1 – он Соне (IV, IV); 2 – Николай Порфирию (IV, VI); 3 – мещанин ему (IV, VI); 4 – Соня велит ему поклониться всем (V, IV)</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Глава IV
+последние минуты разговора</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Обмен крестами</div>
+<svg class="abs" style="left:100px;top:300px" width="1100" height="560" viewBox="0 0 1100 560"><defs><marker id="ah" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#141414"/></marker><marker id="ahr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#cc2a1e"/></marker></defs><rect x="10" y="200" width="250" height="120" fill="none" stroke="#141414" stroke-width="5"/><text x="135" y="270" font-size="30" text-anchor="middle" fill="#141414">Лизавета</text><rect x="425" y="200" width="250" height="120" fill="none" stroke="#cc2a1e" stroke-width="5"/><text x="550" y="270" font-size="30" text-anchor="middle" fill="#cc2a1e">Соня</text><rect x="840" y="200" width="250" height="120" fill="none" stroke="#141414" stroke-width="5"/><text x="965" y="270" font-size="30" text-anchor="middle" fill="#141414">он</text><path d="M260,225 C320,150 370,150 420,225" fill="none" stroke="#141414" stroke-width="4" marker-end="url(#ah)"/><text x="340" y="140" font-size="24" text-anchor="middle" fill="#141414">медный крест</text><path d="M425,300 C370,375 320,375 265,300" fill="none" stroke="#141414" stroke-width="4" marker-end="url(#ah)"/><text x="340" y="410" font-size="24" text-anchor="middle" fill="#141414">образок</text><line x1="675" y1="260" x2="832" y2="260" stroke="#cc2a1e" stroke-width="5" stroke-dasharray="14 10" marker-end="url(#ahr)"/><text x="755" y="235" font-size="24" text-anchor="middle" fill="#cc2a1e">кипарисный</text><line x1="735" y1="285" x2="775" y2="325" stroke="#cc2a1e" stroke-width="6"/><line x1="775" y1="285" x2="735" y2="325" stroke="#cc2a1e" stroke-width="6"/><text x="755" y="370" font-size="24" text-anchor="middle" fill="#cc2a1e">«не теперь»</text><text x="135" y="470" font-size="24" text-anchor="middle" fill="#8b877f">раньше, до убийства</text><text x="965" y="470" font-size="24" text-anchor="middle" fill="#8b877f">сейчас</text></svg>
+<div class="abs t30" style="left:1260px;top:300px;width:560px">«Мы с Лизаветой крестами поменялись, она мне свой крест, а я ей свой образок дала.»</div>
+<div class="abs t30" style="left:1260px;top:520px;width:560px">«Но он тотчас же отдернул протянутую за крестом руку.»</div>
+<div class="abs t30 sb red" style="left:1260px;top:660px;width:560px">«Не теперь, Соня. Лучше потом»</div>
+<div class="abs t30" style="left:1260px;top:760px;width:560px">Соня: «как пойдешь на страдание, тогда и наденешь»</div>
+<div class="abs t34" style="left:100px;top:900px;width:1100px">Соня будет носить крест убитой. Что значит, что свой она отдаёт ему?</div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;color:#f1efe9">Глава IV
+признался – и не сдался</div>
+<div class="abs blk red" style="left:84px;top:180px;font-size:220px">ПОБОРЮСЬ</div>
+<div class="abs" style="left:100px;top:470px;width:1720px;height:6px;background:#f1efe9"></div>
+<div class="abs" style="left:100px;top:452px;width:42px;height:42px;border-radius:50%;background:#f1efe9"></div>
+<div class="abs" style="left:1000px;top:452px;width:42px;height:42px;border-radius:50%;background:var(--red)"></div>
+<div class="abs lbl wh" style="left:100px;top:520px">Ч. IV, ГЛ. VI / ВСЛЕД ПОРФИРИЮ</div>
+<div class="abs t34 wh" style="left:100px;top:570px;width:820px">«Теперь мы еще поборемся»<br><br>«Все о двух концах, теперь все о двух концах»</div>
+<div class="abs lbl red" style="left:1000px;top:520px">Ч. V, ГЛ. IV / СОНЕ, ПОСЛЕ ПРИЗНАНИЯ</div>
+<div class="abs t34 wh" style="left:1000px;top:570px;width:820px">«Я еще поборюсь.»<br><br>«Все улики их о двух концах»<br><br>«может, я еще человек, а не вошь и поторопился себя осудить…»</div>
+<div class="abs t34 wh" style="left:100px;top:930px;width:1720px">Он признался одному человеку – и говорит так же, как утром после Порфирия. Признаться и покаяться – одно и то же?</div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:1920px;height:1080px;" src="bdb778897.jpg" alt="канал">
+<div class="abs" style="left:110px;top:250px;width:10px;height:520px;background:var(--red)"></div>
+<div class="abs mono" style="left:150px;top:200px;color:#f1efe9">Глава IV. Конец разговора</div>
+<div class="abs sb" style="left:150px;top:250px;width:1560px;font-size:70px;line-height:1.1;color:#fff">«Оба сидели рядом, грустные и убитые, как бы после бури выброшенные на пустой берег одни.»</div>
+<div class="abs t34" style="left:150px;top:620px;width:1500px;color:#f1efe9">И странное: «он стал беспримерно несчастнее, чем был прежде».</div>
+<div class="abs t34" style="left:150px;top:720px;width:1500px;color:#f1efe9">«В это мгновение кто-то три раза стукнул в дверь.»</div>
+<div class="abs mono capbar" style="left:110px;top:1010px">У. Каррик. Лоток на петербургском рынке (фрагмент). Дата не указана</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Главы II–V
+тяжёлое место: смерть</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:84px">Один день Катерины Ивановны</div>
+<div class="abs" style="left:160px;top:310px;width:5px;height:680px;background:var(--ink)"></div><div class="abs" style="left:146px;top:304px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:308px">01</div><div class="abs t30" style="left:260px;top:300px;width:1000px">Поминки: на них ушла почти половина денег, данных на похороны.</div><div class="abs" style="left:146px;top:390px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:394px">02</div><div class="abs t30" style="left:260px;top:386px;width:1000px">Соню обвиняют. Она: «Я не верю! Видишь, я не верю!»</div><div class="abs" style="left:146px;top:476px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:480px">03</div><div class="abs t30" style="left:260px;top:472px;width:1000px">Стакан летит в хозяйку, и та кричит: «Долой с квартир! Сейчас! Марш!»</div><div class="abs" style="left:146px;top:562px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:566px">04</div><div class="abs t30" style="left:260px;top:558px;width:1000px">«Есть на свете суд и правда, есть, я сыщу!» Бежит к генералу.</div><div class="abs" style="left:146px;top:648px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:652px">05</div><div class="abs t30" style="left:260px;top:644px;width:1000px">У генерала: «я в него чернильницей пустила»</div><div class="abs" style="left:146px;top:734px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:738px">06</div><div class="abs t30" style="left:260px;top:730px;width:1000px">Улица: «Сама бьет в сковороду, детей заставляет петь и плясать.»</div><div class="abs" style="left:146px;top:820px;width:34px;height:34px;border-radius:50%;background:var(--ink)"></div><div class="abs lbl red" style="left:200px;top:824px">07</div><div class="abs t30" style="left:260px;top:816px;width:1000px">Падает. «Внесли ее к Соне почти замертво и положили на постель.»</div><div class="abs" style="left:146px;top:906px;width:34px;height:34px;border-radius:50%;background:var(--red)"></div><div class="abs lbl red" style="left:200px;top:910px">08</div><div class="abs t30" style="left:260px;top:902px;width:1000px">«Уездили клячу!.. Надорвала-а-ась!»</div>
+<img class="abs ph" style="left:1330px;top:290px;width:490px;height:600px;" src="b6125bac2.jpg" alt="улица"><div class="abs lbl" style="left:1330px;top:900px;white-space:normal;width:490px">У. Каррик. Уличные типы
+Петербурга, около 1868</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Сквозной мотив части
+три сцены перед людьми</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">При всех</div>
+<div class="abs card" style="left:100px;top:300px;width:550px;height:430px"><div class="k">Лужин, гл. III</div><div class="t30">«я даже и рад при публике»<br><br>«Прошу вас, почтеннейшая Амалия Ивановна, запомнить слова ваши, произнесенные, впрочем, при свидетелях.»</div></div><div class="abs" style="left:120px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:172px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:224px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:276px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:328px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:380px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:432px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:484px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:536px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:588px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs t30 sb" style="left:100px;top:815px">публика как суд</div><div class="abs card" style="left:690px;top:300px;width:550px;height:430px"><div class="k">Катерина Ивановна, гл. V</div><div class="t30">«Пусть видят все, весь Петербург, как милостыни просят дети благородного отца»<br><br>«Я все равно как с шарманкой хожу, тебе какое дело?»</div></div><div class="abs" style="left:710px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:762px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:814px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:866px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:918px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:970px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:1022px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:1074px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:1126px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs" style="left:1178px;top:760px;width:30px;height:30px;border-radius:50%;background:#b9b5ad"></div><div class="abs t30 sb" style="left:690px;top:815px">публика как укор</div><div class="abs card r" style="left:1280px;top:300px;width:550px;height:430px"><div class="k red">Соня – ему, гл. IV</div><div class="t30">«а потом поклонись всему свету, на все четыре стороны, и скажи всем, вслух: „Я убил!“»<br><br>«Тогда бог опять тебе жизни пошлет.»</div></div><div class="abs" style="left:1300px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1352px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1404px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1456px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1508px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1560px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1612px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1664px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1716px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs" style="left:1768px;top:760px;width:30px;height:30px;border-radius:50%;background:#cc2a1e"></div><div class="abs t30 sb red" style="left:1280px;top:815px">публика как … ?</div>
+<div class="abs" style="left:100px;top:890px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t34" style="left:100px;top:915px;width:1720px">Чем «все» у Сони отличаются от «публики» Лужина?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Вопрос тебе
+глава V, последние слова</div>
+<div class="abs blk red" style="left:80px;top:180px;font-size:300px">КЛЯЧА</div>
+<div class="abs" style="left:100px;top:520px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:580px;width:1720px;font-size:66px;line-height:1.1">«Уездили клячу!.. Надорвала-а-ась!»</div>
+<div class="abs t46" style="left:100px;top:740px;width:1720px">Где в романе уже была кляча? Что общего у двух этих сцен – и кто в них смотрит?</div>
+<div class="abs t30 dk" style="left:100px;top:940px">подсказка: самый первый сон в романе</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 04
+глава V, у тела Катерины Ивановны</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:96px">Стенограмма соседа</div>
+<div class="abs lbl" style="left:190px;top:290px">ОН – СОНЕ, ГЛ. IV</div>
+<div class="abs lbl red" style="left:1045px;top:290px">СВИДРИГАЙЛОВ – ЕМУ, ГЛ. V</div>
+<div class="row2" style="left:100px;top:340px;width:1720px"><div class="n">01</div><div class="t30">«Я ведь только вошь убил, Соня, бесполезную, гадкую, зловредную.»</div><div class="t30 red">«Ведь не „вошь“ же была она»</div></div><div class="row2" style="left:100px;top:515px;width:1720px"><div class="n">02</div><div class="t30">«Лужину ли жить и делать мерзости, или умирать Катерине Ивановне?»</div><div class="t30 red">«„Лужину ли, в самом деле, жить и делать мерзости, или ей умирать?“»</div></div><div class="row2" style="left:100px;top:690px;width:1720px"><div class="n">03</div><div class="t30">«Полечка также… потому ей та же дорога.»</div><div class="t30 red">«„Полечка, например, туда же, по той же дороге пойдет…“»</div></div>
+
+<div class="abs" style="left:100px;top:880px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs t30" style="left:100px;top:900px;width:1720px">«Раскольников побледнел и похолодел, слыша свои собственные выражения, сказанные Соне.» Где сосед сдвигает слова – и зачем?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Улика 04
+части IV и V</div>
+<div class="abs lbl" style="left:640px;top:80px;">Схема наша, по главе IV части четвёртой
+и по словам Свидригайлова</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Через стенку</div>
+<svg class="abs" style="left:100px;top:290px" width="1720" height="460" viewBox="0 0 1720 460"><rect x="4" y="40" width="400" height="380" fill="none" stroke="#141414" stroke-width="6"/><rect x="404" y="40" width="520" height="380" fill="none" stroke="#141414" stroke-width="6"/><rect x="924" y="40" width="400" height="380" fill="none" stroke="#141414" stroke-width="6"/><rect x="1324" y="40" width="392" height="380" fill="none" stroke="#141414" stroke-width="6"/><rect x="397" y="160" width="14" height="110" fill="#141414"/><rect x="917" y="160" width="14" height="110" fill="#cc2a1e"/><text x="204" y="230" font-size="26" text-anchor="middle" fill="#141414">Капернаумовы</text><text x="664" y="230" font-size="26" text-anchor="middle" fill="#141414">комната Сони</text><text x="664" y="270" font-size="22" text-anchor="middle" fill="#4a4742">здесь говорят он и она</text><text x="1124" y="110" font-size="24" text-anchor="middle" fill="#141414">пустая комната</text><rect x="960" y="190" width="56" height="56" fill="none" stroke="#cc2a1e" stroke-width="5"/><line x1="960" y1="190" x2="960" y2="130" stroke="#cc2a1e" stroke-width="5"/><text x="1040" y="230" font-size="24" fill="#cc2a1e">стул</text><path d="M900,175 q-26,40 0,80" fill="none" stroke="#cc2a1e" stroke-width="4"/><path d="M870,160 q-36,55 0,110" fill="none" stroke="#cc2a1e" stroke-width="4"/><text x="1520" y="230" font-size="24" text-anchor="middle" fill="#141414">у мадам Ресслих:</text><text x="1520" y="265" font-size="24" text-anchor="middle" fill="#141414">Свидригайлов</text><line x1="924" y1="12" x2="1716" y2="12" stroke="#cc2a1e" stroke-width="3"/><text x="1320" y="34" font-size="20" text-anchor="middle" fill="#cc2a1e">одна квартира, «другая, соседняя»</text><text x="210" y="455" font-size="20" text-anchor="middle" fill="#4a4742">дверь «в стене слева»</text><text x="924" y="455" font-size="20" text-anchor="middle" fill="#cc2a1e">дверь «в стене справа», заперта наглухо</text></svg>
+<div class="abs t30" style="left:100px;top:790px;width:820px">Ч. IV, ночью: Свидригайлов «достал стул и неслышно принес его к самым дверям, ведущим в комнату Сони» <span class="adr">ч. IV, гл. IV</span></div>
+<div class="abs t30" style="left:980px;top:790px;width:840px">Ч. V, вечером: «Да ведь я здесь, через стенку, у мадам Ресслих стою.» «Ведь я сказал, что мы сойдемся, предсказал вам это, – ну вот и сошлись.»</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Итог части пятой
+круг посвящённых</div>
+<div class="abs blk" style="left:94px;top:160px;font-size:100px">Кто знает</div>
+<svg class="abs" style="left:100px;top:260px" width="900" height="810" viewBox="0 0 900 810"><circle cx="450" cy="390" r="370" fill="none" stroke="#bdbab3" stroke-width="3" stroke-dasharray="10 8"/><circle cx="450" cy="390" r="320" fill="none" stroke="#8b877f" stroke-width="4"/><circle cx="450" cy="390" r="240" fill="none" stroke="#141414" stroke-width="5"/><circle cx="450" cy="390" r="150" fill="none" stroke="#cc2a1e" stroke-width="6"/><circle cx="450" cy="390" r="40" fill="#141414"/><text x="450" y="399" font-size="26" text-anchor="middle" fill="#fff">он</text><text x="450" y="305" font-size="24" text-anchor="middle" fill="#cc2a1e">Соня</text><text x="450" y="500" font-size="24" text-anchor="middle" fill="#cc2a1e">Свидригайлов</text><text x="450" y="200" font-size="24" text-anchor="middle" fill="#141414">Порфирий</text><text x="450" y="112" font-size="24" text-anchor="middle" fill="#4a4742">Разумихин</text><text x="450" y="800" font-size="24" text-anchor="middle" fill="#8b877f">снаружи: Дуня и мать</text></svg>
+<div class="abs lbl red" style="left:1060px;top:300px">ЗНАЮТ ТОЧНО</div><div class="abs t30" style="left:1060px;top:336px;width:760px">Соня – он сказал сам: «Угадала?»</div><div class="abs t30" style="left:1060px;top:406px;width:760px">Свидригайлов – подслушал: «Сосед-с.» <span class="adr">ч. V, гл. V</span></div><div class="abs lbl" style="left:1060px;top:518px">ПОЧТИ УВЕРЕН</div><div class="abs t30" style="left:1060px;top:554px;width:760px">Порфирий: «он у меня психологически не убежит» <span class="adr">ч. IV, гл. V</span></div><div class="abs lbl" style="left:1060px;top:666px">ДОГАДЫВАЕТСЯ</div><div class="abs t30" style="left:1060px;top:702px;width:760px">Разумихин: «Понимаешь теперь?..» <span class="adr">ч. IV, гл. III</span></div><div class="abs lbl" style="left:1060px;top:814px">НЕ ЗНАЮТ</div><div class="abs t30" style="left:1060px;top:850px;width:760px">Дуня: «Тебя преследуют и мучают по глупому и гнусному подозрению…» <span class="adr">ч. V, гл. V</span></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Строка года
+заполняешь ты, вслух</div>
+<div class="abs lbl" style="left:640px;top:80px;">Те же пять вопросов,
+что 15 и </div>
+<div class="abs blk" style="left:94px;top:150px;font-size:100px">Строка части V</div>
+<div class="barx" style="top:300px;width:1340px;border:3px solid var(--ink)"><div class="n">01</div><div class="h">кто смотрит</div><div class="x"></div></div><div class="barx" style="top:440px;width:1435px;border:3px solid var(--ink)"><div class="n">02</div><div class="h">что он знает</div><div class="x"></div></div><div class="barx" style="top:580px;width:1530px;border:3px solid var(--ink)"><div class="n">03</div><div class="h">сколько людей в кадре</div><div class="x"></div></div><div class="barx" style="top:720px;width:1625px;border:3px solid var(--ink)"><div class="n">04</div><div class="h">куда бьёт текст</div><div class="x"></div></div><div class="barx" style="top:860px;width:1720px;background:var(--red);color:#fff"><div class="n">05</div><div class="h">чем кончается</div><div class="x"></div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">К следующему занятию
+часть шестая, восемь глав</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:100px">Что читать</div>
+<div class="day" style="left:100px;top:320px;width:265px;height:420px"><div class="lbl">пн</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. I–II</div><div class="t30" style="margin-top:12px">Порфирий приходит сам</div></div><div class="day" style="left:390px;top:320px;width:265px;height:420px"><div class="lbl">вт</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. III–IV</div><div class="t30" style="margin-top:12px">трактир: Свидригайлов о себе</div></div><div class="day" style="left:680px;top:320px;width:265px;height:420px"><div class="lbl">ср</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. V</div><div class="t30" style="margin-top:12px">Дуня и Свидригайлов</div></div><div class="day r" style="left:970px;top:320px;width:265px;height:420px"><div class="lbl red">чт</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. VI</div><div class="t30" style="margin-top:12px">ночь Свидригайлова</div></div><div class="day" style="left:1260px;top:320px;width:265px;height:420px"><div class="lbl">пт</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. VII</div><div class="t30" style="margin-top:12px">мать и сестра</div></div><div class="day" style="left:1550px;top:320px;width:265px;height:420px"><div class="lbl">сб</div><div class="sb" style="font-size:52px;line-height:1.1;margin-top:6px"></div><div class="t34 sb" style="margin-top:22px">гл. VIII</div><div class="t30" style="margin-top:12px">Соня и Сенная</div></div>
+<div class="abs" style="left:100px;top:790px;width:1720px;border-left:6px solid var(--red);padding:6px 0 6px 26px">
+<div class="lbl red">тяжёлые места</div>
+<div class="t30" style="margin-top:6px">В главах III–IV Свидригайлов рассказывает о себе мерзкие вещи, в том числе о совсем юных девочках. В главе V Дуня стреляет в него. В главе VI ему снятся тяжёлые сны, а утром он кончает с собой; сказано коротко. Что зацепит – отметь на полях, обсудим.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">К следующему занятию
+на что смотреть при чтении</div>
+<div class="abs blk" style="left:94px;top:150px;font-size:100px">Четыре вопроса к части VI</div>
+<div class="chk" style="left:100px;top:300px;width:1720px"><div class="sq"></div><div><div class="t34 sb">Порфирий в третий раз</div><div class="lbl red">гл. II</div></div><div class="t30">Что он говорит прямо? Что предлагает и что слышит в ответ?</div></div><div class="chk" style="left:100px;top:465px;width:1720px"><div class="sq"></div><div><div class="t34 sb">Стул ещё раз</div><div class="lbl red">гл. V</div></div><div class="t30">Что Свидригайлов делает с тем, что подслушал?</div></div><div class="chk" style="left:100px;top:630px;width:1720px"><div class="sq"></div><div><div class="t34 sb">Кресты</div><div class="lbl red">гл. VIII</div></div><div class="t30">Какой из двух крестов ему достанется и что он скажет о другом?</div></div><div class="chk" style="left:100px;top:795px;width:1720px"><div class="sq"></div><div><div class="t34 sb">Перекрёсток</div><div class="lbl red">гл. VIII</div></div><div class="t30">Всё ли он сделает, что велела Соня? Чего не сделает и почему?</div></div>
+<div class="abs lbl" style="left:100px;top:980px">письменные задания – в листе домашней</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Напоследок
+одна фраза</div>
+<div class="abs blk red" style="left:80px;top:180px;font-size:300px">ПОТОМ</div>
+<div class="abs" style="left:100px;top:520px;width:1720px;height:2px;background:var(--ink)"></div>
+<div class="abs sb" style="left:100px;top:560px;width:1720px;font-size:60px;line-height:1.1">«Не теперь, Соня. Лучше потом»</div>
+<div class="abs t40" style="left:100px;top:680px;width:1720px">Что ещё он откладывает на «потом» в части пятой? Чем, по-твоему, кончится это «потом»?</div>
+<div class="abs lbl" style="left:100px;top:850px">ответ одной фразой</div>
+<div class="abs wline" style="left:100px;top:880px;width:1720px"></div>
+<div class="abs wline" style="left:100px;top:950px;width:1720px"></div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>

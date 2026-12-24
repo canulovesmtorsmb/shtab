@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эпилог</title><meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Ruslan Display';font-style:normal;font-weight:400;font-display:block;src:url(bd80e1758.woff2) format('woff2')}
+@font-face{font-family:'Oswald';font-style:normal;font-weight:600;font-display:block;src:url(b6a8b3159.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:normal;font-weight:400;font-display:block;src:url(bcb9a03b5.woff2) format('woff2')}
+@font-face{font-family:'Alegreya';font-style:italic;font-weight:400;font-display:block;src:url(be733fbe3.woff2) format('woff2')}
+@font-face{font-family:'Alegreya SC';font-style:normal;font-weight:500;font-display:block;src:url(bb5d69c51.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:900;font-display:block;src:url(b1bb2640e.woff2) format('woff2')}
+@font-face{font-family:'Playfair Display';font-style:italic;font-weight:900;font-display:block;src:url(b5f496bf1.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:block;src:url(bb4132213.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-display:block;src:url(bd0545e6c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:block;src:url(b8565c89f.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:700;font-display:block;src:url(b1f4d4440.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:block;src:url(bc24ab324.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:block;src:url(bdcd7a891.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:900;font-display:block;src:url(b931aaf3b.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:block;src:url(b61a1a909.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:400;font-display:block;src:url(b277a6774.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:normal;font-weight:700;font-display:block;src:url(b468ef309.woff2) format('woff2')}
+@font-face{font-family:'Old Standard TT';font-style:italic;font-weight:400;font-display:block;src:url(bf18b3c8b.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:400;font-display:block;src:url(b1e2959be.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:italic;font-weight:400;font-display:block;src:url(bc21aa17c.woff2) format('woff2')}
+@font-face{font-family:'PT Serif';font-style:normal;font-weight:700;font-display:block;src:url(bc8501b8b.woff2) format('woff2')}
+
+.slide{position:relative;width:1920px;height:1080px;overflow:hidden;box-sizing:border-box;text-align:left;line-height:normal}
+.slide *{box-sizing:border-box;margin:0}
+.slide .abs{position:absolute}
+.slide img{display:block}
+
+/* общие */
+.slide .capbar{background:rgba(0,0,0,.6);color:#fff;padding:7px 14px;font-size:20px}
+/* ===== X. Документ (Максим) ===== */
+.sX{--paper:#ebe9e4;--ink:#141414;--red:#cc2a1e;--gray:#6f6b64;font-family:'Inter Tight',Arial,sans-serif;color:var(--ink)}
+.sX.bg-paper{background:var(--paper)}
+.sX.bg-ink{background:#0e0e0e;color:#f1efe9}
+.sX .blk{font-weight:900;letter-spacing:-.04em;line-height:.84}
+.sX .sb{font-weight:600;letter-spacing:-.01em}
+.sX .rg{font-weight:400}
+.sX .mono{font-family:'IBM Plex Mono',monospace;font-size:20px;line-height:1.45;white-space:pre}
+.sX .bar{position:absolute;left:0;display:flex;align-items:center;gap:30px;padding:0 34px;height:150px}
+.sX .bar .n{font-family:'IBM Plex Mono',monospace;font-size:22px;width:80px}
+.sX .bar .h{font-weight:600;font-size:46px;width:210px}
+.sX .bar .x{font-size:30px;white-space:nowrap}
+
+
+.sX .lbl{font-family:'IBM Plex Mono',monospace;font-size:22px;line-height:1.4;white-space:pre}
+.sX .adr{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:400;letter-spacing:0;white-space:nowrap}
+.sX .red{color:var(--red)}
+.sX .dk{color:#4a4742}
+.sX .wh{color:#f1efe9}
+.sX .t30{font-size:30px;line-height:1.3}
+.sX .t34{font-size:34px;line-height:1.26}
+.sX .t40{font-size:40px;line-height:1.2}
+.sX .t46{font-size:46px;line-height:1.14}
+.sX .t56{font-size:56px;line-height:1.08}
+.sX .ph{object-fit:cover}
+.sX .stamp{border:3px solid var(--red);color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:24px;padding:10px 18px;letter-spacing:.06em;text-transform:uppercase}
+.sX .card{border:3px solid var(--ink);padding:24px 28px}
+.sX .card.r{border-color:var(--red)}
+.sX .card.g{border-color:#bdbab3}
+.sX .card.dash{border-style:dashed}
+.sX .card.fill{background:var(--red);border-color:var(--red);color:#fff}
+.sX .card .k{font-family:'IBM Plex Mono',monospace;font-size:22px;margin-bottom:12px}
+.sX .tbl{border-collapse:collapse;width:100%}
+.sX .tbl td,.sX .tbl th{border-bottom:2px solid #bdbab3;padding:14px 18px 14px 0;vertical-align:top;text-align:left}
+.sX .tbl th{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:22px;border-bottom:4px solid var(--ink)}
+.sX .tbl td{font-size:30px;line-height:1.25}
+.sX .tbl td.n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red);width:70px}
+.sX .tbl td.nm{font-weight:600}
+.sX .who{font-family:'IBM Plex Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.06em}
+.sX .frm{position:absolute;border-top:6px solid var(--ink);padding-top:14px}
+.sX .frm.r{border-top-color:var(--red)}
+.sX .frm .n{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--red)}
+.sX .hl{background:var(--red);color:#fff;padding:0 8px}
+.sX .ul{border-bottom:5px solid var(--red)}
+.sX .say{position:absolute;border-left:6px solid var(--ink);padding:4px 0 4px 22px}
+.sX .say.r{border-left-color:var(--red)}
+.sX .wline{border-bottom:2px solid #bdbab3;height:54px}
+.sX .ph-hold{display:flex;align-items:center;justify-content:center;background:#d6d3cc;color:#4a4742;font-family:'IBM Plex Mono',monospace;font-size:22px;text-align:center;padding:20px}
+.sX svg text{font-family:'IBM Plex Mono',monospace}
+.sX .chap{position:absolute;border:3px solid var(--ink);padding:18px 18px}
+.sX .chap .n{font-family:'IBM Plex Mono',monospace;font-size:24px;color:var(--red)}
+.sX .chap .h{font-weight:600;font-size:30px;line-height:1.15;margin-top:10px}
+.sX .row2{position:absolute;display:grid;grid-template-columns:260px 1fr;column-gap:30px;border-bottom:2px solid #bdbab3;padding:14px 0}
+.sX .row2 .k{font-family:'IBM Plex Mono',monospace;font-size:22px;padding-top:6px;text-transform:uppercase;letter-spacing:.05em}
+.sX .row2 .v{font-size:31px;line-height:1.24}
+.sX .ln-v{position:absolute;display:grid;grid-template-columns:150px 1fr;column-gap:26px;align-items:baseline}
+.sX .ln-v .w{font-family:'IBM Plex Mono',monospace;font-size:22px;text-transform:uppercase;letter-spacing:.05em}
+.sX .ln-v .t{font-size:32px;line-height:1.24}
+.sX .bar .x{white-space:normal;line-height:1.2}
+.sX .dots{font-family:'IBM Plex Mono',monospace;font-size:34px;letter-spacing:.32em;color:var(--ink);white-space:nowrap;overflow:hidden}
+
+
+html,body{margin:0;height:100%;background:#1a1a1a;overflow:hidden}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#deck .slide{position:absolute;left:0;top:0}
+.slide:not(.on){display:none !important}
+.slide .fit{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+#ui{position:fixed;right:14px;bottom:12px;display:flex;gap:8px;align-items:center;z-index:5;font:14px/1 system-ui,Segoe UI,Arial,sans-serif;color:#eee}
+#ui button{font:14px system-ui,Segoe UI,Arial,sans-serif;background:rgba(30,30,30,.82);color:#eee;border:1px solid #666;padding:7px 11px;cursor:pointer}
+#ui span{background:rgba(30,30,30,.82);padding:7px 10px;border:1px solid #666}
+#ui button:hover{background:#3a3a3a}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{#ui{display:none}}
+
+</style>
+</head>
+<body>
+<div id="deck">
+<div class="slide on sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:1220px;top:0px;width:700px;height:1080px;" src="b06390ef1.jpg" alt="Левитан. Владимирка"><div class="abs mono capbar" style="left:1220px;top:962px;width:700px;padding-left:24px">И. Левитан. Владимирка, 1892 (фрагмент)</div><div class="abs lbl" style="left:100px;top:80px;">Литература, 8 класс
+Седьмое занятие по роману</div><div class="abs lbl" style="left:620px;top:80px;">Эпилог, главы I–II
+полтора года спустя</div><div class="abs blk" style="left:94px;top:250px;font-size:170px">ЭПИЛОГ</div><div class="abs blk red" style="left:94px;top:440px;font-size:170px">СИБИРЬ.</div><div class="abs t34 dk" style="left:100px;top:650px;width:1040px">Суд и приговор, мать, письма Сони, острог, сон в больнице, утро у реки</div><div class="abs" style="left:100px;top:820px;width:1040px;height:2px;background:var(--ink)"></div><div class="abs sb" style="left:100px;top:850px;width:1040px;font-size:44px;line-height:1.12">Достоевский. «Преступление и наказание»</div><div class="abs rg t30" style="left:100px;top:965px;width:1040px">Новая история. </div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Вопрос тебе
+с чего начнём</div><div class="abs lbl" style="left:620px;top:80px;">Эпилог
+первое впечатление</div><div class="abs blk red" style="left:94px;top:180px;font-size:150px">ДВЕ ГЛАВЫ</div><div class="abs t34" style="left:100px;top:360px;width:1720px">Какую главу ты проглотил, а на какой застрял?</div><div class="chap" style="left:100px;top:440px;width:850px;height:200px"><div class="n">I</div><div class="h">суд и приговор, мать, свадьба Дуни, письма Сони</div></div><div class="chap" style="left:970px;top:440px;width:850px;height:200px"><div class="n">II</div><div class="h">острог, больница, сон, утро у реки, книга под подушкой</div></div><div class="abs card" style="left:100px;top:690px;width:540px;height:300px"><div class="k">проглотил</div><div class="t34">глава ____</div><div class="t30 dk" style="margin-top:18px">что там тянуло дальше</div></div><div class="abs card" style="left:690px;top:690px;width:540px;height:300px"><div class="k">застрял</div><div class="t34">глава ____</div><div class="t30 dk" style="margin-top:18px">где именно стало тяжело</div></div><div class="abs card r" style="left:1280px;top:690px;width:540px;height:300px"><div class="k red">одна фраза</div><div class="t34">которая осталась в голове</div><div class="t30 dk" style="margin-top:18px">чья она и где</div></div>
+</div></div>
+<div class="slide sX bg-ink"><div class="fit">
+<img class="abs ph" style="left:0px;top:0px;width:1920px;height:1080px;" src="b411957b5.jpg" alt="Левитан. Владимирка"><div class="abs" style="left:90px;top:80px;width:1180px;height:640px;background:var(--paper)"></div><div class="abs lbl" style="left:130px;top:116px;color:#141414">прошлый вопрос на выход</div><div class="abs blk" style="left:124px;top:200px;font-size:110px;color:#141414">ДВЕ ДОРОГИ</div><div class="abs sb t40" style="left:130px;top:330px;width:1100px;color:#141414">«У Родиона Романовича две дороги: или пуля в лоб, или по Владимирке.» <span class="adr">ч. VI, гл. VI</span></div><div class="abs t30" style="left:130px;top:470px;width:1100px;color:#141414">В прошлый раз ты отвечал, какая дорога страшнее. Эпилог – это и есть вторая дорога: Владимирка довела его до Сибири.</div><div class="abs" style="left:90px;top:760px;width:980px;padding:20px 26px;background:var(--red);color:#fff;font-size:32px;line-height:1.22">Что ты ответил в прошлый раз? После эпилога ответ тот же?</div><div class="abs mono capbar" style="left:90px;top:1010px">И. Левитан. Владимирка, 1892</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Домашняя
+задание 1</div><div class="abs lbl" style="left:620px;top:80px;">Сначала отвечаешь ты,
+потом сверяем</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Две дороги</div><div class="abs stamp" style="left:1520px;top:176px">сверено</div><div class="abs" style="left:100px;top:300px;width:1720px"><table class="tbl"><tr><th>вопрос</th><th class="red">Свидригайлов</th><th>Раскольников</th></tr><tr><td class="nm" style="font-size:36px;width:420px">что он знает о себе</td><td style="font-size:36px">что он «человек развратный и праздный» (ч. IV); боится смерти</td><td style="font-size:36px">что убил, но спорит: «Преступление? Какое преступление?»</td></tr><tr><td class="nm" style="font-size:36px;width:420px">к кому идёт в последний вечер</td><td style="font-size:36px">к Соне, потом к невесте</td><td style="font-size:36px">к матери, к Дуне, к Соне</td></tr><tr><td class="nm" style="font-size:36px;width:420px">что отдаёт</td><td style="font-size:36px">деньги: Соне три тысячи, невесте пятнадцать</td><td style="font-size:36px">себя: «Я сейчас иду предавать себя.»</td></tr><tr><td class="nm" style="font-size:36px;width:420px">чем кончается дорога</td><td style="font-size:36px">«в Америку»</td><td style="font-size:36px">контора, потом Сибирь</td></tr></table></div><div class="abs" style="left:100px;top:880px;width:1720px;padding:20px 26px;background:var(--red);color:#fff"><div class="t46">Чем они всё-таки разные? У Раскольникова есть Соня: она поедет за ним в Сибирь. Свидригайлов уходит один.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Домашняя
+задание 2</div><div class="abs lbl" style="left:620px;top:80px;">Прогноз героя
+и что вышло</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Как по книге?</div><div class="abs stamp" style="left:1460px;top:176px">не по книге</div><div class="abs" style="left:100px;top:320px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">прогноз, ч. VI, гл. VII</div><div class="t46" style="margin-top:18px">«Разве двадцать лет беспрерывного гнета не добьют окончательно?»</div><div class="t46" style="margin-top:18px">«все это будет именно так, как по книге, а не иначе!»</div><div class="t40 dk" style="margin-top:18px">Ждёт, что каторга его сломает и он смирится от гнёта.</div></div><div class="abs" style="left:990px;top:320px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">эпилог</div><div class="t46" style="margin-top:18px">Срок: «на срок всего только восьми лет» <span class="adr">эпилог, I</span></div><div class="t46" style="margin-top:18px">«Но он не раскаивался в своем преступлении.» <span class="adr">эпилог, II</span></div></div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Что не сбылось? И что всё-таки сбылось, хотя бы наполовину?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Домашняя
+задание 3</div><div class="abs lbl" style="left:620px;top:80px;">Писарь пишет
+только то, что есть</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Протокол</div><div class="abs" style="left:100px;top:300px;width:1720px"><table class="tbl"><tr><th>графа</th><th>по главе VIII</th></tr><tr><td class="nm" style="font-size:36px;width:460px">где</td><td style="font-size:36px">в конторе, в третьем этаже</td></tr><tr><td class="nm" style="font-size:36px;width:460px">дата и час</td><td style="font-size:36px">не указано; есть только время суток: «Когда он вошел к Соне, уже начинались сумерки.»</td></tr><tr><td class="nm" style="font-size:36px;width:460px">кто принял заявление</td><td style="font-size:36px">Илья Петрович</td></tr><tr><td class="nm" style="font-size:36px;width:460px">что заявлено (дословно)</td><td style="font-size:36px">«Это я убил тогда старуху-чиновницу и сестру ее Лизавету топором и ограбил.»</td></tr><tr><td class="nm" style="font-size:36px;width:460px">что было дальше</td><td style="font-size:36px">«Раскольников повторил свое показание.»</td></tr></table></div><div class="abs t46 sb" style="left:100px;top:900px;width:1720px">А эпилог открывается настоящим делом – судом. Посмотрим, что записал суд.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">При чтении эпилога
+четыре наблюдения</div><div class="abs lbl" style="left:620px;top:80px;">Твоя пометка
+и сверка</div><div class="abs blk" style="left:94px;top:160px;font-size:110px">Сверка</div><div class="abs stamp" style="left:1520px;top:186px">сверено</div><div class="abs card" style="left:100px;top:300px;width:840px;height:320px"><div class="k"><span class="red">01</span>&nbsp;&nbsp;эпилог, II</div><div class="sb" style="font-size:36px;line-height:1.1">Река</div><div class="t40" style="margin-top:14px">В конце он сидит на брёвнах у сарая и «стал глядеть на широкую и пустынную реку»</div></div><div class="abs card" style="left:980px;top:300px;width:840px;height:320px"><div class="k"><span class="red">02</span>&nbsp;&nbsp;эпилог, II</div><div class="sb" style="font-size:36px;line-height:1.1">Свидригайлов</div><div class="t40" style="margin-top:14px">Одна строка в его мыслях: «Одолел же Свидригайлов, боявшийся смерти?»</div></div><div class="abs card" style="left:100px;top:650px;width:840px;height:320px"><div class="k"><span class="red">03</span>&nbsp;&nbsp;эпилог, II</div><div class="sb" style="font-size:36px;line-height:1.1">Сон</div><div class="t40" style="margin-top:14px">Мир заражён: «всякий думал, что в нем в одном и заключается истина»</div></div><div class="abs card r" style="left:980px;top:650px;width:840px;height:320px"><div class="k"><span class="red">04</span>&nbsp;&nbsp;эпилог, II</div><div class="sb" style="font-size:36px;line-height:1.1">Книга</div><div class="t40" style="margin-top:14px">Евангелие Сони под подушкой. «Он не раскрыл ее и теперь»</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+первая фраза</div><div class="abs lbl" style="left:620px;top:80px;">Камера
+от общего к одному</div><div class="abs blk red" style="left:94px;top:150px;font-size:150px">СИБИРЬ.</div><div class="abs t46" style="left:100px;top:340px;width:900px">«Сибирь. На берегу широкой, пустынной реки стоит город, один из административных центров России; в городе крепость, в крепости острог. В остроге уже девять месяцев заключен ссыльно-каторжный второго разряда, Родион Раскольников.»</div><div class="abs" style="left:1060px;top:290px;width:760px;height:660px;border:3px solid var(--ink)"></div><div class="abs adr" style="left:1070px;top:298px;color:var(--ink);font-size:22px">Сибирь</div><div class="abs" style="left:1110px;top:340px;width:660px;height:560px;border:3px solid var(--ink)"></div><div class="abs adr" style="left:1120px;top:348px;color:var(--ink);font-size:22px">река</div><div class="abs" style="left:1160px;top:390px;width:560px;height:460px;border:3px solid var(--ink)"></div><div class="abs adr" style="left:1170px;top:398px;color:var(--ink);font-size:22px">город</div><div class="abs" style="left:1210px;top:440px;width:460px;height:360px;border:3px solid var(--ink)"></div><div class="abs adr" style="left:1220px;top:448px;color:var(--ink);font-size:22px">крепость</div><div class="abs" style="left:1260px;top:490px;width:360px;height:260px;border:3px solid var(--ink)"></div><div class="abs adr" style="left:1270px;top:498px;color:var(--ink);font-size:22px">острог</div><div class="abs" style="left:1310px;top:540px;width:260px;height:160px;border:6px solid var(--red)"></div><div class="abs adr" style="left:1320px;top:590px;color:var(--red);font-size:26px">Раскольников</div><div class="abs" style="left:100px;top:860px;width:900px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Куда движется камера? Где останавливается?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+цифры главы</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 01
+что это?</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Перемотка</div><div class="abs" style="left:100px;top:290px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">01</div><div class="sb" style="font-size:34px">девять месяцев</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:376px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">02</div><div class="sb" style="font-size:34px">почти полтора года</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:462px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">03</div><div class="sb" style="font-size:34px">триста семнадцать рублей и три двугривенных</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:548px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">04</div><div class="sb" style="font-size:34px">пять месяцев</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:634px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">05</div><div class="sb" style="font-size:34px">восемь лет</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:720px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">06</div><div class="sb" style="font-size:34px">два месяца</div><div class="t40 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:806px;width:1720px;display:grid;grid-template-columns:70px 1200px 1fr;border-bottom:3px solid var(--ink);padding:12px 0"><div class="adr red" style="font-size:24px">07</div><div class="sb" style="font-size:34px">две недели</div><div class="t40 dk">&nbsp;</div></div><div class="abs t40 sb" style="left:100px;top:930px;width:1720px">Глава I – полтора года на нескольких страницах. Глава II – несколько недель, а последний день почти по часам.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+суд</div><div class="abs lbl" style="left:620px;top:80px;">Что суд понял
+и чего не понял</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Дело вышло ясное</div><div class="abs" style="left:100px;top:320px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">суду ясно</div><div class="t46" style="margin-top:18px">Он «твердо, точно и ясно поддерживал свое показание»</div><div class="t40 dk" style="margin-top:18px">Рассказал всё, до камня на Вознесенском проспекте.</div></div><div class="abs" style="left:990px;top:320px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">суду непонятно</div><div class="t46" style="margin-top:18px">«что он ни разу не открыл кошелька и не знал даже, сколько именно в нем лежит денег»</div><div class="t40 dk" style="margin-top:18px">В кошельке – «триста семнадцать рублей серебром и три двугривенных»</div></div><div class="abs" style="left:100px;top:840px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">И ещё: «Порфирий Петрович вполне сдержал слово» Какое слово он сдержал? Вспомни часть VI, главу II.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I и II
+две версии</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 02</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Два показания</div><div class="abs" style="left:100px;top:320px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">суду, эпилог I</div><div class="t40" style="margin-top:16px">Почему убил: «его скверное положение, его нищета и беспомощность»</div><div class="t40" style="margin-top:16px">Почему явился с повинною: «чистосердечное раскаяние»</div><div class="t40 dk" style="margin-top:16px">Рассказчик: «Все это было почти уже грубо...»</div></div><div class="abs" style="left:990px;top:320px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">себе, эпилог II</div><div class="t40" style="margin-top:16px">«Но он не раскаивался в своем преступлении.»</div><div class="t40" style="margin-top:16px">«Вот в чем одном признавал он свое преступление: только в том, что не вынес его и сделал явку с повинною.»</div></div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Он солгал суду? Или суду нужен был короткий ответ?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+новые факты</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 03</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Впервые</div><div class="abs card" style="left:100px;top:320px;width:840px;height:430px"><div class="k">рассказал Разумихин</div><div class="sb" style="font-size:36px;line-height:1.1">Товарищ и его отец</div><div class="t40" style="margin-top:14px">Раскольников «из последних средств помогал одному своему бедному и чахоточному университетскому товарищу», а потом ходил за его отцом, поместил в больницу и похоронил.</div></div><div class="abs card r" style="left:980px;top:320px;width:840px;height:430px"><div class="k red">рассказала вдова Зарницына</div><div class="sb" style="font-size:36px;line-height:1.1">Пожар у Пяти углов</div><div class="t40" style="margin-top:14px">«Раскольников во время пожара, ночью, вытащил из одной квартиры, уже загоревшейся, двух маленьких детей, и был при этом обожжен.»</div></div><div class="abs t46 sb" style="left:100px;top:800px;width:1720px">Итог: «на срок всего только восьми лет»</div><div class="abs t40" style="left:100px;top:900px;width:1720px">Весь роман мы этого не знали. Почему автор держал эти факты до самого конца?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+мать</div><div class="abs lbl" style="left:620px;top:80px;">Кто что знает
+и кто молчит</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Она знала?</div><div class="abs row2" style="left:100px;top:310px;width:1720px"><div class="k">статья</div><div class="v" style="font-size:40px">«Статью эту она читала беспрерывно, читала иногда даже вслух, чуть не спала вместе с нею»</div></div><div class="abs row2" style="left:100px;top:470px;width:1720px"><div class="k">письма</div><div class="v" style="font-size:40px">«Она, например, даже не жаловалась на то, что от него нет писем»</div></div><div class="abs row2" style="left:100px;top:610px;width:1720px"><div class="k">конец</div><div class="v" style="font-size:40px">«она гораздо более подозревала в ужасной судьбе сына, чем даже предполагали.»</div></div><div class="abs" style="left:100px;top:840px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Дуня и Разумихин придумали для неё историю, а она придумала свою. Кто кого бережёт этим молчанием?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I
+письма Сони</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 04</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Одни факты</div><div class="abs" style="left:100px;top:320px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">в письмах нет</div><div class="t46" style="margin-top:18px">«ни изложения собственных надежд ее, ни загадок о будущем, ни описаний собственных чувств»</div></div><div class="abs" style="left:990px;top:320px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">в письмах есть</div><div class="t46" style="margin-top:18px">«одни факты, то есть собственные слова его, подробные известия о состоянии его здоровья»</div></div><div class="abs t46 sb" style="left:100px;top:700px;width:1720px">И результат: «тут не могло быть и ошибок, потому что все были верные факты.»</div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Как твой протокол: только то, что есть. Почему так вышло точнее, чем с чувствами?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+начало главы</div><div class="abs lbl" style="left:620px;top:80px;">Что его сломило</div><div class="abs blk red" style="left:94px;top:150px;font-size:120px">НЕ… НЕ… НЕ…</div><div class="abs t46" style="left:100px;top:320px;width:1720px">«Он был болен уже давно; но не ужасы каторжной жизни, не работы, не пища, не бритая голова, не лоскутное платье сломили его: о! что ему было до всех этих мук и истязаний!»</div><div class="abs t56 sb" style="left:100px;top:600px;width:1720px">А что тогда? «он и заболел от уязвленной гордости.»</div><div class="abs" style="left:100px;top:840px;width:1720px;padding:22px 28px;background:var(--red);color:#fff;font-size:40px;line-height:1.2">Пять раз «не». Зачем перечислять то, что его не сломило?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+суд над собой</div><div class="abs lbl" style="left:620px;top:80px;">За что он себя судит</div><div class="abs blk" style="left:94px;top:150px;font-size:120px">Не вынес</div><div class="abs say" style="left:100px;top:320px;width:1720px"><div class="t46">«И хотя бы судьба послала ему раскаяние – жгучее раскаяние, разбивающее сердце, отгоняющее сон»</div></div><div class="abs say r" style="left:100px;top:460px;width:1720px"><div class="t56 sb">«Но он не раскаивался в своем преступлении.»</div></div><div class="abs say" style="left:100px;top:600px;width:1720px"><div class="t46">«Но те люди вынесли свои шаги, и потому они правы, а я не вынес и, стало быть, я не имел права разрешить себе этот шаг»</div></div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Он судит себя не за убийство. А за что? Одним словом.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+вопрос, который его мучит</div><div class="abs lbl" style="left:620px;top:80px;">Связка с частью VI</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Над рекой</div><div class="abs card g" style="left:100px;top:310px;width:620px;height:300px"><div class="k">ч. VI, гл. VII, Дуне</div><div class="t46">«Я хотел там и покончить, но… я не решился…»</div></div><div class="abs" style="left:780px;top:310px;width:1040px;border-top:8px solid var(--ink);padding-top:16px"><div class="t40">«Зачем он стоял тогда над рекой и предпочел явку с повинною?»</div><div class="t40" style="margin-top:14px">«Одолел же Свидригайлов, боявшийся смерти?»</div></div><div class="abs t46" style="left:100px;top:630px;width:1720px">Рассказчик отвечает за него: «может быть, предчувствовал в себе и в убеждениях своих глубокую ложь. Он не понимал, что это предчувствие могло быть предвестником будущего перелома в жизни его, будущего воскресения его, будущего нового взгляда на жизнь.»</div><div class="abs" style="left:100px;top:850px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Где в этом абзаце слышно, что рассказчик уже знает конец? Найди слово, которое повторяется три раза.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+острог</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 05</div><div class="abs blk" style="left:94px;top:150px;font-size:100px">Барин и матушка</div><div class="abs" style="left:100px;top:320px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">ему</div><div class="t46" style="margin-top:18px">«Ты барин!»</div><div class="t46" style="margin-top:18px">«Ты безбожник! Ты в бога не веруешь!»</div></div><div class="abs" style="left:990px;top:320px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">ей</div><div class="t46" style="margin-top:18px">«Матушка, Софья Семеновна, мать ты наша, нежная, болезная!»</div><div class="t40" style="margin-top:18px">«она писала им письма к их родным и отправляла их на почту.» «К ней даже ходили лечиться.»</div></div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Он о каторжных думает умно – и его ненавидят. За что любят её?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+сон в больнице</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 06</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Трихины</div><div class="abs t40" style="left:100px;top:300px;width:1720px">Ему снится «моровой язве, идущей из глубины Азии на Европу» Люди, заражённые «существа микроскопические», сходят с ума – и при этом:</div><div class="abs card" style="left:100px;top:440px;width:840px;height:330px"><div class="k">статья, часть III</div><div class="sb" style="font-size:36px">Избранных мало</div><div class="t40" style="margin-top:14px">Он считал себя «человеком, которому более разрешено, чем другому»</div></div><div class="abs card r" style="left:980px;top:440px;width:840px;height:330px"><div class="k red">сон</div><div class="sb" style="font-size:36px">Избранный – каждый</div><div class="t40" style="margin-top:14px">«всякий думал, что в нем в одном и заключается истина»</div></div><div class="abs t40" style="left:100px;top:820px;width:1720px">«Не знали, кого и как судить, не могли согласиться, что считать злом, что добром.»</div><div class="abs t40 sb" style="left:100px;top:930px;width:1720px">Чем кончается мир, где все «необыкновенные»?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+перед рекой</div><div class="abs lbl" style="left:620px;top:80px;">Перелом начинается
+раньше, чем кажется</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Окно</div><div class="abs ln-v" style="left:100px;top:290px;width:1720px;grid-template-columns:470px 1fr"><div class="w" style="font-size:26px">конец поста, Святая</div><div class="t" style="font-size:40px">в больнице</div></div><div class="abs ln-v" style="left:100px;top:415px;width:1720px;grid-template-columns:470px 1fr"><div class="w" style="font-size:26px">вторая неделя после Святой</div><div class="t" style="font-size:40px">окно: Соня у ворот, «Что-то как бы пронзило в ту минуту его сердце»</div></div><div class="abs ln-v" style="left:100px;top:540px;width:1720px;grid-template-columns:470px 1fr"><div class="w" style="font-size:26px">два дня</div><div class="t" style="font-size:40px">её нет: «он заметил, что ждет ее с беспокойством»</div></div><div class="abs ln-v" style="left:100px;top:665px;width:1720px;grid-template-columns:470px 1fr"><div class="w" style="font-size:26px">записка карандашом</div><div class="t" style="font-size:40px">«сердце его сильно и больно билось»</div></div><div class="abs ln-v" style="left:100px;top:790px;width:1720px;grid-template-columns:470px 1fr"><div class="w red" style="font-size:26px">утро, шесть часов</div><div class="t" style="font-size:40px">река</div></div><div class="abs t34 sb" style="left:100px;top:930px;width:1720px">У реки всё случилось «вдруг»? Где на этой ленте вдруг впервые?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<img class="abs ph" style="left:1400px;top:170px;width:420px;height:536px;" src="ba3e37615.jpg" alt="Раскольников"><div class="abs lbl" style="left:1400px;top:720px">П. Боклевский. Раскольников,
+1880-е</div><div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+утро у реки</div><div class="abs lbl" style="left:620px;top:80px;">Самое главное –
+в одном абзаце</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">У реки</div><div class="abs t40" style="left:100px;top:300px;width:1220px">Он «сел на складенные у сарая бревна и стал глядеть на широкую и пустынную реку»</div><div class="abs t40 dk" style="left:100px;top:420px;width:1220px">«Там была свобода и жили другие люди, совсем не похожие на здешних»</div><div class="abs say r" style="left:100px;top:560px;width:1220px"><div class="t46 sb">«Как это случилось, он и сам не знал, но вдруг что-то как бы подхватило его и как бы бросило к ее ногам.»</div></div><div class="abs" style="left:100px;top:860px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Главное событие романа – а герой «и сам не знал» Почему автор не объясняет?</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, I и II
+кольцо</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 07</div><div class="abs blk" style="left:94px;top:150px;font-size:96px">Широкая и пустынная</div><div class="abs frm" style="left:100px;top:320px;width:830px"><div class="n">эпилог, I, первая фраза</div><div class="t46" style="margin-top:10px">«На берегу широкой, пустынной реки стоит город»</div><div class="t40 dk" style="margin-top:14px">У реки – город, крепость, острог. Людей не видно.</div></div><div class="abs frm r" style="left:990px;top:320px;width:830px"><div class="n">эпилог, II, последнее утро</div><div class="t46" style="margin-top:10px">«стал глядеть на широкую и пустынную реку»</div><div class="t40 dk" style="margin-top:14px">У реки – он, и рядом садится Соня.</div></div><div class="abs t46 sb" style="left:100px;top:760px;width:1720px">Эпилог начинается и кончается одной и той же рекой. Что изменилось на берегу?</div><div class="abs t40 dk" style="left:100px;top:880px;width:1720px">В сараях на берегу Иртыша Соня приходит к нему на работу – так сказано ещё в главе I.</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+вечер того же дня</div><div class="abs lbl" style="left:620px;top:80px;">Корень «воскрес»
+в главе II – пять раз</div><div class="abs blk" style="left:94px;top:150px;font-size:96px">Книга под подушкой</div><div class="abs" style="left:100px;top:310px;width:830px;border-top:8px solid var(--ink);padding-top:16px"><div class="who">книга</div><div class="t40" style="margin-top:16px">«Под подушкой его лежало Евангелие.»</div><div class="t40" style="margin-top:16px">Она «была та самая, из которой она читала ему о воскресении Лазаря.»</div><div class="t40 sb" style="margin-top:16px">«Он не раскрыл ее и теперь»</div></div><div class="abs" style="left:990px;top:310px;width:830px;border-top:8px solid var(--red);padding-top:16px"><div class="who red">срок</div><div class="t40" style="margin-top:16px">«Семь лет, только семь лет!»</div><div class="t40" style="margin-top:16px">Они готовы «смотреть на эти семь лет, как на семь дней.»</div></div><div class="abs t40" style="left:100px;top:860px;width:1720px">Лазаря Соня читала ему в части IV, главе IV. Книга вернулась, но он её ещё не открыл. Почему роман останавливается именно здесь?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Эпилог, II
+последний абзац</div><div class="abs lbl" style="left:620px;top:80px;">Лист, задание 08</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Новая история</div><div class="abs t46" style="left:100px;top:310px;width:1720px">«Но тут уж начинается новая история, история постепенного обновления человека, история постепенного перерождения его, постепенного перехода из одного мира в другой, знакомства с новою, доселе совершенно неведомою действительностью. Это могло бы составить тему нового рассказа, – но теперешний рассказ наш окончен.»</div><div class="abs t40 dk" style="left:100px;top:620px;width:1720px">Ещё критик Н. Страхов, современник Достоевского, замечал: перемену в герое читатель так и не видит изнутри. Пересказ по статье «Полки».</div><div class="abs" style="left:100px;top:800px;width:1720px;padding:22px 28px;background:var(--red);color:#fff"><div class="t46">Ты поверил, что он «воскрес»? Найди одну фразу, которая убеждает, и одну, которая мешает.</div></div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">Строка эпилога
+заполняем вместе, вслух</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Строка эпилога</div><div class="abs" style="left:100px;top:300px;width:1720px;display:grid;grid-template-columns:70px 520px 1fr;border-bottom:3px solid var(--ink);padding:14px 0"><div class="adr red" style="font-size:24px">01</div><div class="sb" style="font-size:34px">кто смотрит</div><div class="t30 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:418px;width:1720px;display:grid;grid-template-columns:70px 520px 1fr;border-bottom:3px solid var(--ink);padding:14px 0"><div class="adr red" style="font-size:24px">02</div><div class="sb" style="font-size:34px">что он знает</div><div class="t30 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:536px;width:1720px;display:grid;grid-template-columns:70px 520px 1fr;border-bottom:3px solid var(--ink);padding:14px 0"><div class="adr red" style="font-size:24px">03</div><div class="sb" style="font-size:34px">сколько людей в кадре в конце</div><div class="t30 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:654px;width:1720px;display:grid;grid-template-columns:70px 520px 1fr;border-bottom:3px solid var(--ink);padding:14px 0"><div class="adr red" style="font-size:24px">04</div><div class="sb" style="font-size:34px">куда бьёт текст</div><div class="t30 dk">&nbsp;</div></div><div class="abs" style="left:100px;top:772px;width:1720px;display:grid;grid-template-columns:70px 520px 1fr;border-bottom:3px solid var(--ink);padding:14px 0"><div class="adr red" style="font-size:24px">05</div><div class="sb" style="font-size:34px">чем кончается</div><div class="t30 dk">&nbsp;</div></div><div class="abs t30" style="left:100px;top:930px;width:1720px">Подсказка: последние слова – «рассказ наш окончен». Кто это «наш»?</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">К следующему занятию
+перечитать и написать</div><div class="abs blk" style="left:94px;top:150px;font-size:110px">Домашняя</div><div class="frm" style="left:100px;top:320px;width:560px"><div class="n">01</div><div class="t34 sb" style="margin-top:8px">Перечитать</div><div class="t30" style="margin-top:10px">Эпилог, II: от «День опять был ясный и теплый» до конца. Часть IV, глава IV: Соня читает о Лазаре.</div></div><div class="frm r" style="left:720px;top:320px;width:560px"><div class="n">02</div><div class="t34 sb" style="margin-top:8px">Написать</div><div class="t30" style="margin-top:10px">Три задания в листе: «Чужими глазами», «Лазарь и книга», «Новый рассказ».</div></div><div class="abs" style="left:100px;top:700px;width:1180px;border-left:8px solid var(--red);padding:8px 0 8px 24px"><div class="who red"></div><div class="t30" style="margin-top:8px">Итоговое занятие по роману. Если бы от книги осталась одна глава, какую ты оставил бы? Подготовь на 1–2 минуты устно.</div></div><img class="abs ph" style="left:1420px;top:170px;width:400px;height:556px;" src="bbf3d7178.jpg" alt="Первое издание"><div class="abs lbl" style="left:1420px;top:740px">Обложка первого отдельного
+издания романа, 1867</div>
+</div></div>
+<div class="slide sX bg-paper"><div class="fit">
+<div class="abs lbl" style="left:100px;top:80px;">На выход
+одна фраза</div><div class="abs blk red" style="left:80px;top:190px;font-size:250px">ОКОНЧЕН.</div><div class="abs t40 sb" style="left:100px;top:470px;width:1720px">«но теперешний рассказ наш окончен.» <span class="adr">эпилог, II</span></div><div class="abs" style="left:100px;top:640px;width:1720px;height:2px;background:var(--ink)"></div><div class="abs t40" style="left:100px;top:680px;width:1720px">Эпилог начался словом «Сибирь» с точкой. Кончился словом «окончен» с точкой.</div><div class="abs t40 sb" style="left:100px;top:830px;width:1720px">Куда ведёт Владимирка дальше – туда, где «новая история»?</div>
+</div></div>
+</div>
+<div id="ui"><button id="prev" type="button">← Назад</button><span id="cnt"></span><button id="next" type="button">Дальше →</button><button id="fs" type="button">Во весь экран (F)</button></div>
+<script>
+
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var cur=0;
+  function scale(){
+    var W=document.documentElement.clientWidth, Hh=document.documentElement.clientHeight;
+    var k=Math.min(W/1920,Hh/1080);
+    deck.style.transform='translate('+((W-1920*k)/2)+'px,'+((Hh-1080*k)/2)+'px) scale('+k+')';
+  }
+  function autofit(s){
+    var f=s.querySelector(':scope > .fit'); if(!f) return;
+    f.style.transform='none';
+    var maxB=0,maxR=0;
+    f.querySelectorAll('*').forEach(function(e){
+      var r=e.getBoundingClientRect(), b=f.getBoundingClientRect();
+      if(r.width===0&&r.height===0) return;
+      var k=b.width/1920||1;
+      maxB=Math.max(maxB,(r.bottom-b.top)/k); maxR=Math.max(maxR,(r.right-b.left)/k);
+    });
+    var need=Math.min(1,1080/Math.max(maxB,1),1920/Math.max(maxR,1));
+    if(need<1){
+      if(need<0.62){console.warn('Слайд '+(slides.indexOf(s)+1)+': переполнение, делить слайд ('+need.toFixed(2)+')');need=0.62;}
+      f.style.transform='scale('+need+')';
+    }
+  }
+  function show(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){ if(j===cur) s.classList.add('on'); else s.classList.remove('on'); });
+    cnt.textContent=(cur+1)+' из '+slides.length;
+    autofit(slides[cur]);
+  }
+  function full(){ if(!document.fullscreenElement&&document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();} else if(document.exitFullscreen){document.exitFullscreen();} }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(cur+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();full();});
+  document.addEventListener('click',function(e){ if(e.target.closest('#ui')) return; var W=document.documentElement.clientWidth; show(e.clientX<W/2?cur-1:cur+1); });
+  document.addEventListener('keydown',function(e){
+    var k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();show(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1);}
+    else if(k==='Home'){show(0);} else if(k==='End'){show(slides.length-1);}
+    else if(k==='f'||k==='F'||k==='а'||k==='А'){full();}
+  });
+  window.addEventListener('resize',scale);
+  document.addEventListener('fullscreenchange',function(){scale();});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){scale();show(cur);});}
+  window.__deck={count:slides.length,show:show};
+  scale(); show(0);
+})();
+
+</script>
+</body>
+</html>
