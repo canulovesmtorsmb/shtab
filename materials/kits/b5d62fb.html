@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Корпус и модули</title><meta name="robots" content="noindex"><style>@font-face{font-family:'Montserrat';src:url(ba6be0771.woff2) format('woff2');font-weight:100 900;font-style:normal}@font-face{font-family:'Inter';src:url(ba9c62be0.woff2) format('woff2');font-weight:100 900;font-style:normal}@font-face{font-family:'Caveat';src:url(b44770953.woff2) format('woff2');font-weight:400 700;font-style:normal}
+
+:root{--blue:#2167D9;--blue-l:#E3EDFC;--red:#DC3A3F;--red-l:#FBE4E4;--violet:#8B2FD0;--violet-l:#F1E4FB;--orange:#F27B1A;--orange-l:#FDEBDB;
+--green:#1FA06B;--green-l:#DFF4EA;--yellow:#FFD13B;--navy:#1E2F55;--ink:#25252A;--muted:#6B6870;--paper:#F7F4EC;--sticky:#FCE98A;--tape:rgba(246,226,140,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2a2a30}
+#deck{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+.slide{position:absolute;inset:0;padding:78px 105px 96px;display:flex;flex-direction:column;font-family:'Inter',sans-serif;color:var(--ink);font-size:42px;line-height:1.3;
+ background-color:var(--paper);background-image:linear-gradient(rgba(33,103,217,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(33,103,217,.10) 1.5px,transparent 1.5px);background-size:48px 48px}
+.slide::before{content:"";position:absolute;inset:22px;border:2px solid rgba(33,103,217,.35);border-radius:6px;pointer-events:none}
+.slide:not(.on){display:none !important}
+.inner{position:relative;flex:1;display:flex;flex-direction:column;transform-origin:top left}
+.kicker{font:800 22px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--muted));margin-bottom:16px}
+h1{font:800 104px/1.04 'Montserrat';color:var(--navy);letter-spacing:-.01em}
+h2{font:800 72px/1.08 'Montserrat';margin-bottom:14px}
+.sub{font:500 38px/1.32 'Inter';color:var(--muted);margin-bottom:26px}
+.hand{font-family:'Caveat',cursive;font-size:52px;line-height:1.1}
+.cols{display:grid;gap:36px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:30px 34px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.card h3{font:800 44px/1.15 'Montserrat';margin-bottom:12px;color:var(--c,var(--ink))}
+.card p{font-size:36px}
+.chip{display:inline-block;background:#fff;border-radius:16px;padding:14px 30px;font:700 46px/1.2 'Inter';box-shadow:0 5px 0 rgba(0,0,0,.12),0 0 0 2px #e4e0d6;margin:10px 12px 10px 0}
+.label{display:inline-block;font:800 26px/1 'Inter';letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--c,var(--navy));border-radius:10px;padding:10px 18px}
+.sticky{position:absolute;font-family:'Caveat',cursive;font-size:46px;line-height:1.1;background:var(--sticky);padding:26px 30px;width:420px;box-shadow:0 10px 18px rgba(0,0,0,.15);transform:rotate(-3deg);z-index:3}
+.sticky::before{content:"";position:absolute;top:-16px;left:50%;width:130px;height:34px;margin-left:-65px;background:var(--tape);transform:rotate(3deg)}
+.callout{border:6px solid var(--yellow);border-radius:22px;background:#fff;padding:24px 34px;font-size:38px;box-shadow:0 8px 0 rgba(0,0,0,.06)}
+.foot{margin-top:auto}
+.u2{border-bottom:7px double currentColor;padding-bottom:2px}
+.u1{border-bottom:4px solid currentColor}
+.c-blue{--c:var(--blue);--cl:var(--blue-l)}.c-orange{--c:var(--orange);--cl:var(--orange-l)}.c-green{--c:var(--green);--cl:var(--green-l)}
+.c-violet{--c:var(--violet);--cl:var(--violet-l)}.c-red{--c:var(--red);--cl:var(--red-l)}.c-navy{--c:var(--navy);--cl:#E3E7F0}
+.card.c-blue,.card.c-orange,.card.c-green,.card.c-violet,.card.c-red{border-color:var(--c)}
+.tc{color:var(--c)}
+.steps3{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch}
+.steps3 .arr{display:flex;align-items:center;justify-content:center;font:800 64px 'Inter';color:var(--muted)}
+.diag-words{display:flex;flex-wrap:wrap;gap:8px 0;margin:10px 0 24px}
+.diag-words .chip{font-size:58px;padding:18px 36px}
+.diag-words .chip small{display:block;font:600 22px 'Inter';color:var(--muted);margin-bottom:4px}
+.task{display:inline-flex;align-items:center;gap:14px;font:700 30px 'Inter';color:var(--muted)}
+.task b{font:800 30px 'Inter';background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px}
+.sentences p{font-size:44px;margin:12px 0;background:#fff;border-radius:14px;padding:12px 26px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.sentences p small{font:700 26px 'Inter';color:var(--muted);margin-right:18px}
+.light{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1}
+.light .lamp{border-radius:22px;padding:30px;background:#fff;border:4px solid var(--c)}
+.light .lamp .dot{width:90px;height:90px;border-radius:50%;background:var(--c);margin-bottom:16px}
+.light .lamp p{font-size:34px}
+.light .lamp .lines{margin-top:18px;border-bottom:3px dashed #ccc;height:56px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:10px}
+.tree .top{font:800 56px 'Montserrat';background:var(--navy);color:#fff;border-radius:18px;padding:16px 50px}
+.tree .lvl{display:grid;grid-template-columns:1fr 2fr;gap:40px;width:100%}
+.tree .grp{border:3px dashed #b9b3a6;border-radius:22px;padding:20px 24px;text-align:center}
+.tree .grp>.gt{font:800 32px 'Inter';color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.tree .row{display:grid;gap:24px}
+.tree .leaf{background:#fff;border:4px solid var(--c);border-radius:18px;padding:20px}
+.tree .leaf b{display:block;font:800 60px 'Montserrat';color:var(--c)}
+.tree .leaf span{font-size:30px;color:var(--muted)}
+.formula{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:10px 0 26px}
+.formula .box{background:var(--cl);border:4px solid var(--c);border-radius:16px;padding:16px 26px;font:800 40px 'Inter';color:var(--c)}
+.formula .plus{font:800 60px 'Inter';color:var(--muted)}
+.ex-list p{font-size:48px;margin:14px 0}
+.ex-list p .t{font-family:'Caveat';font-size:44px;color:var(--muted);margin-left:24px}
+.flow{display:grid;grid-template-columns:1fr;gap:20px}
+.flow .q{display:grid;grid-template-columns:1fr 70px 280px;align-items:center;gap:16px}
+.flow .q .qq{background:#fff;border-radius:16px;padding:18px 28px;font-size:38px;box-shadow:0 4px 0 rgba(0,0,0,.08);border-left:12px solid var(--navy)}
+.flow .q .arr{font:800 50px 'Inter';color:var(--muted);text-align:center}
+.flow .q .res{text-align:center;font:800 44px 'Montserrat';color:#fff;background:var(--c);border-radius:16px;padding:16px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cmp .card p.big{font-size:50px;font-weight:700;margin:10px 0 16px}
+
+/* крупнее: заполняем кадр */
+h2{font-size:86px;margin-bottom:26px}
+.sub{font-size:44px}
+.card{padding:38px 44px}.card h3{font-size:56px}.card p{font-size:46px;line-height:1.3}
+.callout{font-size:46px;padding:30px 40px}
+.diag-words{gap:18px 0;margin:30px 0 40px}
+.diag-words .chip{font-size:84px;padding:26px 46px;margin-right:22px}
+.diag-words .chip small{font-size:28px}
+.sentences p{font-size:56px;margin:16px 0;padding:14px 30px}
+.sentences p small{font-size:30px}
+.task{font-size:34px}.task b{font-size:34px}
+.light .lamp p{font-size:46px}.light .lamp .dot{width:120px;height:120px}
+.tree{gap:60px;margin-top:30px}.tree .top{font-size:72px}.tree .leaf{padding:34px}.tree .leaf b{font-size:96px}.tree .leaf span{font-size:40px}.tree .grp>.gt{font-size:38px}
+.formula .box{font-size:52px;padding:20px 34px}.formula{margin:20px 0 40px}
+.ex-list p{font-size:62px;margin:26px 0}.ex-list p .t{font-size:56px}
+.flow{gap:34px;margin-top:30px}.flow .q{grid-template-columns:1fr 80px 320px}.flow .q .qq{font-size:48px;padding:26px 34px}.flow .q .res{font-size:58px;padding:24px}
+.cmp .card p.big{font-size:62px}
+.label{font-size:32px;padding:12px 22px}
+.steps3 .card h3{font-size:46px}.steps3 .card{padding:30px 30px}.steps3 .card p{font-size:40px}
+.sticky{font-size:56px;width:500px}
+h1{font-size:120px}
+
+.fill{flex:1;margin-bottom:34px}.fill .card{display:flex;flex-direction:column;justify-content:center}.fill .card .label{align-self:flex-start}
+
+
+
+.slide.on .inner{animation:fade .28s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.on .inner{animation:none}}
+.flow .q{grid-template-columns:1fr 80px 400px}.flow .q .res{font-size:50px}
+.stbl td{font-size:48px;padding:24px 30px}.stbl th{font-size:40px}
+
+.zero{display:inline-block;width:.7em;height:.7em;border:4px solid currentColor;vertical-align:-.05em;margin:0 .1em}
+table.stbl{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--ink)}
+.stbl th{background:var(--navy);color:#fff;font:800 38px 'Inter';text-align:left;padding:20px 26px}
+.stbl td{font-size:42px;padding:20px 26px;border-top:2px solid #e4e0d6;vertical-align:top}
+
+
+.slide{padding:0}
+.slide>.fit{position:absolute;left:0;top:0;width:1920px;height:1080px;padding:78px 105px 96px;display:flex;flex-direction:column}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:5;font-family:Arial,sans-serif}
+#ui button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #c9c3b6;background:#fff;color:#25252A;cursor:pointer;transition:transform 140ms cubic-bezier(0.23,1,0.32,1)}
+#ui button:active{transform:scale(0.97)}
+#cnt{font-size:15px;color:#25252A;background:#fff;padding:8px 12px;border-radius:8px;border:1px solid #c9c3b6}
+/* корабль-слово */
+.ships{display:grid;grid-template-rows:1fr 1fr;gap:34px}
+.ship{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:40px;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:18px 40px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.parts{display:flex;gap:14px;align-items:flex-start}
+.part{display:flex;flex-direction:column;align-items:center;gap:12px}
+.part b{display:block;font:800 84px/1 'Montserrat';color:var(--c);background:var(--cl);border:5px solid var(--c);border-radius:20px;padding:16px 28px}
+.part span{font:600 28px/1.2 'Inter';color:var(--muted);text-align:center;max-width:300px}
+.ship .eq{font:800 76px/1.1 'Montserrat';color:var(--navy)}
+/* крупные пары на карточках */
+.cmp .card p.big{font-size:64px;line-height:1.15}
+.pick{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px}
+.pill{font:700 36px/1 'Inter';border:3px dashed #b9b3a6;border-radius:999px;padding:14px 30px;color:var(--muted);background:#fff}
+.pcard{display:flex;flex-direction:column;justify-content:center}
+.pcard .no{font:800 30px/1 'Inter';color:var(--muted);margin-bottom:10px}
+.pcard .w{font:800 66px/1.15 'Montserrat';color:var(--ink)}
+.fill .card.rowq{display:grid;grid-template-columns:560px 1fr;align-items:center;gap:30px}
+.rowq .w{font:800 70px/1.1 'Montserrat'}
+.rows2{display:grid;grid-template-rows:1fr 1fr;gap:30px}
+.formula.big .box{font-size:70px;padding:22px 40px}
+.formula .eqw{font:800 70px 'Montserrat';color:var(--navy)}
+.flow.stretch{flex:1;grid-auto-rows:1fr;margin-bottom:30px;gap:24px;margin-top:10px}
+.flow.stretch .q .qq{font-size:44px;padding:18px 30px}
+.flow.stretch .q .qq{height:100%;display:flex;align-items:center}
+.flow.stretch .q .res{height:100%;display:flex;align-items:center;justify-content:center}
+.flow .q{grid-template-columns:1fr 80px 480px}
+.flow .q .res{font-size:44px;padding:20px 16px}
+.frame{flex:1;display:grid;grid-template-rows:repeat(5,1fr);gap:18px;margin-bottom:10px}
+.frame p{display:flex;align-items:center;gap:30px;background:#fff;border-radius:16px;padding:10px 34px;font-size:52px;box-shadow:0 4px 0 rgba(0,0,0,.08);border-left:14px solid var(--orange)}
+.frame p b{font:800 46px 'Montserrat';color:var(--orange);min-width:40px}
+table.stbl.tall td{font-size:46px;padding:34px 30px}
+table.stbl.tall th{font-size:38px;padding:24px 30px}
+.vcard h3{font-size:60px}
+.vcard p{font-size:44px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head><body><div id="deck">
+<section class="slide on"><div class="fit"><div class="inner"><div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+<div class="kicker">6 класс. Планета «Док», высадка 1</div><h1>Корпус<br>и модули</h1>
+<p class="sub" style="margin-top:24px">Новая планета – Док. Здесь из готовых слов собирают новые. Сегодня узнаем, какая деталь строит новое слово, а какая только красит.</p>
+<div class="steps3" style="grid-template-columns:380px 70px 380px 70px 380px;margin-top:20px">
+<div class="card c-green"><h3>Краска</h3><p>форма слова</p></div><div class="arr">→</div>
+<div class="card c-blue"><h3>Корпус</h3><p>готовое слово</p></div><div class="arr">→</div>
+<div class="card c-orange"><h3>Модули</h3><p>три дока</p></div></div></div>
+<div class="sticky" style="right:-30px;top:610px;width:420px;font-size:50px">Окончание красит, модуль строит!</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Разминка</div><h2>Из чего собран корабль</h2>
+<div class="ships fill">
+<div class="ship"><div class="parts">
+<div class="part c-navy"><b>корзин</b><span>основа корпуса «корзина»</span></div>
+<div class="part c-orange"><b>к</b><span>модуль сзади: суффикс</span></div>
+<div class="part c-green"><b>а</b><span>краска: окончание</span></div></div><div class="eq">= корзинка</div></div>
+<div class="ship"><div class="parts">
+<div class="part c-blue"><b>не</b><span>модуль спереди: приставка</span></div>
+<div class="part c-navy"><b>спел</b><span>основа корпуса «спелый»</span></div>
+<div class="part c-green"><b>ый</b><span>краска: окончание</span></div></div><div class="eq">= неспелый</div></div>
+</div><div class="callout">Детали ты знаешь с 5 класса. В доке у каждой из них своя работа.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Краска</div><h2>Окончание только красит</h2><div class="fill cmp" style="grid-template-columns:repeat(2,1fr)"><div class="card c-blue"><span class="label c-blue">форма</span><p class="big">корзина, корзины, корзиной</p><p>Сменилось окончание. Корабль тот же – и слово то же.</p></div><div class="card c-green"><span class="label c-green">новое слово</span><p class="big">корзинка ← корзина</p><p>Встал модуль -к-. Получилось другое слово: маленькая корзина.</p></div></div><div class="callout foot">Смысл стал другим? Значит, поработал модуль, а не краска.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Краска у глагола</div><h2>Глагол тоже перекрашивают</h2><div class="fill cmp" style="grid-template-columns:repeat(2,1fr)"><div class="card c-blue"><span class="label c-blue">форма</span><p class="big">бродить, бродил, бродили</p><p>-л- и окончание показывают прошедшее время. Глагол тот же.</p></div><div class="card c-green"><span class="label c-green">новое слово</span><p class="big">побродить ← бродить</p><p>Спереди встал модуль по-: бродить недолго. Это уже новое слово.</p></div></div><div class="callout foot">-л- у глагола – тоже краска: нового слова он не делает.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker" style="color:var(--violet)">Проба 1</div><h2>Краска или модуль?</h2><div class="fill cols c3"><div class="card pcard "><div class="no">1</div><div class="w">комар – комары</div><div class="pick"><span class="pill">краска</span><span class="pill">модуль</span></div></div><div class="card pcard "><div class="no">2</div><div class="w">комар – комарик</div><div class="pick"><span class="pill">краска</span><span class="pill">модуль</span></div></div><div class="card pcard "><div class="no">3</div><div class="w">жужжать – жужжали</div><div class="pick"><span class="pill">краска</span><span class="pill">модуль</span></div></div></div><div class="callout">Скажи вслух: сменилась только краска или встал модуль?</div><div style="margin-top:22px"><span class="task"><b>Устно</b></span></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Корпус</div><h2>Корпус – готовое слово</h2>
+<div class="formula big"><span class="box c-green">малинник</span><span class="plus">←</span><span class="box c-navy">малина</span></div>
+<div class="fill cols c2"><div class="card c-blue vcard"><h3>Объясни слово</h3><p>Малинник – это заросли малины.</p></div>
+<div class="card c-navy vcard"><h3>Найди корпус</h3><p>Объяснил через «малина» – вот и корпус. Его называют производящим словом.</p></div></div>
+<div class="callout">Стрелка смотрит на новое слово: малинник ← малина.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Корпус</div><h2>Корпус или брат?</h2><div class="fill cmp" style="grid-template-columns:repeat(2,1fr)"><div class="card c-green"><span class="label c-green">корпус</span><p class="big">малина</p><p>Малинник – заросли малины: объясняем через неё.</p></div><div class="card c-red"><span class="label c-red">брат</span><p class="big">малиновый</p><p>Его тоже собрали из «малина». Малинник – не заросли «малинового».</p></div></div><div class="callout foot">Корпус – то слово, через которое объясняешь. Брат стоит рядом, но новое слово не строил.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker" style="color:var(--violet)">Проба 2</div><h2>Найди корпус</h2><div class="fill rows2"><div class="card rowq"><div class="w">совёнок</div><div class="pick" style="margin:0"><span class="pill" style="font-size:44px">совиный</span><span class="pill" style="font-size:44px">сова</span><span class="pill" style="font-size:44px">совушка</span></div></div><div class="card rowq"><div class="w">муравейник</div><div class="pick" style="margin:0"><span class="pill" style="font-size:44px">муравьиный</span><span class="pill" style="font-size:44px">муравьишка</span><span class="pill" style="font-size:44px">муравей</span></div></div></div><div class="callout">Сначала скажи, кто такой совёнок и что такое муравейник.</div><div style="margin-top:22px"><span class="task"><b>Устно</b></span></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Три дока</div><h2>Модуль спереди, модуль сзади</h2>
+<div class="fill cmp" style="grid-template-columns:repeat(2,1fr)">
+<div class="card c-blue"><span class="label c-blue">приставочный</span>
+<div class="formula" style="margin:34px 0"><span class="box c-blue">не</span><span class="plus">+</span><span class="box c-navy">спелый</span></div>
+<p class="big">= неспелый</p><p>К корпусу добавили приставку.</p></div>
+<div class="card c-orange"><span class="label c-orange">суффиксальный</span>
+<div class="formula" style="margin:34px 0"><span class="box c-navy">куст</span><span class="plus">+</span><span class="box c-orange">ик</span></div>
+<p class="big">= кустик</p><p>К корпусу добавили суффикс.</p></div></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Три дока</div><h2>Оба модуля сразу</h2>
+<div class="formula big"><span class="box c-blue">под</span><span class="plus">+</span><span class="box c-navy">берёз(а)</span><span class="plus">+</span><span class="box c-orange">овик</span><span class="eqw">= подберёзовик</span></div>
+<div class="fill cols c2"><div class="card c-violet vcard"><h3>Что это</h3><p>Подберёзовик – гриб, который растёт под берёзой. Корпус – «берёза».</p></div>
+<div class="card c-green vcard"><h3>Проверка</h3><p>Слова «подберёза» нет. Значит, приставка и суффикс пришли вместе.</p></div></div>
+<div class="callout">Такой док называется приставочно-суффиксальным.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Карта дока</div><h2>Три дока «добавили»</h2>
+<table class="stbl tall"><tr><th>док</th><th>что добавили к корпусу</th><th>пример</th></tr>
+<tr><td>приставочный</td><td>модуль спереди</td><td>неспелый ← спелый</td></tr>
+<tr><td>суффиксальный</td><td>модуль сзади</td><td>кустик ← куст</td></tr>
+<tr><td>приставочно-суффиксальный</td><td>модули с двух сторон сразу</td><td>подберёзовик ← берёза</td></tr></table>
+<div class="callout foot">Новое слово пишем слева, корпус справа. Стрелка смотрит на новое.</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker" style="color:var(--violet)">Проба 3</div><h2>Какой док?</h2><div class="fill cols c3"><div class="card pcard "><div class="no">1</div><div class="w">дубок ← дуб</div><div class="pick"><span class="pill">П</span><span class="pill">С</span><span class="pill">П+С</span></div></div><div class="card pcard "><div class="no">2</div><div class="w">заморский ← море</div><div class="pick"><span class="pill">П</span><span class="pill">С</span><span class="pill">П+С</span></div></div><div class="card pcard "><div class="no">3</div><div class="w">невкусный ← вкусный</div><div class="pick"><span class="pill">П</span><span class="pill">С</span><span class="pill">П+С</span></div></div></div><div class="callout">Что добавили к корпусу: спереди, сзади или с двух сторон?</div><div style="margin-top:22px"><span class="task"><b>Устно</b></span></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Ловушка</div><h2>Две детали – ещё не два модуля</h2>
+<div class="flow stretch">
+<div class="q c-navy"><div class="qq">Вижу приставку и суффикс. Есть готовое слово с этой приставкой?</div><div class="arr">→</div><div class="res">проверка</div></div>
+<div class="q c-green"><div class="qq">Есть: «засолить». Засолка ← засолить: добавили только -к-.</div><div class="arr">→</div><div class="res">суффиксальный</div></div>
+<div class="q c-orange"><div class="qq">Нет: «подберёзы» не бывает. Подберёзовик ← берёза.</div><div class="arr">→</div><div class="res">П + С</div></div>
+</div><div class="callout foot">Засолка – это когда что-то засаливают. Корпус – «засолить».</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker" style="color:var(--violet)">Проба 4</div><h2>Две детали?</h2><div class="fill cols c2"><div class="card pcard"><div class="no">1</div><div class="w">обрезка</div><p style="font-size:44px;margin-top:18px">Есть слово «обрезать»?</p><div class="pick"><span class="pill">да</span><span class="pill">нет</span></div></div><div class="card pcard"><div class="no">2</div><div class="w">подосиновик</div><p style="font-size:44px;margin-top:18px">Есть слово «подосина»?</p><div class="pick"><span class="pill">да</span><span class="pill">нет</span></div></div></div><div class="callout">Нашлось слово с приставкой – добавили только суффикс. Не нашлось – оба модуля пришли вместе.</div><div style="margin-top:22px"><span class="task"><b>Устно</b></span></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Порядок в доке</div><h2>Четыре шага</h2>
+<div class="flow stretch">
+<div class="q c-blue"><div class="qq">1. Объясни слово своими словами.</div><div class="arr">→</div><div class="res">объяснение</div></div>
+<div class="q c-navy"><div class="qq">2. Найди корпус: через какое слово объяснил?</div><div class="arr">→</div><div class="res">корпус</div></div>
+<div class="q c-orange"><div class="qq">3. Посмотри, что добавили к корпусу.</div><div class="arr">→</div><div class="res">модули</div></div>
+<div class="q c-green"><div class="qq">4. Назови док: спереди, сзади или оба сразу.</div><div class="arr">→</div><div class="res">док</div></div>
+</div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker" style="color:var(--orange)">В тетрадь</div><h2 class="tc c-orange">Рамка: пять строк</h2><div class="frame"><p><b>1</b>Окончание – краска: меняет форму, слово то же.</p><p><b>2</b>Приставка и суффикс – модули: делают новое слово.</p><p><b>3</b>Корпус – производящее слово. Пишу: новое ← корпус.</p><p><b>4</b>Модуль спереди – приставочный, сзади – суффиксальный.</p><p><b>5</b>Оба модуля сразу – приставочно-суффиксальный.</p></div></div></div></section>
+<section class="slide"><div class="fit"><div class="inner"><div class="kicker">Дома</div><h2>Домашняя вахта 14</h2>
+<div class="fill cols c4"><div class="card c-blue vcard"><h3>Отсек 1</h3><p>Краска или модуль: пять пар.</p></div>
+<div class="card c-navy vcard"><h3>Отсек 2</h3><p>Найди корпус: три слова.</p></div>
+<div class="card c-orange vcard"><h3>Отсек 3</h3><p>Три дока: пять слов.</p></div>
+<div class="card c-green vcard"><h3>Отсек 4</h3><p>Творческий – по желанию.</p></div></div>
+<div class="callout foot">Застрял – ставь «?» и иди дальше. Первая высадка на Доке пройдена. Молодец!</div></div></div></section>
+</div><div id="ui"><span id="cnt">1 из 17</span><button id="prev" type="button">Назад</button><button id="next" type="button">Дальше</button><button id="fs" type="button">Во весь экран (F)</button></div><script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=Array.prototype.slice.call(deck.querySelectorAll(':scope > .slide'));
+  var cnt=document.getElementById('cnt');
+  var i=0;
+  function fit(){
+    var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+    var s=Math.min(w/1920,h/1080);
+    deck.style.transform='translate('+((w-1920*s)/2)+'px,'+((h-1080*s)/2)+'px) scale('+s+')';
+  }
+  function autofit(sl){
+    var inner=sl.querySelector('.inner'); if(!inner) return;
+    inner.style.transform='none'; inner.style.width='';
+    var avail=1080-78-96, need=inner.scrollHeight;
+    if(need>avail+1){
+      var k=avail/need;
+      if(k<0.62){console.warn('Слайд '+(slides.indexOf(sl)+1)+': перегружен, делить слайд ('+k.toFixed(2)+')');k=0.62;}
+      inner.style.transform='scale('+k+')';inner.style.width=(100/k)+'%';
+    }
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    for(var j=0;j<slides.length;j++){slides[j].classList.toggle('on',j===i);}
+    autofit(slides[i]);
+    cnt.textContent=(i+1)+' из '+slides.length;
+  }
+  function fs(){
+    if(!document.fullscreenElement){if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}}
+    else if(document.exitFullscreen){document.exitFullscreen();}
+  }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();fs();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){e.preventDefault();show(0);}
+    else if(e.key==='End'){e.preventDefault();show(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){fs();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#ui'))return;
+    if(e.clientX<document.documentElement.clientWidth/2){show(i-1);}else{show(i+1);}
+  });
+  window.addEventListener('resize',function(){fit();autofit(slides[i]);});
+  document.addEventListener('fullscreenchange',function(){fit();autofit(slides[i]);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fit();autofit(slides[i]);});}
+  window.__deck={count:slides.length,show:show};
+  fit();show(0);
+})();
+</script></body></html>

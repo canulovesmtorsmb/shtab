@@ -1,0 +1,209 @@
+<!DOCTYPE html><html lang="ru"><head><script id="fsguard">(function(){try{var E=Element.prototype,D=Document.prototype;var rq=E.requestFullscreen||E.webkitRequestFullscreen||E.webkitRequestFullScreen;var ex=D.exitFullscreen||D.webkitExitFullscreen||D.webkitCancelFullScreen;function safe(f,t,a){try{if(!f)return Promise.resolve();var p=f.apply(t,a);return(p&&p.then)?p.catch(function(){}):Promise.resolve();}catch(e){return Promise.resolve();}}E.requestFullscreen=function(){return safe(rq,this,arguments);};D.exitFullscreen=function(){return safe(ex,this,arguments);};if(!("fullscreenElement" in document)){try{Object.defineProperty(document,"fullscreenElement",{get:function(){return document.webkitFullscreenElement||null;}});}catch(e){}}var can=!!rq&&(document.fullscreenEnabled===true||document.webkitFullscreenEnabled===true);if(!can){var st=document.createElement("style");st.textContent="#fs,#fsbtn,.fs-btn{display:none!important}";(document.head||document.documentElement).appendChild(st);}}catch(e){}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Подробное изложение</title><meta name="robots" content="noindex"><style>@font-face{font-family:'Montserrat';src:url(ba6be0771.woff2) format('woff2');font-weight:100 900;font-style:normal}@font-face{font-family:'Inter';src:url(ba9c62be0.woff2) format('woff2');font-weight:100 900;font-style:normal}@font-face{font-family:'Caveat';src:url(b44770953.woff2) format('woff2');font-weight:400 700;font-style:normal}
+:root{--blue:#2167D9;--blue-l:#E3EDFC;--red:#DC3A3F;--red-l:#FBE4E4;--violet:#8B2FD0;--violet-l:#F1E4FB;--orange:#F27B1A;--orange-l:#FDEBDB;
+--green:#1FA06B;--green-l:#DFF4EA;--yellow:#FFD13B;--navy:#1E2F55;--ink:#25252A;--muted:#6B6870;--paper:#F7F4EC;--sticky:#FCE98A;--tape:rgba(246,226,140,.82)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2a2a30}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden}
+.slide{position:absolute;inset:0;padding:78px 105px 96px;display:flex;flex-direction:column;font-family:'Inter',sans-serif;color:var(--ink);font-size:42px;line-height:1.3;
+ background-color:var(--paper);background-image:linear-gradient(rgba(33,103,217,.10) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(33,103,217,.10) 1.5px,transparent 1.5px);background-size:48px 48px}
+.slide::before{content:"";position:absolute;inset:22px;border:2px solid rgba(33,103,217,.35);border-radius:6px;pointer-events:none}
+.slide:not(.on){display:none !important}
+.inner{position:relative;flex:1;display:flex;flex-direction:column;transform-origin:top left}
+.kicker{font:800 22px/1 'Inter';letter-spacing:.16em;text-transform:uppercase;color:var(--c,var(--muted));margin-bottom:16px}
+h1{font:800 104px/1.04 'Montserrat';color:var(--navy);letter-spacing:-.01em}
+h2{font:800 72px/1.08 'Montserrat';margin-bottom:14px}
+.sub{font:500 38px/1.32 'Inter';color:var(--muted);margin-bottom:26px}
+.hand{font-family:'Caveat',cursive;font-size:52px;line-height:1.1}
+.cols{display:grid;gap:36px}.c2{grid-template-columns:1fr 1fr}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:30px 34px;box-shadow:0 8px 0 rgba(0,0,0,.08)}
+.card h3{font:800 44px/1.15 'Montserrat';margin-bottom:12px;color:var(--c,var(--ink))}
+.card p{font-size:36px}
+.chip{display:inline-block;background:#fff;border-radius:16px;padding:14px 30px;font:700 46px/1.2 'Inter';box-shadow:0 5px 0 rgba(0,0,0,.12),0 0 0 2px #e4e0d6;margin:10px 12px 10px 0}
+.label{display:inline-block;font:800 26px/1 'Inter';letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--c,var(--navy));border-radius:10px;padding:10px 18px}
+.sticky{position:absolute;font-family:'Caveat',cursive;font-size:46px;line-height:1.1;background:var(--sticky);padding:26px 30px;width:420px;box-shadow:0 10px 18px rgba(0,0,0,.15);transform:rotate(-3deg);z-index:3}
+.sticky::before{content:"";position:absolute;top:-16px;left:50%;width:130px;height:34px;margin-left:-65px;background:var(--tape);transform:rotate(3deg)}
+.callout{border:6px solid var(--yellow);border-radius:22px;background:#fff;padding:24px 34px;font-size:38px;box-shadow:0 8px 0 rgba(0,0,0,.06)}
+.foot{margin-top:auto}
+.u2{border-bottom:7px double currentColor;padding-bottom:2px}
+.u1{border-bottom:4px solid currentColor}
+.c-blue{--c:var(--blue);--cl:var(--blue-l)}.c-orange{--c:var(--orange);--cl:var(--orange-l)}.c-green{--c:var(--green);--cl:var(--green-l)}
+.c-violet{--c:var(--violet);--cl:var(--violet-l)}.c-red{--c:var(--red);--cl:var(--red-l)}.c-navy{--c:var(--navy);--cl:#E3E7F0}
+.card.c-blue,.card.c-orange,.card.c-green,.card.c-violet,.card.c-red{border-color:var(--c)}
+.tc{color:var(--c)}
+.steps3{display:grid;grid-template-columns:1fr 70px 1fr 70px 1fr;align-items:stretch}
+.steps3 .arr{display:flex;align-items:center;justify-content:center;font:800 64px 'Inter';color:var(--muted)}
+.diag-words{display:flex;flex-wrap:wrap;gap:8px 0;margin:10px 0 24px}
+.diag-words .chip{font-size:58px;padding:18px 36px}
+.diag-words .chip small{display:block;font:600 22px 'Inter';color:var(--muted);margin-bottom:4px}
+.task{display:inline-flex;align-items:center;gap:14px;font:700 30px 'Inter';color:var(--muted)}
+.task b{font:800 30px 'Inter';background:var(--navy);color:#fff;border-radius:10px;padding:8px 16px}
+.sentences p{font-size:44px;margin:12px 0;background:#fff;border-radius:14px;padding:12px 26px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.sentences p small{font:700 26px 'Inter';color:var(--muted);margin-right:18px}
+.light{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;flex:1}
+.light .lamp{border-radius:22px;padding:30px;background:#fff;border:4px solid var(--c)}
+.light .lamp .dot{width:90px;height:90px;border-radius:50%;background:var(--c);margin-bottom:16px}
+.light .lamp p{font-size:34px}
+.light .lamp .lines{margin-top:18px;border-bottom:3px dashed #ccc;height:56px}
+.tree{display:flex;flex-direction:column;align-items:center;gap:40px;margin-top:10px}
+.tree .top{font:800 56px 'Montserrat';background:var(--navy);color:#fff;border-radius:18px;padding:16px 50px}
+.tree .lvl{display:grid;grid-template-columns:1fr 2fr;gap:40px;width:100%}
+.tree .grp{border:3px dashed #b9b3a6;border-radius:22px;padding:20px 24px;text-align:center}
+.tree .grp>.gt{font:800 32px 'Inter';color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px}
+.tree .row{display:grid;gap:24px}
+.tree .leaf{background:#fff;border:4px solid var(--c);border-radius:18px;padding:20px}
+.tree .leaf b{display:block;font:800 60px 'Montserrat';color:var(--c)}
+.tree .leaf span{font-size:30px;color:var(--muted)}
+.formula{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin:10px 0 26px}
+.formula .box{background:var(--cl);border:4px solid var(--c);border-radius:16px;padding:16px 26px;font:800 40px 'Inter';color:var(--c)}
+.formula .plus{font:800 60px 'Inter';color:var(--muted)}
+.ex-list p{font-size:48px;margin:14px 0}
+.ex-list p .t{font-family:'Caveat';font-size:44px;color:var(--muted);margin-left:24px}
+.flow{display:grid;grid-template-columns:1fr;gap:20px}
+.flow .q{display:grid;grid-template-columns:1fr 70px 280px;align-items:center;gap:16px}
+.flow .q .qq{background:#fff;border-radius:16px;padding:18px 28px;font-size:38px;box-shadow:0 4px 0 rgba(0,0,0,.08);border-left:12px solid var(--navy)}
+.flow .q .arr{font:800 50px 'Inter';color:var(--muted);text-align:center}
+.flow .q .res{text-align:center;font:800 44px 'Montserrat';color:#fff;background:var(--c);border-radius:16px;padding:16px}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cmp .card p.big{font-size:50px;font-weight:700;margin:10px 0 16px}
+
+/* крупнее: заполняем кадр */
+h2{font-size:86px;margin-bottom:26px}
+.sub{font-size:44px}
+.card{padding:38px 44px}.card h3{font-size:56px}.card p{font-size:46px;line-height:1.3}
+.callout{font-size:46px;padding:30px 40px}
+.diag-words{gap:18px 0;margin:30px 0 40px}
+.diag-words .chip{font-size:84px;padding:26px 46px;margin-right:22px}
+.diag-words .chip small{font-size:28px}
+.sentences p{font-size:56px;margin:16px 0;padding:14px 30px}
+.sentences p small{font-size:30px}
+.task{font-size:34px}.task b{font-size:34px}
+.light .lamp p{font-size:46px}.light .lamp .dot{width:120px;height:120px}
+.tree{gap:60px;margin-top:30px}.tree .top{font-size:72px}.tree .leaf{padding:34px}.tree .leaf b{font-size:96px}.tree .leaf span{font-size:40px}.tree .grp>.gt{font-size:38px}
+.formula .box{font-size:52px;padding:20px 34px}.formula{margin:20px 0 40px}
+.ex-list p{font-size:62px;margin:26px 0}.ex-list p .t{font-size:56px}
+.flow{gap:34px;margin-top:30px}.flow .q{grid-template-columns:1fr 80px 320px}.flow .q .qq{font-size:48px;padding:26px 34px}.flow .q .res{font-size:58px;padding:24px}
+.cmp .card p.big{font-size:62px}
+.label{font-size:32px;padding:12px 22px}
+.steps3 .card h3{font-size:46px}.steps3 .card{padding:30px 30px}.steps3 .card p{font-size:40px}
+.sticky{font-size:56px;width:500px}
+h1{font-size:120px}
+
+.fill{flex:1;margin-bottom:34px}.fill .card{display:flex;flex-direction:column;justify-content:center}.fill .card .label{align-self:flex-start}
+#ui{position:fixed;right:18px;bottom:14px;display:flex;gap:10px;align-items:center;z-index:5;font-family:Arial,sans-serif}
+#ui button{font-size:15px;padding:8px 14px;border-radius:8px;border:1px solid #c9c3b6;background:#fff;color:#25252A;cursor:pointer}
+#cnt{font-size:15px;color:#25252A;background:#fff;padding:8px 12px;border-radius:8px;border:1px solid #c9c3b6}
+.slide.on .inner{animation:fade .28s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.slide.on .inner{animation:none}}
+.flow .q{grid-template-columns:1fr 80px 400px}.flow .q .res{font-size:50px}
+.stbl td{font-size:48px;padding:24px 30px}.stbl th{font-size:40px}
+
+.zero{display:inline-block;width:.7em;height:.7em;border:4px solid currentColor;vertical-align:-.05em;margin:0 .1em}
+table.stbl{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--ink)}
+.stbl th{background:var(--navy);color:#fff;font:800 38px 'Inter';text-align:left;padding:20px 26px}
+.stbl td{font-size:42px;padding:20px 26px;border-top:2px solid #e4e0d6;vertical-align:top}
+</style><style>
+.txt p{font-size:40px;line-height:1.42;margin:0 0 14px;text-indent:1.4em}
+.txt p .n{font:700 26px 'Inter';color:var(--muted);margin-right:10px;text-indent:0}
+.src{font:600 26px 'Inter';color:var(--muted);margin-top:10px}
+.mt{display:grid;grid-template-columns:170px 1fr;gap:0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 3px var(--ink);background:#fff;margin-bottom:22px}
+.mt .ab{background:var(--c);color:#fff;font:800 44px 'Montserrat';display:flex;align-items:center;justify-content:center}
+.mt .ds{padding:20px 30px;font-size:40px}
+.mt .ds b{font-family:'Montserrat';color:var(--c)}
+.gap{display:inline-block;min-width:1.6em;border-bottom:4px solid var(--blue);text-align:center;color:transparent}
+.ruleframe{background:#fff;border:5px solid var(--navy);border-radius:20px;padding:30px 44px}
+.ruleframe p{font-size:42px;margin:10px 0;padding-left:44px;position:relative}
+.ruleframe p::before{content:attr(data-n);position:absolute;left:0;font:800 34px 'Montserrat';color:var(--red)}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.big3{font:800 60px/1.15 'Montserrat';color:var(--navy)}
+.dw2 .chip{font-size:66px!important;padding:20px 36px!important}
+.stbl.sm td{font-size:36px;padding:12px 24px}.stbl.sm th{font-size:32px;padding:14px 24px}
+.ruleframe p{font-size:50px!important}
+</style></head><body><div id="stage"><section class="slide on"><div class="inner"><div style="flex:1;display:flex;flex-direction:column;justify-content:center"><div class="kicker">Русский язык, 8 класс. </div>
+<h1>Подробное<br>изложение</h1><p class="sub" style="margin-top:24px">Как пересказать чужой текст так, чтобы ничего не потерять: тема, основная мысль, микротемы, план.</p>
+<div class="steps3" style="grid-template-columns:380px 70px 380px 70px 380px;margin-top:20px"><div class="card c-blue"><h3>Услышать</h3><p>о чём и зачем</p></div><div class="arr">→</div><div class="card c-orange"><h3>Разделить</h3><p>микротемы и план</p></div><div class="arr">→</div><div class="card c-green"><h3>Написать</h3><p>своими словами</p></div></div></div>
+<div class="sticky" style="right:-20px;top:40px">Сначала слушаем, потом пишем</div></div></section><section class="slide"><div class="inner"><div class="kicker c-red tc">Разминка, 7 минут</div><h2>Трудные слова из сегодняшнего текста</h2>
+<p class="sub">Вставь букву и скажи, почему так. Эти слова понадобятся в изложении.</p><div class="diag-words dw2" style="gap:6px 0"><span class="chip">взъ..рошенный</span><span class="chip">иска..ённый</span><span class="chip">сму..ённого</span><span class="chip">прор..ставшие</span><span class="chip">бл..гоговея</span><span class="chip">черн..грудый</span><span class="chip">ж..лтизной</span><span class="chip">раскр..той</span><span class="chip">детищ..</span><span class="chip">чудовищ..м</span></div>
+<div class="foot"><span class="task"><b>Лист, задание 1</b></span></div></div></section><section class="slide"><div class="inner"><div class="kicker">Проверка</div><h2>Почему так пишем</h2>
+<table class="stbl sm" style="margin-bottom:24px"><tr><th style="width:420px">слово</th><th>правило</th></tr><tr><td><b>взъерошенный</b></td><td>Ъ после приставки перед е; НН – полное причастие с приставкой</td></tr><tr><td><b>искажённый</b></td><td>НН – полное причастие от «исказить», есть суффикс -ённ-</td></tr><tr><td><b>смущённого</b></td><td>чередование т/щ: смутить – смущённый; НН – полное причастие</td></tr><tr><td><b>прораставшие</b></td><td>корень -раст- перед ст: пишем а</td></tr><tr><td><b>благоговея</b></td><td>словарное слово: благо + говеть</td></tr><tr><td><b>черногрудый</b></td><td>соединительная о после твёрдой согласной</td></tr><tr><td><b>желтизной</b></td><td>без ударения после ж в этом корне пишем е: желтеть, желтизна</td></tr><tr><td><b>раскрытой</b></td><td>корень -кры-: раскрыть</td></tr><tr><td><b>детище</b></td><td>суффикс -ищ-, средний род – окончание -е</td></tr><tr><td><b>чудовищем</b></td><td>после шипящей под ударением о, без ударения – е</td></tr></table></div></section><section class="slide"><div class="inner"><div class="kicker">Понятие</div><h2>Что такое изложение</h2>
+<div class="fill cols c2"><div class="card c-blue"><span class="label c-blue">подробное</span><p class="big3" style="margin:16px 0">как можно ближе к тексту</p><p>Все микротемы, их порядок, важные детали. Своё мнение не добавляем.</p></div>
+<div class="card c-orange"><span class="label c-orange">сжатое</span><p class="big3" style="margin:16px 0">только главное</p><p>Микротемы те же, но детали убираем. Этому научимся весной.</p></div></div>
+<div class="callout foot">Изложение – не диктант и не сочинение. Это пересказ чужого текста своими словами.</div></div></section><section class="slide"><div class="inner"><div class="kicker">На что смотрит учитель</div><h2>За что ставят оценку</h2>
+<div class="flow"><div class="q c-blue"><div class="qq">Все ли микротемы на месте и в том ли порядке</div><div class="arr">→</div><div class="res">содержание</div></div>
+<div class="q c-orange"><div class="qq">Связно ли, есть ли абзацы, нет ли повторов</div><div class="arr">→</div><div class="res">речь</div></div>
+<div class="q c-green"><div class="qq">Орфография и пунктуация</div><div class="arr">→</div><div class="res">грамотность</div></div></div>
+<div class="callout foot">Чаще всего снижают за пропущенную микротему. Поэтому главное умение сегодня – делить текст на части.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Два вопроса к любому тексту</div><h2>Тема и основная мысль</h2>
+<div class="fill cols c2"><div class="card c-violet"><h3>Тема – о чём?</h3><p>Предмет разговора. Отвечаем словами «о том, как…», «о ком».</p><p class="hand" style="margin-top:18px;color:var(--violet)">о мальчике, который потерялся в лесу</p></div>
+<div class="card c-green"><h3>Основная мысль – зачем?</h3><p>Что автор хочет сказать читателю. Отвечаем законченной мыслью.</p><p class="hand" style="margin-top:18px;color:var(--green)">в беде нельзя терять голову</p></div></div>
+<div class="callout foot">Тема похожа на название, мысль – на вывод. Мысль часто стоит в начале или в конце текста.</div></div></section><section class="slide"><div class="inner"><div class="kicker c-orange tc">Устно</div><h2>Тема или основная мысль?</h2>
+<div class="sentences"><p><small>1</small>Рассказ о зимней рыбалке деда и внука.</p><p><small>2</small>Настоящий друг познаётся не в словах, а в поступках.</p><p><small>3</small>О том, как класс готовил праздник.</p><p><small>4</small>Природу нужно беречь, потому что она беззащитна.</p></div>
+<div class="callout foot">Тема отвечает на вопрос «о чём?», мысль – на вопрос «что из этого следует?».</div></div></section><section class="slide"><div class="inner"><div class="kicker">Понятие</div><h2>Микротема и абзац</h2>
+<div class="cols c3" style="margin-bottom:30px"><div class="card c-blue"><h3>Тема</h3><p>одна на весь текст</p></div><div class="card c-orange"><h3>Микротема</h3><p>часть темы, маленький «шаг» рассказа</p></div><div class="card c-green"><h3>Абзац</h3><p>одна микротема – с красной строки</p></div></div>
+<div class="callout foot">Как найти границу: спроси «о чём эта часть?» Если ответ меняется – началась новая микротема. Иногда одна микротема занимает несколько абзацев.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Как слушать</div><h2>Два чтения – две задачи</h2>
+<div class="fill qa"><div class="card c-blue"><span class="label c-blue">первое чтение</span><p style="margin-top:20px">Ничего не пишем. Слушаем целиком и ловим: о чём текст и чем он кончается.</p></div>
+<div class="card c-orange"><span class="label c-orange">второе чтение</span><p style="margin-top:20px">Записываем опорные слова по частям: имена, яркие детали, точные глаголы.</p></div></div>
+<div class="callout foot">Между чтениями составляем план. План – это скелет изложения.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Текст. Первое чтение</div><h2>«Воробей»</h2><div class="txt"><p><span class="n">1</span>Я возвращался с охоты и шёл по аллее сада. Собака бежала впереди меня.</p><p><span class="n">2</span>Вдруг она уменьшила свои шаги и начала красться, как бы зачуяв перед собою дичь.</p><p><span class="n">3</span>Я глянул вдоль аллеи и увидел молодого воробья с желтизной около клюва и пухом на голове. Он упал из гнезда (ветер сильно качал берёзы аллеи) и сидел неподвижно, беспомощно растопырив едва прораставшие крылышки.</p><p><span class="n">4</span>Моя собака медленно приближалась к нему, как вдруг, сорвавшись с близкого дерева, старый черногрудый воробей камнем упал перед самой её мордой – и весь взъерошенный, искажённый, с отчаянным и жалким писком прыгнул раза два в направлении зубастой раскрытой пасти.</p><p><span class="n">5</span>Он ринулся спасать, он заслонил собою своё детище… но всё его маленькое тело трепетало от ужаса, голосок одичал и охрип, он замирал, он жертвовал собою!</p></div><div class="src foot">И. С. Тургенев. Воробей (1878). Из цикла «Стихотворения в прозе»</div></div></section><section class="slide"><div class="inner"><div class="kicker">Текст. Продолжение</div><h2>«Воробей»</h2><div class="txt"><p><span class="n">6</span>Каким громадным чудовищем должна была ему казаться собака! И всё-таки он не мог усидеть на своей высокой, безопасной ветке… Сила, сильнее его воли, сбросила его оттуда.</p><p><span class="n">7</span>Мой Трезор остановился, попятился… Видно, и он признал эту силу.</p><p><span class="n">8</span>Я поспешил отозвать смущённого пса – и удалился, благоговея.</p><p><span class="n">9</span>Да; не смейтесь. Я благоговел перед той маленькой героической птицей, перед любовным её порывом.</p><p><span class="n">10</span>Любовь, думал я, сильнее смерти и страха смерти. Только ею, только любовью держится и движется жизнь.</p></div><div class="src foot">Цифры – номера абзацев. На изложении текст не показывают, его только читают вслух.</div></div></section><section class="slide"><div class="inner"><div class="kicker c-violet tc">Вопрос 1</div><h2>О чём этот текст?</h2>
+<div class="cols c3" style="margin-bottom:30px"><div class="card"><p>Об охоте в саду.</p></div><div class="card c-violet"><p>О том, как старый воробей спасает птенца от собаки.</p></div><div class="card"><p>О том, что любовь сильнее смерти.</p></div></div>
+<div class="callout foot">Выбери одно и объясни, почему два других не подходят.</div></div></section><section class="slide"><div class="inner"><div class="kicker c-green tc">Вопрос 2</div><h2>Что хотел сказать автор?</h2>
+<p class="sub">Тема – как старый воробей спасает птенца от собаки. А мысль автор говорит сам, в последнем абзаце:</p>
+<div class="card c-green" style="margin:10px 0 30px"><p class="big3" style="color:var(--green)">«Любовь, думал я, сильнее смерти и страха смерти. Только ею, только любовью держится и движется жизнь».</p></div>
+<div class="callout foot">Здесь автор сам называет мысль – в последнем абзаце. В изложении это предложение должно остаться почти дословно.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Схема</div><h2>10 абзацев – 4 микротемы</h2><div class="mt c-blue"><div class="ab">1–3</div><div class="ds"><b>Птенец в аллее.</b> Охотник с собакой идёт по аллее; собака замечает выпавшего из гнезда птенца.</div></div><div class="mt c-orange"><div class="ab">4–6</div><div class="ds"><b>Отчаянная защита.</b> Старый воробей падает перед собакой и, дрожа от ужаса, заслоняет птенца.</div></div><div class="mt c-violet"><div class="ab">7–8</div><div class="ds"><b>Трезор отступает.</b> Собака останавливается и пятится; охотник отзывает её и уходит.</div></div><div class="mt c-green"><div class="ab">9–10</div><div class="ds"><b>Сила любви.</b> Рассказчик думает о любви, которая сильнее смерти.</div></div></div></section><section class="slide"><div class="inner"><div class="kicker">План</div><h2>Три вида плана</h2>
+<table class="stbl"><tr><th style="width:360px">вид</th><th>как звучит пункт</th></tr>
+<tr><td><b>назывной</b></td><td>Птенец в аллее</td></tr><tr><td><b>вопросный</b></td><td>Что увидел охотник в аллее сада?</td></tr><tr><td><b>цитатный</b></td><td>«Сила, сильнее его воли, сбросила его оттуда»</td></tr></table>
+<div class="cols c2" style="margin-top:30px"><div class="card c-blue"><h3>Проверка плана</h3><p>Прочитай пункты подряд: должен получиться очень короткий пересказ всего текста.</p></div><div class="card c-green"><h3>План и абзацы</h3><p>Сколько пунктов – столько абзацев. Ни один пункт не пропускаем.</p></div></div>
+<div class="callout foot">Для изложения удобнее всего назывной: коротко и видно порядок.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Составляем вместе</div><h2>Наш план</h2><div class="sentences"><p><small>1</small>Птенец в аллее</p><p><small>2</small>Отчаянная защита</p><p><small>3</small>Трезор отступает</p><p><small>4</small>Сила любви</p></div><div class="sticky" style="right:-20px;top:640px;width:460px">Четыре пункта – четыре абзаца</div><div class="foot"><span class="task"><b>Лист, задания 4–5</b></span></div></div></section><section class="slide"><div class="inner"><div class="kicker">Второе чтение</div><h2>Опорные слова</h2><div class="fill cols c2"><div class="card c-blue"><h3>1. Птенец в аллее</h3><p style="font-size:36px">с охоты, аллея, собака крадётся, молодой воробей, желтизна около клюва, ветер качал берёзы, растопырив крылышки</p></div><div class="card c-orange"><h3>2. Отчаянная защита</h3><p style="font-size:36px">черногрудый, камнем упал, взъерошенный, писк, зубастая пасть, заслонил детище, трепетал, сила сильнее воли</p></div><div class="card c-violet"><h3>3. Трезор отступает</h3><p style="font-size:36px">остановился, попятился, признал эту силу, отозвать смущённого пса, удалился, благоговея</p></div><div class="card c-green"><h3>4. Сила любви</h3><p style="font-size:36px">не смейтесь, героическая птица, любовный порыв, любовь сильнее смерти, держится и движется жизнь</p></div></div></div></section><section class="slide"><div class="inner"><div class="kicker c-red tc">Подробное = с деталями</div><h2>Что нельзя потерять</h2><table class="stbl"><tr><th>деталь</th><th>что она показывает</th></tr><tr><td>«желтизна около клюва и пух на голове»</td><td>птенец совсем маленький, сам себя не защитит</td></tr><tr><td>«камнем упал»</td><td>воробей бросился вниз, не раздумывая</td></tr><tr><td>«голосок одичал и охрип»</td><td>он кричит от страха, но не улетает</td></tr><tr><td>«громадным чудовищем»</td><td>для маленькой птицы собака огромна, и всё-таки он не отступил</td></tr><tr><td>«смущённого пса»</td><td>даже собака как будто поняла, что произошло</td></tr></table><div class="foot"><span class="task"><b>Лист, задание 6</b></span></div></div></section><section class="slide"><div class="inner"><div class="kicker">Речь</div><h2>Как не повторять одно слово</h2><div class="formula c-blue"><span class="box">старый воробей</span><span class="plus">→</span><span class="box" style="background:#fff">птица</span><span class="box" style="background:#fff">воробей-отец</span><span class="box" style="background:#fff">маленький герой</span><span class="box" style="background:#fff">он</span></div><div class="formula c-blue"><span class="box">собака</span><span class="plus">→</span><span class="box" style="background:#fff">пёс</span><span class="box" style="background:#fff">Трезор</span><span class="box" style="background:#fff">охотничья собака</span><span class="box" style="background:#fff">она</span></div><div class="formula c-blue"><span class="box">птенец</span><span class="plus">→</span><span class="box" style="background:#fff">молодой воробей</span><span class="box" style="background:#fff">детёныш</span><span class="box" style="background:#fff">«детище»</span><span class="box" style="background:#fff">малыш</span></div><div class="callout foot">В соседних предложениях одно и то же слово – повтор. Меняем на синоним или местоимение, но так, чтобы было понятно, о ком речь.</div></div></section><section class="slide"><div class="inner"><div class="kicker">Три правила подробного изложения</div><h2>Как у автора</h2>
+<div class="fill cols c3"><div class="card c-blue"><h3>Лицо</h3><p>Автор пишет «я» – и мы пишем «я», как будто это случилось с нами.</p></div>
+<div class="card c-orange"><h3>Порядок</h3><p>События идут в том же порядке. Конец не переносим в начало.</p></div>
+<div class="card c-green"><h3>Без своего</h3><p>Не добавляем событий и оценок. «Мне понравилось» – это уже сочинение.</p></div></div></div></section><section class="slide"><div class="inner"><div class="kicker c-red tc">Записываем в тетрадь дословно</div><h2>Изложение: главное</h2><div class="ruleframe"><p data-n="1">Изложение – пересказ чужого текста своими словами.</p><p data-n="2">Подробное изложение сохраняет все микротемы, их порядок и важные детали.</p><p data-n="3">Тема – о чём текст. Основная мысль – что хотел сказать автор.</p><p data-n="4">Микротема – часть общей темы. Обычно одна микротема – один абзац.</p><p data-n="5">План – список микротем по порядку.</p><p data-n="6">Пишем от того же лица, что в тексте, и не добавляем своего.</p></div></div></section><section class="slide"><div class="inner"><div class="kicker c-orange tc">Пишем</div><h2>Первый абзац – вместе</h2>
+<div class="cols c2"><div class="card c-blue"><h3>Пункт 1. Птенец в аллее</h3><p>Опоры: с охоты, аллея, собака крадётся, молодой воробей, желтизна около клюва, ветер, крылышки.</p></div>
+<div class="card c-orange"><h3>Как начать</h3><p class="hand" style="font-size:54px">Я возвращался с охоты и шёл по аллее сада…</p><p>Дальше – своими словами, 4–5 предложений.</p></div></div>
+<div class="foot"><span class="task"><b>Лист, задание 8</b></span></div></div></section><section class="slide"><div class="inner"><div class="kicker">Перед тем как сдать</div><h2>Проверь себя</h2><div class="sentences"><p><small>✓</small>Все микротемы на месте, ни одна не пропущена.</p><p><small>✓</small>Порядок тот же, что в тексте.</p><p><small>✓</small>Каждая микротема – отдельный абзац (красная строка).</p><p><small>✓</small>Рассказ от того же лица, что у автора (здесь – от «я»).</p><p><small>✓</small>Основная мысль автора есть в конце.</p><p><small>✓</small>Важные детали сохранены: птенец маленький, воробей дрожит, но защищает.</p></div></div></section><section class="slide"><div class="inner"><div class="kicker">Дома</div><h2>Домашняя работа</h2>
+<div class="fill cols c3"><div class="card c-blue"><h3>1</h3><p>Подробное изложение «Воробья» по своему плану.</p></div><div class="card c-orange"><h3>2</h3><p>Проверка по чек-листу: отметить каждый пункт.</p></div><div class="card c-green"><h3>3</h3><p>Текст «Нищий»: тема, мысль, микротемы, план.</p></div></div>
+<div class="callout foot">Около 40 минут.</div></div></section></div><div id="ui"><span id="cnt">1 из 1</span><button id="prev" type="button">Назад</button><button id="next" type="button">Дальше</button><button id="fs" type="button">Во весь экран (F)</button></div><script>
+(function(){
+  var stage=document.getElementById('stage');
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var cnt=document.getElementById('cnt');
+  var i=0;
+  function fit(){
+    var w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+    var s=Math.min(w/1920,h/1080);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+  }
+  function autofit(sl){
+    var inner=sl.querySelector('.inner');
+    inner.style.transform='none';
+    var avail=1080-78-96, need=inner.scrollHeight;
+    if(need>avail){var k=Math.max(0.62,avail/need);inner.style.transform='scale('+k+')';inner.style.width=(100/k)+'%';}
+    else{inner.style.width='';}
+  }
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    for(var j=0;j<slides.length;j++){slides[j].classList.toggle('on',j===i);}
+    autofit(slides[i]);
+    cnt.textContent=(i+1)+' из '+slides.length;
+  }
+  function fs(){
+    if(!document.fullscreenElement){if(document.documentElement.requestFullscreen){document.documentElement.requestFullscreen();}}
+    else if(document.exitFullscreen){document.exitFullscreen();}
+  }
+  document.getElementById('prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+  document.getElementById('next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+  document.getElementById('fs').addEventListener('click',function(e){e.stopPropagation();fs();});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();show(i+1);}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){show(0);}
+    else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'||e.key==='а'||e.key==='А'){fs();}
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('#ui'))return;
+    if(e.clientX<document.documentElement.clientWidth/2){show(i-1);}else{show(i+1);}
+  });
+  window.addEventListener('resize',function(){fit();autofit(slides[i]);});
+  document.addEventListener('fullscreenchange',function(){fit();autofit(slides[i]);});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){fit();autofit(slides[i]);});}
+  fit();show(0);
+})();
+</script></body></html>
